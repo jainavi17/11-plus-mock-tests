@@ -416,6 +416,8 @@ html.auth-pending #view-loading{display:flex!important}
 <div id="view-home" class="hidden">
   <div class="wrap">
     <div class="guest-note hidden" id="guestNote"><span>You&rsquo;re practising as a guest &mdash; scores won&rsquo;t be saved. Create a free parent account to track progress.</span><span style="display:flex;gap:8px"><button class="btn btn-primary btn-small" onclick="goAuth('signup')">Sign up free</button><button class="btn btn-outline btn-small" onclick="goAuth('login')">Log in</button></span></div>
+    <div class="auth-error" id="cloudError" role="alert"></div>
+    <div class="auth-success" id="cloudOk" role="status"></div>
     <div class="hero-card">
       <div class="welcome">
         <div class="big-av" id="welcomeAvatar">🦊</div>
@@ -595,7 +597,7 @@ html.auth-pending #view-loading{display:flex!important}
 
 <script>
 /* Firebase globals declared here so the classic app script below can reference them before the module loads. */
-var fbAuth=null, fbDb=null, fbUser=null, cloudReady=false, cloudSaveTimer=null;
+var fbAuth=null, fbDb=null, fbUser=null, cloudReady=false, cloudSaveTimer=null, cloudHadData=false, cloudDocExists=false;
 var fbApi=null;
 </script>
 <script type="module">
@@ -3955,20 +3957,71 @@ function saveState(){
   }catch(e){}
   scheduleCloudSave();
 }
+function progressCount(p){
+  var n=0;
+  if(p&&Array.isArray(p.history)) n+=p.history.length;
+  if(p&&p.best&&typeof p.best==='object') n+=Object.keys(p.best).length;
+  return n;
+}
+/* Merge two progress copies so neither side can wipe the other: keep the
+   higher score per paper, and keep every finished attempt from both. */
+function mergeProgress(local, cloud){
+  var merged={profile:local.profile, best:{}, history:[]};
+  if(cloud.profile&&cloud.profile.name) merged.profile=cloud.profile;
+  var allBest={};
+  [cloud.best, local.best].forEach(function(b){
+    if(!b) return;
+    Object.keys(b).forEach(function(k){
+      var v=b[k];
+      if(!v||typeof v.score!=='number') return;
+      var cur=allBest[k];
+      var vs=(typeof v.pct==='number'?v.pct:v.score*10);
+      var cs=cur?(typeof cur.pct==='number'?cur.pct:cur.score*10):-1;
+      if(!cur||vs>cs) allBest[k]=v;
+    });
+  });
+  merged.best=allBest;
+  var seen={};
+  (cloud.history||[]).concat(local.history||[]).forEach(function(h){
+    if(!h||!h.key) return;
+    var id=h.key+'|'+h.score+'|'+(h.when||'');
+    if(seen[id]) return;
+    seen[id]=true;
+    merged.history.push(h);
+  });
+  return merged;
+}
+function showCloudStatus(kind, msg){
+  var e=document.getElementById('cloudError'), o=document.getElementById('cloudOk');
+  if(e){ e.textContent=(kind==='error'?msg:''); e.classList.toggle('show', kind==='error'&&!!msg); }
+  if(o){ o.textContent=(kind==='ok'?msg:''); o.classList.toggle('show', kind==='ok'&&!!msg); }
+}
 function scheduleCloudSave(){
   if(!fbUser || !fbDb) return;
+  /* Wait until the sign-in cloud load has merged, so a stale on-device
+     copy can't upload over the cloud before the merge happens. */
+  if(!cloudReady) return;
   clearTimeout(cloudSaveTimer);
   cloudSaveTimer=setTimeout(saveToCloud, 600);
 }
 function saveToCloud(){
   if(!fbUser || !fbDb) return Promise.resolve();
+  /* Never let an empty on-device copy overwrite real progress already in
+     the cloud — that is how a second device used to wipe the first. */
+  if(cloudHadData && progressCount({history:history, best:best})===0){
+    return Promise.resolve();
+  }
   var payload={profile:profile, best:best, history:history, parentEmail:fbUser.email||'', updatedAt: fbApi.serverTimestamp()};
-  return fbApi.setDoc(fbApi.doc(fbDb,'users',fbUser.uid), payload, {merge:true}).then(function(){ setCloudPill(true); }).catch(function(e){ console.warn('Cloud save failed', e); setCloudPill(true,'Cloud save failed — kept on this device'); });
+  return fbApi.setDoc(fbApi.doc(fbDb,'users',fbUser.uid), payload, {merge:true}).then(function(){
+    cloudDocExists=true; if(progressCount(payload)>0) cloudHadData=true;
+    setCloudPill(true);
+  }).catch(function(e){ console.warn('Cloud save failed', e); setCloudPill(true,'Cloud save failed — progress is kept on this device only. Check your connection, then sign out and back in to retry.'); });
 }
 function setCloudPill(on, label){
-  /* No visible signed-out / cloud pill: the header shows Log in / Sign up
-     when logged out and the avatar menu when signed in. Cloud saves still
-     happen silently in the background; failures are logged to the console. */
+  /* A failed save used to be silent (console only), so progress could look
+     saved while it was only on one device. Show it in the home view now. */
+  if(label){ showCloudStatus('error', label); }
+  else if(on){ showCloudStatus('', ''); }
   updateAuthUI();
 }
 function authErrorMsg(e){
@@ -4086,20 +4139,43 @@ function initAuth(){
       // Enter home at once with on-device data; the cloud load below merges in the background.
       var landingVisibleNow=!document.getElementById('view-landing').classList.contains('hidden');
       if(landingVisibleNow) showHome();
-      // Load cloud doc; merge local once if cloud is empty
+      // Load cloud doc and merge with this device's copy — never let one
+      // side silently wipe the other. An empty cloud copy must not erase
+      // real progress on this device, and an empty device must not upload
+      // a blank copy over real progress in the cloud.
+      var localCopy={profile:profile, best:best, history:history};
       fbApi.getDoc(fbApi.doc(fbDb,'users',user.uid)).then(function(snap){
         if(snap.exists()){
           var d=snap.data()||{};
-          if(d.profile) profile=d.profile;
-          if(d.best) best=d.best;
-          if(Array.isArray(d.history)) history=d.history;
+          var cloudCopy={profile:d.profile||{}, best:d.best||{}, history:Array.isArray(d.history)?d.history:[]};
+          cloudDocExists=true;
+          cloudHadData=progressCount(cloudCopy)>0;
+          var localCount=progressCount(localCopy);
+          var mergedNow=false;
+          if(!cloudHadData && localCount>0){
+            // Cloud doc exists but is empty (e.g. created by an empty
+            // sign-in): keep this device's progress and upload it below.
+          } else if(cloudHadData && localCount===0){
+            if(cloudCopy.profile&&cloudCopy.profile.name) profile=cloudCopy.profile;
+            best=cloudCopy.best; history=cloudCopy.history;
+          } else if(cloudHadData && localCount>0){
+            var merged=mergeProgress(localCopy, cloudCopy);
+            profile=merged.profile; best=merged.best; history=merged.history;
+            mergedNow=true;
+          }
           if(profile.favourite && PAPERS[profile.favourite]) subjectFilter=profile.favourite;
           try{ localStorage.setItem(STORAGE_KEY, JSON.stringify({profile:profile,best:best,history:history})); }catch(e){}
+          if(mergedNow) showCloudStatus('ok','Progress from this device and the cloud has been combined — nothing was lost.');
+          // Upload the merged (or kept) copy, unless there is nothing to save.
+          if(progressCount({history:history, best:best})>0) return saveToCloud();
         } else {
-          // First sign-in for this account: migrate on-device data up once
-          return saveToCloud();
+          // No cloud copy yet: only upload if this device actually has
+          // progress. Uploading an empty copy would create a blank cloud
+          // doc that could later wipe another device's real progress.
+          cloudDocExists=false; cloudHadData=false;
+          if(progressCount(localCopy)>0) return saveToCloud();
         }
-      }).catch(function(e){ console.warn('Cloud load failed', e); showAuthError(authErrorMsg(e)); }).finally(function(){
+      }).catch(function(e){ console.warn('Cloud load failed', e); showCloudStatus('error','Could not load saved progress from the cloud — showing this device only. Check your connection, then sign out and back in.'); showAuthError(authErrorMsg(e)); }).finally(function(){
         cloudReady=true; updateProfileUI(); updateAuthUI(); renderCards();
       });
     } else {
