@@ -932,7 +932,8 @@ html.auth-pending #view-progress,
 html.auth-pending #view-exam,
 html.auth-pending #view-results,
 html.auth-pending #view-auth-required,
-html.auth-pending #view-syllabus{display:none!important}
+html.auth-pending #view-syllabus,
+html.auth-pending #view-learn{display:none!important}
 html.auth-pending #view-loading{display:flex!important}
 
 /* ---------- Modal ---------- */
@@ -1009,6 +1010,130 @@ html.auth-pending #view-loading{display:flex!important}
   .hero-stat{padding:0 12px}
 }
 
+
+/* ---------- Learn ---------- */
+.learn-hero{position:relative;overflow:hidden;background:var(--navy-panel);color:var(--on-navy);border-radius:var(--r-xl);padding:36px 38px 30px;box-shadow:var(--shadow)}
+.learn-hero .eyebrow{color:var(--gold-border)}
+.learn-hero h2{font-family:var(--font-display);font-size:clamp(28px,4.4vw,42px);line-height:1.12;margin:0 0 10px;font-weight:600}
+.learn-hero h2 .accent{font-style:italic;color:#F2C063}
+.learn-hero p{color:var(--on-navy-muted);max-width:640px;margin:0;font-size:16px;line-height:1.6}
+.learn-hero-stats{display:flex;gap:26px;flex-wrap:wrap;margin-top:22px}
+.learn-hero-stats div b{font-family:var(--font-display);font-size:26px;display:block;line-height:1}
+.learn-hero-stats div span{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--on-navy-muted);font-weight:700}
+.learn-toolbar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-xl);padding:16px 18px;box-shadow:var(--shadow);margin-top:22px}
+.learn-search{flex:1 1 260px;display:flex;align-items:center;gap:10px;background:var(--surface3);border:1.5px solid var(--line);border-radius:999px;padding:0 18px;min-height:50px}
+.learn-search:focus-within{border-color:var(--primary);box-shadow:0 0 0 3px var(--primary-soft)}
+.learn-search svg{flex:none;color:var(--muted)}
+.learn-search input{flex:1;border:0;background:transparent;font:inherit;font-size:15.5px;color:var(--ink);outline:none;min-width:0}
+.learn-year{display:flex;align-items:center;gap:10px;font-weight:700;font-size:14px;color:var(--ink2)}
+.learn-year select{min-height:50px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface3);font:inherit;font-weight:700;padding:0 16px;color:var(--ink)}
+.learn-count{font-size:13.5px;color:var(--muted);font-weight:600}
+.strand-head{display:flex;align-items:baseline;gap:12px;margin:34px 0 16px}
+.strand-head h3{font-family:var(--font-display);font-size:24px;margin:0;font-weight:600}
+.strand-head span{color:var(--muted);font-size:13.5px;font-weight:600}
+.strand-rule{flex:1;height:1px;background:var(--line2);opacity:.55;align-self:center}
+.learn-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.learn-card{position:relative;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-xl);padding:22px 22px 18px;box-shadow:var(--shadow);cursor:pointer;font:inherit;color:var(--ink);display:flex;flex-direction:column;gap:8px;transition:transform .15s ease,border-color .15s ease,box-shadow .15s ease;width:100%}
+.learn-card:hover{transform:translateY(-3px);border-color:var(--primary-mid)}
+.learn-card .lc-strand{font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;color:var(--primary-text)}
+.learn-card h4{font-family:var(--font-display);font-size:20px;line-height:1.25;margin:0;font-weight:600}
+.learn-card p{margin:0;color:var(--muted);font-size:14.5px;line-height:1.55;flex:1}
+.learn-card .lc-meta{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:12.5px;font-weight:700;color:var(--muted)}
+.lc-chip{background:var(--surface2);border:1px solid var(--line);border-radius:999px;padding:4px 10px}
+.lc-state{margin-left:auto;border-radius:999px;padding:5px 12px;font-size:12.5px;font-weight:800}
+.lc-state.todo{background:var(--surface2);color:var(--muted);border:1px solid var(--line)}
+.lc-state.done{background:var(--green-bg);color:var(--primary-text);border:1px solid var(--green-border)}
+.lc-state.best{background:var(--gold-soft);color:var(--gold-dark);border:1px solid var(--gold-border)}
+.learn-empty{background:var(--surface);border:1.5px dashed var(--line2);border-radius:var(--r-xl);padding:36px;text-align:center;color:var(--muted);margin-top:22px}
+.learn-guest{margin-top:16px;background:var(--gold-soft);border:1px solid var(--gold-border);color:var(--gold-dark);border-radius:var(--r-md);padding:13px 18px;font-size:14px;font-weight:600}
+/* Lesson page */
+.lesson-top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:6px}
+.back-link{background:none;border:0;font:inherit;font-weight:800;color:var(--primary-text);cursor:pointer;padding:10px 4px;min-height:44px}
+.lesson-head h2{font-family:var(--font-display);font-size:clamp(28px,4.6vw,40px);margin:4px 0 8px;line-height:1.15;font-weight:600}
+.lesson-meta{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 4px}
+.lesson-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-xl);padding:28px;box-shadow:var(--shadow);margin-top:20px}
+.lesson-card>h3{font-family:var(--font-display);font-size:22px;margin:0 0 14px;font-weight:600;display:flex;align-items:center;gap:10px}
+.lesson-card>h3 .step-badge{background:var(--primary);color:var(--on-primary);font-family:var(--font-body);font-size:12px;font-weight:800;border-radius:999px;padding:4px 11px;letter-spacing:.06em}
+.lesson-body p{font-size:16.5px;line-height:1.75;color:var(--ink2);margin:0 0 14px}
+.lesson-body p:last-child{margin-bottom:0}
+.vocab{background:var(--primary-soft);color:var(--primary-text);border-radius:6px;padding:1px 7px;font-weight:800;white-space:nowrap}
+.remember{margin-top:20px;background:linear-gradient(120deg,var(--gold-soft),var(--surface3));border:1px solid var(--gold-border);border-left:6px solid var(--gold);border-radius:var(--r-md);padding:16px 20px;font-size:16px;line-height:1.6;color:var(--ink)}
+.remember b{color:var(--gold-dark);text-transform:uppercase;font-size:12px;letter-spacing:.12em;display:block;margin-bottom:4px}
+/* Animation stage */
+.anim-stage{background:var(--surface3);border:1px solid var(--line);border-radius:var(--r-lg);padding:26px 20px 18px;min-height:230px;display:flex;align-items:center;justify-content:center;overflow-x:auto}
+.anim-inner{animation:animIn .35s ease both;max-width:100%}
+@keyframes animIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.anim-cap{text-align:center;font-size:16px;line-height:1.6;color:var(--ink2);margin:16px auto 4px;max-width:620px;min-height:26px}
+.anim-controls{display:flex;align-items:center;gap:12px;justify-content:center;margin-top:14px;flex-wrap:wrap}
+.anim-dots{display:flex;gap:7px}
+.anim-dots span{width:9px;height:9px;border-radius:50%;background:var(--line2);transition:background .2s,transform .2s}
+.anim-dots span.on{background:var(--primary);transform:scale(1.25)}
+.anim-step-label{font-size:13px;font-weight:700;color:var(--muted)}
+.anim-svg{max-width:100%;height:auto;display:block;margin:0 auto}
+.anim-svg text{font-family:var(--font-body);font-weight:700;fill:var(--ink)}
+.anim-expr{font-family:var(--font-display);font-size:clamp(26px,5vw,40px);text-align:center;line-height:1.3;color:var(--ink);padding:18px 8px}
+.anim-expr .hl{background:var(--gold-soft);border:1.5px solid var(--gold-border);border-radius:10px;padding:0 10px;color:var(--gold-dark)}
+.anim-note{text-align:center;color:var(--muted);font-size:15px;margin-top:8px}
+.anim-column{font-family:var(--font-mono);font-size:clamp(22px,5vw,32px);line-height:1.45;letter-spacing:.14em;color:var(--ink);white-space:pre}
+.anim-column .hl{background:var(--gold-soft);border-radius:6px;color:var(--gold-dark);box-shadow:inset 0 0 0 1.5px var(--gold-border)}
+.anim-table{border-collapse:collapse;margin:0 auto;font-size:16px}
+.anim-table th,.anim-table td{border:1px solid var(--line2);padding:9px 20px;text-align:center;background:var(--surface)}
+.anim-table th{background:var(--primary-soft);color:var(--primary-text);font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+.anim-table tr.hl td{background:var(--gold-soft);font-weight:800}
+.anim-seq{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;padding:14px 4px}
+.anim-seq .term{position:relative;background:var(--surface);border:2px solid var(--line2);border-radius:14px;min-width:58px;padding:14px 10px;text-align:center;font-family:var(--font-display);font-size:24px}
+.anim-seq .term.hl{border-color:var(--gold);background:var(--gold-soft)}
+.anim-seq .diff{align-self:flex-start;background:var(--primary);color:var(--on-primary);font-weight:800;font-size:13px;border-radius:999px;padding:3px 10px;margin-top:-8px}
+.anim-balance{display:flex;align-items:flex-start;justify-content:center;gap:0;padding:10px 4px}
+.anim-pan{flex:1;max-width:240px;text-align:center}
+.anim-pan .pan-expr{font-family:var(--font-display);font-size:clamp(22px,4.6vw,32px);background:var(--surface);border:2px solid var(--line2);border-radius:16px;padding:16px 10px}
+.anim-pan .pan-bar{height:8px;background:var(--primary);border-radius:99px;margin:14px 6px 0}
+.anim-eq{font-family:var(--font-display);font-size:32px;padding:12px 14px;color:var(--muted)}
+/* Worked examples */
+.example{border:1px solid var(--line);border-radius:var(--r-lg);padding:20px 22px;margin-top:14px;background:var(--surface3)}
+.example h4{margin:0 0 6px;font-size:15px;letter-spacing:.04em;color:var(--primary-text);text-transform:uppercase}
+.example .ex-q{font-size:17px;font-weight:700;line-height:1.55;margin:0 0 12px;color:var(--ink)}
+.example ol{margin:0;padding-left:24px;color:var(--ink2);font-size:15.5px;line-height:1.7}
+.example ol li{margin-bottom:6px}
+.example .ex-answer{margin-top:12px;background:var(--green-bg);border:1px solid var(--green-border);border-radius:var(--r-md);padding:11px 16px;font-weight:800;color:var(--primary-text)}
+/* Quiz */
+.quiz-progress{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.quiz-progress .bar{flex:1}
+.quiz-q{font-size:19px;font-weight:700;line-height:1.6;color:var(--ink);margin:0 0 16px}
+.quiz-opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.quiz-opt{display:flex;align-items:center;gap:12px;text-align:left;background:var(--surface3);border:2px solid var(--line);border-radius:var(--r-lg);padding:15px 18px;min-height:58px;font:inherit;font-size:16.5px;font-weight:700;color:var(--ink);cursor:pointer;transition:border-color .15s,background .15s,transform .1s}
+.quiz-opt:hover:not(:disabled){border-color:var(--primary-mid);transform:translateY(-1px)}
+.quiz-opt .letter{flex:none;width:32px;height:32px;border-radius:50%;background:var(--surface2);border:1.5px solid var(--line2);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;color:var(--muted)}
+.quiz-opt.correct{background:var(--green-bg);border-color:var(--primary)}
+.quiz-opt.correct .letter{background:var(--primary);color:var(--on-primary);border-color:var(--primary)}
+.quiz-opt.wrong{background:var(--rose-soft);border-color:var(--rose)}
+.quiz-opt.wrong .letter{background:var(--rose);color:#fff;border-color:var(--rose)}
+.quiz-opt:disabled{cursor:default;opacity:.92}
+.quiz-feedback{margin-top:16px;border-radius:var(--r-md);padding:15px 18px;font-size:15.5px;line-height:1.65}
+.quiz-feedback.good{background:var(--green-bg);border:1px solid var(--green-border);color:var(--ink2)}
+.quiz-feedback.bad{background:var(--rose-soft);border:1px solid var(--rose-border);color:var(--ink2)}
+.quiz-feedback b{display:block;margin-bottom:3px}
+.quiz-actions{display:flex;gap:12px;justify-content:flex-end;margin-top:18px;flex-wrap:wrap}
+.quiz-score{text-align:center;padding:10px 0 4px}
+.quiz-score .big{font-family:var(--font-display);font-size:56px;line-height:1;color:var(--primary-text)}
+.quiz-score .stars{font-size:30px;letter-spacing:6px;margin:8px 0}
+.quiz-score p{color:var(--muted);font-size:16px;line-height:1.6;max-width:480px;margin:6px auto}
+.lesson-foot{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.lesson-foot .btn{flex:1;min-width:200px}
+.topic-nav{display:flex;justify-content:space-between;gap:12px;margin-top:18px;flex-wrap:wrap}
+.topic-nav button{background:none;border:0;font:inherit;font-weight:800;color:var(--primary-text);cursor:pointer;padding:12px 6px;min-height:44px;text-align:left}
+.topic-nav button:disabled{color:var(--muted2);cursor:default}
+.learn-link-btn{margin-top:12px}
+@media (max-width:640px){
+  .learn-hero{padding:28px 22px 24px}
+  .lesson-card{padding:22px 18px}
+  .quiz-opts{grid-template-columns:1fr}
+  .learn-grid{grid-template-columns:1fr}
+  .anim-stage{padding:18px 10px 12px;min-height:190px}
+}
+.topic-row{grid-template-columns:minmax(150px,1fr) minmax(110px,2fr) auto auto}
+@media (max-width:640px){.topic-row{grid-template-columns:1fr auto}.topic-row .topic-bar{display:none}}
+
 /* ---------- Reduced motion ---------- */
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{transition:none!important;animation:none!important}
@@ -1025,6 +1150,7 @@ html.auth-pending #view-loading{display:flex!important}
     <div class="nav-track">
       <button class="navbtn active" id="navHome" onclick="goHome()">Home</button>
       <button class="navbtn" id="navPractice" onclick="showHome()">Practice</button>
+      <button class="navbtn" id="navLearn" onclick="showLearn()">Learn</button>
       <button class="navbtn" id="navSyllabus" onclick="showSyllabus()">Syllabus</button>
     </div>
     <span id="authLoggedOut" style="display:flex;gap:8px;align-items:center">
@@ -1203,6 +1329,15 @@ html.auth-pending #view-loading{display:flex!important}
     </div>
   </div>
   <p class="footer">120 papers &nbsp;·&nbsp; 1200 questions &nbsp;·&nbsp; GL &amp; CEM style &nbsp;·&nbsp; Medium to hard &nbsp;·&nbsp; For practice at home</p>
+</div>
+
+<!-- LEARN -->
+<div id="view-learn" class="hidden">
+  <div class="wrap">
+    <div id="learnIndex"></div>
+    <div id="learnLesson" class="hidden"></div>
+  </div>
+  <p class="footer">Learn the method &nbsp;·&nbsp; Worked examples &nbsp;·&nbsp; 5-question quizzes &nbsp;·&nbsp; Then beat the timer in Practice</p>
 </div>
 
 <!-- SYLLABUS -->
@@ -1413,7 +1548,7 @@ let profile={name:'', avatar:'🦊', year:'Year 5', favourite:'maths'};
 const STORAGE_KEY='eleven-plus-mock-tests-v1';
 function saveState(){
   try{
-    localStorage.setItem(STORAGE_KEY, JSON.stringify({profile:profile, best:best, history:history}));
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({profile:profile, best:best, history:history, learn:learnProgress}));
   }catch(e){}
   scheduleCloudSave();
 }
@@ -1421,12 +1556,13 @@ function progressCount(p){
   var n=0;
   if(p&&Array.isArray(p.history)) n+=p.history.length;
   if(p&&p.best&&typeof p.best==='object') n+=Object.keys(p.best).length;
+  if(p&&p.learn&&typeof p.learn==='object') n+=Object.keys(p.learn).length;
   return n;
 }
 /* Merge two progress copies so neither side can wipe the other: keep the
    higher score per paper, and keep every finished attempt from both. */
 function mergeProgress(local, cloud){
-  var merged={profile:local.profile, best:{}, history:[]};
+  var merged={profile:local.profile, best:{}, history:[], learn:{}};
   if(cloud.profile&&cloud.profile.name) merged.profile=cloud.profile;
   var allBest={};
   [cloud.best, local.best].forEach(function(b){
@@ -1449,6 +1585,17 @@ function mergeProgress(local, cloud){
     seen[id]=true;
     merged.history.push(h);
   });
+  [cloud.learn, local.learn].forEach(function(lp){
+    if(!lp||typeof lp!=='object') return;
+    Object.keys(lp).forEach(function(k){
+      var v=lp[k]; if(!v||typeof v!=='object') return;
+      var cur=merged.learn[k]||{best:0,done:false};
+      merged.learn[k]={
+        best:Math.max(typeof cur.best==='number'?cur.best:0, typeof v.best==='number'?v.best:0),
+        done:!!(cur.done||v.done)
+      };
+    });
+  });
   return merged;
 }
 function showCloudStatus(kind, msg){
@@ -1468,10 +1615,10 @@ function saveToCloud(){
   if(!fbUser || !fbDb) return Promise.resolve();
   /* Never let an empty on-device copy overwrite real progress already in
      the cloud — that is how a second device used to wipe the first. */
-  if(cloudHadData && progressCount({history:history, best:best})===0){
+  if(cloudHadData && progressCount({history:history, best:best, learn:learnProgress})===0){
     return Promise.resolve();
   }
-  var payload={profile:profile, best:best, history:history, parentEmail:fbUser.email||'', updatedAt: fbApi.serverTimestamp()};
+  var payload={profile:profile, best:best, history:history, learn:learnProgress, parentEmail:fbUser.email||'', updatedAt: fbApi.serverTimestamp()};
   return fbApi.setDoc(fbApi.doc(fbDb,'users',fbUser.uid), payload, {merge:true}).then(function(){
     cloudDocExists=true; if(progressCount(payload)>0) cloudHadData=true;
     setCloudPill(true);
@@ -1534,8 +1681,8 @@ function goHome(){ if(fbUser){ showHome(); } else { showLanding(); } }
 function goAuth(mode){ closeAccountMenu(); showLanding(); focusAuth(mode||'signup'); }
 document.addEventListener('click', function(ev){ var w=document.getElementById('accountMenuWrap'); if(w && !w.contains(ev.target)) closeAccountMenu(); });
 document.addEventListener('keydown', function(ev){ if(ev.key==='Escape') closeAccountMenu(); });
-function enterAsGuest(){ resolveAuth(); document.getElementById('view-syllabus').classList.add('hidden'); document.getElementById('view-landing').classList.add('hidden'); document.getElementById('view-auth-required').classList.add('hidden'); document.getElementById('view-progress').classList.add('hidden'); document.getElementById('view-home').classList.remove('hidden'); setNav('practice'); updateProfileUI(); updateAuthUI(); renderCards(); window.scrollTo(0,0); }
-function showLanding(){ resolveAuth(); clearInterval(timerId); closeAccountMenu(); ['view-home','view-progress','view-exam','view-results','view-auth-required','view-syllabus'].forEach(function(id){document.getElementById(id).classList.add('hidden');}); document.getElementById('view-landing').classList.remove('hidden'); setNav('home'); updateAuthUI(); window.scrollTo(0,0); }
+function enterAsGuest(){ resolveAuth(); document.getElementById('view-syllabus').classList.add('hidden'); hideLearn(); document.getElementById('view-landing').classList.add('hidden'); document.getElementById('view-auth-required').classList.add('hidden'); document.getElementById('view-progress').classList.add('hidden'); document.getElementById('view-home').classList.remove('hidden'); setNav('practice'); updateProfileUI(); updateAuthUI(); renderCards(); window.scrollTo(0,0); }
+function showLanding(){ resolveAuth(); clearInterval(timerId); closeAccountMenu(); ['view-home','view-progress','view-exam','view-results','view-auth-required','view-syllabus','view-learn'].forEach(function(id){document.getElementById(id).classList.add('hidden');}); document.getElementById('view-landing').classList.remove('hidden'); setNav('home'); updateAuthUI(); window.scrollTo(0,0); }
 function handleSignup(ev){
   ev.preventDefault(); clearAuthMsgs();
   if(!fbAuth){ showAuthError('Firebase did not load — check your connection and refresh.'); return; }
@@ -1549,7 +1696,7 @@ function handleSignup(ev){
     fbUser=cred.user;
     profile.name=childName; profile.year=year; profile.favourite=fav; if(!profile.avatar) profile.avatar='🦊';
     subjectFilter=fav;
-    try{ localStorage.setItem(STORAGE_KEY, JSON.stringify({profile:profile,best:best,history:history})); }catch(e){}
+    try{ localStorage.setItem(STORAGE_KEY, JSON.stringify({profile:profile,best:best,history:history,learn:learnProgress})); }catch(e){}
     return saveToCloud();
   }).then(function(){
     btn.disabled=false; btn.textContent='Create account & start practising →';
@@ -1603,11 +1750,11 @@ function initAuth(){
       // side silently wipe the other. An empty cloud copy must not erase
       // real progress on this device, and an empty device must not upload
       // a blank copy over real progress in the cloud.
-      var localCopy={profile:profile, best:best, history:history};
+      var localCopy={profile:profile, best:best, history:history, learn:learnProgress};
       fbApi.getDoc(fbApi.doc(fbDb,'users',user.uid)).then(function(snap){
         if(snap.exists()){
           var d=snap.data()||{};
-          var cloudCopy={profile:d.profile||{}, best:d.best||{}, history:Array.isArray(d.history)?d.history:[]};
+          var cloudCopy={profile:d.profile||{}, best:d.best||{}, history:Array.isArray(d.history)?d.history:[], learn:(d.learn&&typeof d.learn==='object')?d.learn:{}};
           cloudDocExists=true;
           cloudHadData=progressCount(cloudCopy)>0;
           var localCount=progressCount(localCopy);
@@ -1617,17 +1764,17 @@ function initAuth(){
             // sign-in): keep this device's progress and upload it below.
           } else if(cloudHadData && localCount===0){
             if(cloudCopy.profile&&cloudCopy.profile.name) profile=cloudCopy.profile;
-            best=cloudCopy.best; history=cloudCopy.history;
+            best=cloudCopy.best; history=cloudCopy.history; learnProgress=cloudCopy.learn||{};
           } else if(cloudHadData && localCount>0){
             var merged=mergeProgress(localCopy, cloudCopy);
-            profile=merged.profile; best=merged.best; history=merged.history;
+            profile=merged.profile; best=merged.best; history=merged.history; learnProgress=merged.learn||{};
             mergedNow=true;
           }
           if(profile.favourite && PAPERS[profile.favourite]) subjectFilter=profile.favourite;
           try{ localStorage.setItem(STORAGE_KEY, JSON.stringify({profile:profile,best:best,history:history})); }catch(e){}
           if(mergedNow) showCloudStatus('ok','Progress from this device and the cloud has been combined — nothing was lost.');
           // Upload the merged (or kept) copy, unless there is nothing to save.
-          if(progressCount({history:history, best:best})>0) return saveToCloud();
+          if(progressCount({history:history, best:best, learn:learnProgress})>0) return saveToCloud();
         } else {
           // No cloud copy yet: only upload if this device actually has
           // progress. Uploading an empty copy would create a blank cloud
@@ -1677,6 +1824,14 @@ function loadState(){
       }).map(function(h){
         return {key:h.key, paper:h.paper, score:h.score, pct:typeof h.pct==='number'?h.pct:h.score*10, time:typeof h.time==='string'?h.time:'', secs:typeof h.secs==='number'?h.secs:0, when:typeof h.when==='string'?h.when:''};
       });
+    }
+    if(data.learn&&typeof data.learn==='object'&&!Array.isArray(data.learn)){
+      var cleanLearn={};
+      Object.keys(data.learn).forEach(function(k){
+        var v=data.learn[k];
+        if(v&&typeof v==='object') cleanLearn[k]={best:typeof v.best==='number'?v.best:0, done:!!v.done};
+      });
+      learnProgress=cleanLearn;
     }
   }catch(e){}
 }
@@ -1854,10 +2009,11 @@ function setNav(which){
   var h=document.getElementById('navHome'); if(h) h.classList.toggle('active',which==='home');
   var p=document.getElementById('navPractice'); if(p) p.classList.toggle('active',which==='practice');
   var s=document.getElementById('navSyllabus'); if(s) s.classList.toggle('active',which==='syllabus');
+  var l=document.getElementById('navLearn'); if(l) l.classList.toggle('active',which==='learn');
 }
 function showSyllabus(){
   clearInterval(timerId); closeAccountMenu(); resolveAuth();
-  ['view-landing','view-home','view-progress','view-exam','view-results','view-auth-required'].forEach(function(id){document.getElementById(id).classList.add('hidden');});
+  ['view-landing','view-home','view-progress','view-exam','view-results','view-auth-required','view-learn'].forEach(function(id){document.getElementById(id).classList.add('hidden');});
   document.getElementById('view-syllabus').classList.remove('hidden');
   setNav('syllabus'); updateAuthUI(); renderSyllabus(); window.scrollTo(0,0);
 }
@@ -1877,7 +2033,8 @@ function renderSyllabus(){
           return '<div class="topic-item"><div class="topic-name">'+tp.name+'</div>'
             +'<p class="topic-covers">'+tp.covers+'</p>'
             +'<div class="topic-types">'+tp.questionTypes.map(function(q){return '<span>'+q+'</span>';}).join('')+'</div>'
-            +'<p class="topic-tip">'+tp.tip+'</p></div>';
+            +'<p class="topic-tip">'+tp.tip+'</p>'
+            +(key==='maths'?learnLinkButton(SYLLABUS.maths.topics.indexOf(tp)):'')+'</div>';
         }).join('')+'</div></article>';
   }).join('');
 }
@@ -1890,7 +2047,7 @@ function showProgress(){
   document.getElementById('view-results').classList.add('hidden');
   document.getElementById('view-progress').classList.add('hidden');
   document.getElementById('view-auth-required').classList.add('hidden');
-  document.getElementById('view-syllabus').classList.add('hidden');
+  document.getElementById('view-syllabus').classList.add('hidden'); hideLearn();
   setNav('practice'); updateAuthUI();
   if(!fbUser){ document.getElementById('view-auth-required').classList.remove('hidden'); window.scrollTo(0,0); return; }
   document.getElementById('view-progress').classList.remove('hidden');
@@ -1928,7 +2085,9 @@ function renderTopicProgress(){
     var weak=r.pct<60;
     return '<div class="topic-row'+(weak?' topic-weak':'')+'"><span>'+PAPERS[r.key].icon+' '+r.topic+(weak?' <b>· needs work</b>':'')+'</span>'
       +'<span class="topic-bar"><span class="topic-bar-fill" style="width:'+r.pct+'%"></span></span>'
-      +'<span class="topic-pct">'+r.got+'/'+r.total+' · '+r.pct+'%</span></div>';
+      +'<span class="topic-pct">'+r.got+'/'+r.total+' · '+r.pct+'%</span>'
+      +(r.key==='maths'?'<button class="btn btn-outline btn-small" onclick="openLearnForTopicName(\''+encodeURIComponent(r.topic)+'\')">📘 Learn</button>':'<span></span>')
+      +'</div>';
   }).join('');
 }
 function renderOverviewInto(id){
@@ -1964,7 +2123,7 @@ function startExam(key,pi){
   closeModal(); currentKey=key; currentPaper=pi||0; currentIdx=0; answers=Array(10).fill(null);
   PAPERS[key].questions=ALLQ[key][currentPaper];
   const p=PAPERS[key]; totalTime=p.mins*60; timeLeft=totalTime; startStamp=Date.now();
-  document.getElementById('view-home').classList.add('hidden'); document.getElementById('view-results').classList.add('hidden'); document.getElementById('view-progress').classList.add('hidden'); document.getElementById('view-auth-required').classList.add('hidden'); document.getElementById('view-syllabus').classList.add('hidden'); document.getElementById('view-exam').classList.remove('hidden'); setNav('practice');
+  document.getElementById('view-home').classList.add('hidden'); document.getElementById('view-results').classList.add('hidden'); document.getElementById('view-progress').classList.add('hidden'); document.getElementById('view-auth-required').classList.add('hidden'); document.getElementById('view-syllabus').classList.add('hidden'); hideLearn(); document.getElementById('view-exam').classList.remove('hidden'); setNav('practice');
   document.getElementById('examSubject').textContent=p.title+' • Medium–Hard';
   document.getElementById('examTitle').textContent=p.title+' Mock Paper '+(currentPaper+1)+' of 30 — 10 Questions';
   clearInterval(timerId); timerId=setInterval(tick,1000); tick(); renderQuestion(); window.scrollTo(0,0);
@@ -2018,7 +2177,7 @@ function submitExam(auto){
   else if(score>=7){verdict='Strong — you are on track 👍';advice='A solid 11+ score. Read the explanations for the ones you missed — those topics are your quickest wins before the real test.';}
   else if(score>=5){verdict='Good effort — building nicely';advice='You have the foundations. Go through every explanation below, note the methods, then retake the paper in a few days and watch the score rise.';}
   else{verdict='A brave attempt — now learn from it 💪';advice='These papers are deliberately hard. The review below is the most valuable part: work through it slowly with a parent, then try again. Every explanation teaches an exam method.';}
-  document.getElementById('view-exam').classList.add('hidden'); document.getElementById('view-progress').classList.add('hidden'); document.getElementById('view-auth-required').classList.add('hidden'); document.getElementById('view-syllabus').classList.add('hidden'); document.getElementById('view-results').classList.remove('hidden');
+  document.getElementById('view-exam').classList.add('hidden'); document.getElementById('view-progress').classList.add('hidden'); document.getElementById('view-auth-required').classList.add('hidden'); document.getElementById('view-syllabus').classList.add('hidden'); hideLearn(); document.getElementById('view-results').classList.remove('hidden');
   document.getElementById('scoreHero').innerHTML=`<div style="font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:800;color:#F5C66B">${p.title} Mock Paper ${currentPaper+1} ${auto?'• Time ran out — auto-submitted':''}</div><div class="big">${score}<small> / 10</small></div><div style="font-size:21px;font-weight:800;margin-top:6px">${verdict}</div><p style="color:var(--muted);max-width:560px;margin:9px auto 0;font-size:15px;line-height:1.6">${advice}</p><div class="score-ring"><span>⭐ Stars earned: ${score} (${starsFor(score)})</span><span>🎯 Score: ${pct}%</span><span>⏱ Time: ${fmtTime(elapsed)} of ${p.mins} mins</span><span>✓ Correct: ${score}</span><span>To improve: ${10-score}</span></div>`;
   document.getElementById('retakeBtn').onclick=()=>startExam(currentKey,currentPaper);
   document.getElementById('reviewList').innerHTML=p.questions.map((q,i)=>{
@@ -2036,7 +2195,1617 @@ function submitExam(auto){
 function filterReview(kind){
   document.querySelectorAll('.review-card').forEach(c=>{ c.style.display=(kind==='all'||c.dataset.kind===kind)?'':'none'; });
 }
-function showHome(){resolveAuth(); clearInterval(timerId); var lv=document.getElementById('view-landing'); if(lv) lv.classList.add('hidden'); document.getElementById('view-exam').classList.add('hidden'); document.getElementById('view-results').classList.add('hidden'); document.getElementById('view-progress').classList.add('hidden'); document.getElementById('view-auth-required').classList.add('hidden'); document.getElementById('view-syllabus').classList.add('hidden'); document.getElementById('view-home').classList.remove('hidden'); setNav('practice'); updateProfileUI(); updateAuthUI(); renderCards(); window.scrollTo(0,0);}
+function showHome(){resolveAuth(); clearInterval(timerId); var lv=document.getElementById('view-landing'); if(lv) lv.classList.add('hidden'); document.getElementById('view-exam').classList.add('hidden'); document.getElementById('view-results').classList.add('hidden'); document.getElementById('view-progress').classList.add('hidden'); document.getElementById('view-auth-required').classList.add('hidden'); document.getElementById('view-syllabus').classList.add('hidden'); hideLearn(); document.getElementById('view-home').classList.remove('hidden'); setNav('practice'); updateProfileUI(); updateAuthUI(); renderCards(); window.scrollTo(0,0);}
+var LEARN_Y4A = [
+{
+  id: "y4-place-value",
+  strand: "Number",
+  title: "Place value to 1,000,000 and rounding",
+  blurb: "Read, order and compare big numbers, and round them with confidence.",
+  mins: 8,
+  keywords: "rounding millions digits value order compare powers of ten",
+  intro: "<p>Every digit in a number has a job. Its <b class=\"vocab\">place value</b> tells you how much it is worth. In 438,215, the 4 is worth 400,000 because it sits in the hundred-thousands place, while the 5 is worth just 5 ones.</p><p>Reading a big number in chunks makes it easier. Split 438,215 into 438 thousands and 215 ones, then say it as four hundred and thirty-eight thousand, two hundred and fifteen. Counting in <b class=\"vocab\">powers of 10</b> means adding 10, 100, 1,000 or more each time, so only one place changes.</p><p>To <b class=\"vocab\">round</b> a number, look at the digit just to the right of the place you are rounding to. If it is 5 or more, round up. If it is 4 or less, keep the digit the same and turn the rest into zeros.</p>",
+  remember: "Look at the digit to the right: 5 or more rounds up, 4 or less stays the same.",
+  anim: { type: "placevalue", title: "Watch it work", digits: "438215", steps: [
+    { cap: "Start with 438,215. Read it in chunks: 438 thousands and 215 ones.", col: 0, note: "4 hundred-thousands = 400,000" },
+    { cap: "Move along one place. Each place is ten times smaller than the one before it.", col: 1, note: "3 ten-thousands = 30,000" },
+    { cap: "The 8 sits in the thousands place, so it is worth eight thousand.", col: 2, note: "8 thousands = 8,000" },
+    { cap: "The last three digits make 215: two hundreds, one ten and five ones.", col: 5, note: "5 ones = 5" }
+  ] },
+  examples: [
+    { title: "Example 1", q: "What is the value of the digit 7 in 472,908?", steps: ["Find where the 7 sits: it is in the ten-thousands place.", "Seven ten-thousands are worth 7 × 10,000.", "7 × 10,000 = 70,000."], answer: "70,000" },
+    { title: "Example 2", q: "Round 486,372 to the nearest 10,000.", steps: ["The ten-thousands digit is 8, so the answer will end in 0,000.", "Look at the digit to its right: the thousands digit is 6.", "6 is 5 or more, so round the 8 up to 9 and replace the rest with zeros."], answer: "490,000" },
+    { title: "Example 3", q: "Put these numbers in order, smallest first: 305,410, 350,140 and 305,140.", steps: ["Compare the hundred-thousands digits first: they are all 3.", "Compare the ten-thousands digits: 305,410 and 305,140 have 0, but 350,140 has 5, so 350,140 is the largest.", "Between 305,410 and 305,140, compare the hundreds: 4 hundreds beats 1 hundred, so 305,140 is smaller."], answer: "305,140, 305,410, 350,140" }
+  ],
+  quiz: [
+    { q: "What is the value of the digit 6 in 261,407?", opts: ["6,000", "60,000", "600,000", "600"], ans: 1, exp: "The 6 is in the ten-thousands place, so it is worth 6 × 10,000 = 60,000." },
+    { q: "Round 374,581 to the nearest 1,000.", opts: ["374,000", "374,600", "375,000", "380,000"], ans: 2, exp: "The hundreds digit is 5, so round the thousands digit 4 up to 5, giving 375,000." },
+    { q: "Which of these numbers is the largest?", opts: ["809,120", "890,102", "809,210", "890,021"], ans: 1, exp: "890,102 and 890,021 have 9 ten-thousands. Of those, 890,102 has more hundreds, so it is largest." },
+    { q: "Count in ten-thousands: 47,000, 57,000, 67,000, … What comes next?", opts: ["68,000", "67,100", "107,000", "77,000"], ans: 3, exp: "Each step adds 10,000, so 67,000 + 10,000 = 77,000." },
+    { q: "Round 649,500 to the nearest 100,000.", opts: ["600,000", "650,000", "700,000", "640,000"], ans: 0, exp: "The ten-thousands digit is 4, which is less than 5, so the 6 stays the same: 600,000." }
+  ]
+},
+{
+  id: "y4-negative-numbers",
+  strand: "Number",
+  title: "Negative numbers",
+  blurb: "Count through zero, read temperatures below freezing and find differences.",
+  mins: 7,
+  keywords: "negative positive zero temperature difference number line colder",
+  intro: "<p>Numbers do not stop at zero. Below zero we use <b class=\"vocab\">negative numbers</b>, written with a minus sign, like −3. On a number line they sit to the left of zero, and the further left you go, the smaller the number gets.</p><p>That means −9 is smaller than −2, even though 9 is bigger than 2. Think of temperatures: −9 °C is much colder than −2 °C.</p><p>To find the <b class=\"vocab\">difference</b> between a negative and a positive number, count up from the negative number to zero, then keep counting to the positive number. Adding the two jumps gives the total gap.</p>",
+  remember: "The further left a number is on the number line, the smaller it is.",
+  anim: { type: "numberline", title: "Watch it work", min: -10, max: 10, steps: [
+    { cap: "Zero sits in the middle. Positive numbers go right and negative numbers go left.", point: 0, marks: [{ v: 0, label: "0" }] },
+    { cap: "A temperature of −4 °C is four steps to the left of zero.", point: -4, marks: [{ v: 0, label: "0" }, { v: -4, label: "−4 °C" }] },
+    { cap: "By lunchtime it has warmed up to 7 °C, seven steps to the right of zero.", point: 7, marks: [{ v: -4, label: "−4 °C" }, { v: 7, label: "7 °C" }] },
+    { cap: "Count the gap: 4 steps up to zero, then 7 more steps. The difference is 11 degrees.", marks: [{ v: -4, label: "−4 °C" }, { v: 7, label: "7 °C" }], jump: { from: -4, to: 7, label: "+11" } }
+  ] },
+  examples: [
+    { title: "Example 1", q: "The temperature is −4 °C in the morning and 7 °C at lunchtime. What is the difference?", steps: ["Count from −4 up to 0: that is 4 degrees.", "Count from 0 up to 7: that is 7 more degrees.", "Add the jumps: 4 + 7 = 11."], answer: "11 degrees" },
+    { title: "Example 2", q: "Count backwards in twos from 2. Write the next three numbers.", steps: ["Start at 2 and take away 2 to reach 0.", "Take away 2 again. You pass through zero into negative numbers: −2.", "Take away 2 once more: −4."], answer: "0, −2, −4" },
+    { title: "Example 3", q: "What is the difference between −8 and 5?", steps: ["Count from −8 up to 0: 8 steps.", "Count from 0 up to 5: 5 steps.", "8 + 5 = 13, so the numbers are 13 apart."], answer: "13" }
+  ],
+  quiz: [
+    { q: "Which temperature is the coldest?", opts: ["−3 °C", "0 °C", "−7 °C", "2 °C"], ans: 2, exp: "−7 is furthest to the left of zero, so it is the smallest and coldest." },
+    { q: "The temperature is −6 °C and rises by 9 degrees. What is it now?", opts: ["−15 °C", "15 °C", "−3 °C", "3 °C"], ans: 3, exp: "Rising 6 degrees takes you to 0 °C, then 3 more degrees takes you to 3 °C." },
+    { q: "Which of these numbers is the smallest?", opts: ["−2", "4", "−9", "0"], ans: 2, exp: "−9 is furthest left on the number line, so it is the smallest." },
+    { q: "What is the difference between 6 and −4?", opts: ["2", "10", "−10", "24"], ans: 1, exp: "From −4 to 0 is 4 steps and from 0 to 6 is 6 steps, so the difference is 4 + 6 = 10." },
+    { q: "Count backwards in threes from 1: 1, −2, −5, … What comes next?", opts: ["−8", "−7", "−2", "−6"], ans: 0, exp: "Each step takes away 3, so −5 − 3 = −8." }
+  ]
+},
+{
+  id: "y4-roman-numerals",
+  strand: "Number",
+  title: "Roman numerals to 1,000 (M)",
+  blurb: "Read and write numbers with I, V, X, L, C, D and M, including years.",
+  mins: 8,
+  keywords: "roman numerals I V X L C D M years subtractive",
+  intro: "<p>The Romans wrote numbers with seven letters: I is 1, V is 5, X is 10, L is 50, C is 100, D is 500 and M is 1,000. Most of the time you simply add the letters together, so VIII is 5 + 1 + 1 + 1 = 8.</p><p>There is a clever trick for numbers just below a bigger letter. When a smaller letter comes <i>before</i> a bigger one, you subtract it instead. These <b class=\"vocab\">subtractive pairs</b> are IV (4), IX (9), XL (40), XC (90), CD (400) and CM (900).</p><p>Roman numerals still appear on clocks, in book chapters and in <b class=\"vocab\">years</b> carved on buildings. The year 1066, for example, is written MLXVI: 1,000 + 50 + 10 + 5 + 1.</p>",
+  remember: "A smaller letter before a bigger letter means subtract: IV is 4 and IX is 9.",
+  anim: { type: "table", title: "Watch it work", head: ["Symbol", "Value"], rows: [["I", "1"], ["V", "5"], ["X", "10"], ["L", "50"], ["C", "100"], ["D", "500"], ["M", "1,000"]], steps: [
+    { cap: "Learn the seven symbols and their values. I, X, C and M are the ones that repeat.", hlRow: 0 },
+    { cap: "V, L and D never repeat. You would never write VV for 10, because X already means 10.", hlRow: 1 },
+    { cap: "No symbol repeats more than three times, so 30 is XXX and 300 is CCC.", hlRow: 2 },
+    { cap: "M means 1,000. It is the largest symbol you need, and years often start with it.", hlRow: 6 }
+  ] },
+  examples: [
+    { title: "Example 1", q: "Write 47 in Roman numerals.", steps: ["Split 47 into 40 + 7.", "40 is the subtractive pair XL, because 50 − 10 = 40.", "7 is VII, so put the parts together: XL + VII."], answer: "XLVII" },
+    { title: "Example 2", q: "What number is CXCIX?", steps: ["Read from the left: C is 100.", "Next comes XC, the subtractive pair for 90.", "Finally IX is 9, so add the parts: 100 + 90 + 9."], answer: "199" },
+    { title: "Example 3", q: "Write 999 in Roman numerals.", steps: ["Split 999 into 900 + 90 + 9.", "900 is CM, 90 is XC and 9 is IX.", "Join them in order, biggest part first."], answer: "CMXCIX" }
+  ],
+  quiz: [
+    { q: "What number is LXXIV?", opts: ["64", "74", "76", "84"], ans: 1, exp: "L is 50, XX is 20 and IV is 4, so 50 + 20 + 4 = 74." },
+    { q: "How do you write 450 in Roman numerals?", opts: ["CCCCL", "DL", "CDL", "LD"], ans: 2, exp: "400 is the subtractive pair CD and 50 is L, giving CDL." },
+    { q: "What number is CM?", opts: ["1,100", "900", "600", "990"], ans: 1, exp: "C before M means subtract: 1,000 − 100 = 900." },
+    { q: "How do you write 38 in Roman numerals?", opts: ["XXXVIII", "XXVIII", "XXXIIX", "XLII"], ans: 0, exp: "30 is XXX and 8 is VIII, so 38 is XXXVIII." },
+    { q: "A building was finished in the year MCMXC. Which year is that?", opts: ["1,910", "2,090", "1,990", "1,190"], ans: 2, exp: "M is 1,000, CM is 900 and XC is 90, so the year is 1,990." }
+  ]
+},
+{
+  id: "y4-column-add-subtract",
+  strand: "Number",
+  title: "Column addition and subtraction",
+  blurb: "Use the formal column method for big numbers and check your answers.",
+  mins: 9,
+  keywords: "column addition subtraction regrouping exchange inverse estimate check",
+  intro: "<p>For adding and subtracting big numbers, the <b class=\"vocab\">column method</b> keeps everything tidy. Line the digits up by place value, with ones under ones and tens under tens, then work from right to left.</p><p>When a column adds up to 10 or more, you <b class=\"vocab\">regroup</b>: carry the extra ten into the next column. In subtraction, if the top digit is too small, exchange one from the column to its left, turning it into ten in your column.</p><p>Always check your answer. Rounding both numbers first gives a rough <b class=\"vocab\">estimate</b>, and the <b class=\"vocab\">inverse</b> operation (the opposite one) should take you back to where you started.</p>",
+  remember: "Line up the place values, work right to left, and check with rounding or the inverse.",
+  anim: { type: "column", title: "Watch it work", rows: ["  47582", "+ 26739", "-------", "  74321"], steps: [
+    { cap: "Line up 47,582 and 26,739 by place value, ones under ones.", show: 2 },
+    { cap: "Ones first: 2 + 9 = 11. Write 1 and carry the extra ten into the tens column.", show: 4, hl: [0, 6, 6] },
+    { cap: "Tens: 8 + 3 + 1 carried = 12. Write 2 and carry 1 into the hundreds.", show: 4, hl: [3, 5, 5] },
+    { cap: "Keep going left, carrying whenever a column reaches 10. The total is 74,321.", show: 4, hl: [3, 2, 6] }
+  ] },
+  examples: [
+    { title: "Example 1", q: "Work out 47,582 + 26,739 using the column method.", steps: ["Ones: 2 + 9 = 11, so write 1 and carry 1 ten. Tens: 8 + 3 + 1 = 12, so write 2 and carry 1 hundred.", "Hundreds: 5 + 7 + 1 = 13, so write 3 and carry 1 thousand. Thousands: 7 + 6 + 1 = 14, so write 4 and carry 1 ten-thousand.", "Ten-thousands: 4 + 2 + 1 = 7. Reading the answer gives 74,321."], answer: "74,321" },
+    { title: "Example 2", q: "Work out 83,204 − 47,658 using the column method.", steps: ["Ones: 4 is too small to take away 8, and there are 0 tens, so exchange 1 hundred for 10 tens, then 1 ten for 10 ones. Now 14 − 8 = 6, with 9 tens and 1 hundred left.", "Tens: 9 − 5 = 4. Hundreds: 1 is too small to take away 6, so exchange 1 thousand for 10 hundreds, making 11 − 6 = 5, with 2 thousands left.", "Thousands: 2 is too small to take away 7, so exchange 1 ten-thousand, making 12 − 7 = 5. Ten-thousands: 7 are left, and 7 − 4 = 3."], answer: "35,546" },
+    { title: "Example 3", q: "Estimate 6,948 + 3,052, then work it out exactly.", steps: ["Round each number to the nearest thousand: 6,948 rounds to 7,000 and 3,052 rounds to 3,000.", "The estimate is 7,000 + 3,000 = 10,000.", "Adding exactly with columns gives 10,000, which matches the estimate, so the answer is sensible."], answer: "Estimate 10,000; exact answer 10,000" }
+  ],
+  quiz: [
+    { q: "What is 38,476 + 25,389?", opts: ["63,865", "63,755", "53,865", "64,865"], ans: 0, exp: "Adding column by column and carrying where needed gives 63,865." },
+    { q: "What is 92,015 − 48,276?", opts: ["44,739", "43,849", "43,739", "56,261"], ans: 2, exp: "Exchange where the top digit is too small. 92,015 − 48,276 = 43,739, and 43,739 + 48,276 = 92,015 checks it." },
+    { q: "Which is the best estimate for 7,812 + 4,196?", opts: ["11,000", "12,000", "13,000", "11,500"], ans: 1, exp: "Round to the nearest thousand: 8,000 + 4,000 = 12,000. The exact answer is 12,008." },
+    { q: "Sam works out 61,340 − 28,475 = 32,865. Which calculation checks his answer?", opts: ["61,340 + 28,475", "32,865 − 28,475", "61,340 − 32,865 is the only check", "32,865 + 28,475"], ans: 3, exp: "Addition is the inverse of subtraction, so 32,865 + 28,475 should give back 61,340." },
+    { q: "What is 105,673 + 48,259?", opts: ["153,932", "143,932", "153,822", "154,932"], ans: 0, exp: "Line up the place values carefully, even though one number has more digits. The total is 153,932." }
+  ]
+},
+{
+  id: "y4-factors-primes",
+  strand: "Number",
+  title: "Factors, multiples, primes, squares and cubes",
+  blurb: "Find factor pairs and common factors, and spot prime, square and cube numbers.",
+  mins: 9,
+  keywords: "factors multiples prime square cube factor pairs common",
+  intro: "<p>A <b class=\"vocab\">factor</b> of a number divides into it exactly, with no remainder. Factors come in pairs: for 36, the pairs are 1 × 36, 2 × 18, 3 × 12, 4 × 9 and 6 × 6. A <b class=\"vocab\">multiple</b> is the opposite idea: multiples of 6 are 6, 12, 18, 24 and so on.</p><p>A <b class=\"vocab\">prime number</b> has exactly two factors, 1 and itself. The primes start 2, 3, 5, 7, 11, 13, 17 and 19. Notice that 2 is the only even prime, and 1 is not prime because it has only one factor.</p><p>Multiplying a number by itself makes a <b class=\"vocab\">square number</b>, written like 7<sup>2</sup> = 49. Multiplying a number by itself and then by itself again makes a cube number, like 4<sup>3</sup> = 64. The little raised number tells you how many times the number is multiplied.</p>",
+  remember: "Factors divide in exactly, primes have exactly two factors, and 1 is not prime.",
+  anim: { type: "table", title: "Watch it work", head: ["Factor pair", "Product"], rows: [["1 × 36", "36"], ["2 × 18", "36"], ["3 × 12", "36"], ["4 × 9", "36"], ["6 × 6", "36"]], steps: [
+    { cap: "To find the factors of 36, start with 1 × 36. Every number has 1 and itself as a pair.", hlRow: 0 },
+    { cap: "Try 2: 36 ÷ 2 = 18 exactly, so 2 × 18 is the next pair.", hlRow: 1 },
+    { cap: "Keep testing in order. 3 × 12 and 4 × 9 both work, but 5 does not divide into 36.", hlRow: 3 },
+    { cap: "Stop at 6 × 6, where the pair meets in the middle. That makes 36 a square number too.", hlRow: 4 }
+  ] },
+  examples: [
+    { title: "Example 1", q: "List all the factor pairs of 48.", steps: ["Test numbers in order: 1 × 48 and 2 × 24 both work.", "3 × 16 works, and so does 4 × 12.", "5 does not divide into 48, but 6 × 8 does. The next test, 7, fails, and after that the pairs would repeat."], answer: "1 × 48, 2 × 24, 3 × 16, 4 × 12, 6 × 8" },
+    { title: "Example 2", q: "Find the common factors of 18 and 24.", steps: ["Factors of 18 are 1, 2, 3, 6, 9 and 18.", "Factors of 24 are 1, 2, 3, 4, 6, 8, 12 and 24.", "The numbers in both lists are the common factors. The biggest one, 6, is the highest common factor."], answer: "1, 2, 3 and 6" },
+    { title: "Example 3", q: "Work out 7<sup>2</sup> and 4<sup>3</sup>.", steps: ["7<sup>2</sup> means 7 multiplied by itself: 7 × 7 = 49.", "4<sup>3</sup> means 4 multiplied three times: 4 × 4 × 4.", "4 × 4 = 16, then 16 × 4 = 64."], answer: "7² = 49 and 4³ = 64" }
+  ],
+  quiz: [
+    { q: "Which of these numbers is prime?", opts: ["51", "57", "61", "63"], ans: 2, exp: "51 = 3 × 17, 57 = 3 × 19 and 63 = 7 × 9. Only 61 has exactly two factors, 1 and 61." },
+    { q: "What is the highest common factor of 20 and 30?", opts: ["5", "10", "20", "60"], ans: 1, exp: "The common factors of 20 and 30 are 1, 2, 5 and 10, so the highest is 10." },
+    { q: "Which of these is a square number?", opts: ["48", "56", "64", "72"], ans: 2, exp: "8 × 8 = 64, so 64 is 8², a square number." },
+    { q: "What is 5³?", opts: ["15", "25", "75", "125"], ans: 3, exp: "5³ means 5 × 5 × 5. 5 × 5 = 25 and 25 × 5 = 125." },
+    { q: "Which number is not a factor of 42?", opts: ["6", "8", "7", "14"], ans: 1, exp: "42 ÷ 6 = 7, 42 ÷ 7 = 6 and 42 ÷ 14 = 3, but 42 ÷ 8 does not divide exactly." }
+  ]
+},
+{
+  id: "y4-long-multiplication",
+  strand: "Number",
+  title: "Long multiplication",
+  blurb: "Multiply 4-digit numbers by 1 digit, and 2-digit numbers by 2 digits.",
+  mins: 9,
+  keywords: "long multiplication column grid method two digit carry",
+  intro: "<p>Long multiplication breaks a hard calculation into easier parts. In the <b class=\"vocab\">column method</b>, you multiply by the ones digit first, then by the tens digit, and add the two rows together.</p><p>When you multiply by the tens digit, remember its place value. Multiplying by 30 is not the same as multiplying by 3, so that row ends in a zero. Writing the zero first helps you keep every digit in the right column.</p><p>The <b class=\"vocab\">grid method</b> splits both numbers into parts instead, like 47 = 40 + 7 and 36 = 30 + 6, then adds all the pieces. Both methods give the same answer, so use the one you trust, and estimate first to check the size.</p>",
+  remember: "Multiply by the ones, then by the tens (with its zero), then add the rows.",
+  anim: { type: "column", title: "Watch it work", rows: ["    47", "×   36", "------", "   282", "  1410", "------", "  1692"], steps: [
+    { cap: "We want 47 × 36. Split 36 into 6 ones and 3 tens.", show: 3 },
+    { cap: "First multiply by the ones: 47 × 6 = 282.", show: 4, hl: [3, 3, 5] },
+    { cap: "Now multiply by the tens: 47 × 30 = 1,410. Notice the zero holding the ones place.", show: 5, hl: [4, 2, 5] },
+    { cap: "Add the two rows: 282 + 1,410 = 1,692.", show: 7, hl: [6, 2, 5] }
+  ] },
+  examples: [
+    { title: "Example 1", q: "Work out 3,248 × 6.", steps: ["Multiply each digit by 6, starting with the ones: 8 × 6 = 48, so write 8 and carry 4 tens.", "Tens: 4 × 6 = 24, plus the 4 carried makes 28, so write 8 and carry 2 hundreds. Hundreds: 2 × 6 = 12, plus 2 makes 14, so write 4 and carry 1 thousand.", "Thousands: 3 × 6 = 18, plus the 1 carried makes 19."], answer: "19,488" },
+    { title: "Example 2", q: "Work out 56 × 34 using the column method.", steps: ["Multiply by the ones digit first: 56 × 4 = 224.", "Multiply by the tens digit: 56 × 30 = 1,680.", "Add the two rows: 224 + 1,680 = 1,904."], answer: "1,904" },
+    { title: "Example 3", q: "Work out 2,407 × 23.", steps: ["Multiply by the ones: 2,407 × 3 = 7,221.", "Multiply by the tens: 2,407 × 20 = 48,140.", "Add the rows: 7,221 + 48,140 = 55,361. An estimate of 2,400 × 20 = 48,000 shows the size is sensible."], answer: "55,361" }
+  ],
+  quiz: [
+    { q: "What is 4,136 × 4?", opts: ["16,424", "15,544", "16,544", "16,444"], ans: 2, exp: "Multiply each digit by 4 and carry where needed: 4,136 × 4 = 16,544." },
+    { q: "What is 38 × 27?", opts: ["986", "1,026", "1,126", "766"], ans: 1, exp: "38 × 7 = 266 and 38 × 20 = 760. Adding the rows gives 266 + 760 = 1,026." },
+    { q: "What is 6,205 × 7?", opts: ["43,435", "42,435", "43,405", "43,735"], ans: 0, exp: "Work right to left, carrying tens as you go: 6,205 × 7 = 43,435." },
+    { q: "What is 74 × 46?", opts: ["3,304", "3,504", "2,404", "3,404"], ans: 3, exp: "74 × 6 = 444 and 74 × 40 = 2,960. Adding gives 444 + 2,960 = 3,404." },
+    { q: "Which is the best estimate for 49 × 31?", opts: ["1,200", "1,800", "1,500", "150"], ans: 2, exp: "Round to 50 × 30 = 1,500. The exact answer, 1,519, is close to that." }
+  ]
+},
+{
+  id: "y4-short-division",
+  strand: "Number",
+  title: "Short division and remainders",
+  blurb: "Divide 4-digit numbers by 1 digit and decide what the remainder means.",
+  mins: 9,
+  keywords: "short division bus stop remainder round up fraction share",
+  intro: "<p>In <b class=\"vocab\">short division</b>, sometimes called the bus-stop method, you divide one digit at a time from left to right. Any amount left over is carried into the next column, where it becomes ten times bigger.</p><p>Sometimes the numbers do not divide exactly and there is a <b class=\"vocab\">remainder</b> at the end. What you do with it depends on the question. If people need a seat or a box, you usually round up so nobody is left out.</p><p>If you are sharing something that can be cut, like a pizza or a length of ribbon, you can write the remainder as a <b class=\"vocab\">fraction</b>. If you are counting full groups only, you might round down and ignore what is left.</p>",
+  remember: "Divide left to right, carry the leftovers, then think hard about the remainder.",
+  anim: { type: "column", title: "Watch it work", rows: ["    1215 r2", "   --------", "4 ) 4862   "], steps: [
+    { cap: "Share 4,862 equally between 4. The bus stop holds the number being divided.", show: 3 },
+    { cap: "Thousands: 4 ÷ 4 = 1. Hundreds: 8 ÷ 4 = 2. So far the answer starts 12.", show: 3, hl: [0, 4, 5] },
+    { cap: "Tens: 6 ÷ 4 = 1 with 2 left over. Carry the 2 into the ones to make 22.", show: 3, hl: [2, 6, 6] },
+    { cap: "Ones: 22 ÷ 4 = 5 with 2 left over. The answer is 1,215 remainder 2.", show: 3, hl: [0, 4, 10] }
+  ] },
+  examples: [
+    { title: "Example 1", q: "Work out 7,354 ÷ 6.", steps: ["Thousands: 7 ÷ 6 = 1 with 1 left over. Carry it to make 13 hundreds.", "Hundreds: 13 ÷ 6 = 2 with 1 left over. Carry it to make 15 tens. Tens: 15 ÷ 6 = 2 with 3 left over.", "Carry the 3 to make 34 ones. Ones: 34 ÷ 6 = 5 with 4 left over."], answer: "1,225 remainder 4" },
+    { title: "Example 2", q: "137 children go on a trip. Each minibus holds 8 children. How many minibuses are needed?", steps: ["Divide: 137 ÷ 8 = 17 remainder 1, because 17 × 8 = 136.", "17 full minibuses would leave 1 child behind.", "Round up, so one extra minibus is needed for that last child."], answer: "18 minibuses" },
+    { title: "Example 3", q: "A ribbon 5 metres long is cut into 4 equal pieces. How long is each piece?", steps: ["Divide: 5 ÷ 4 = 1 remainder 1.", "The remaining metre can be cut, so share it as a fraction: 1 ÷ 4 is one quarter.", "Each piece is 1 whole metre and one quarter of a metre."], answer: "1¼ metres" }
+  ],
+  quiz: [
+    { q: "What is 9,125 ÷ 8?", opts: ["1,140 remainder 5", "1,141 remainder 5", "1,140 remainder 3", "1,125 remainder 5"], ans: 0, exp: "8 × 1,140 = 9,120, leaving a remainder of 5." },
+    { q: "What is 5,628 ÷ 7?", opts: ["84", "804", "840", "814"], ans: 1, exp: "56 ÷ 7 = 8, then 2 ÷ 7 = 0 with 2 carried, and 28 ÷ 7 = 4. The zero must be written, giving 804." },
+    { q: "250 eggs are packed into boxes of 6. How many boxes are needed to pack all the eggs?", opts: ["41", "42", "41 remainder 4", "40"], ans: 1, exp: "250 ÷ 6 = 41 remainder 4. The last 4 eggs still need a box, so round up to 42 boxes." },
+    { q: "What is 8,450 ÷ 9?", opts: ["939 remainder 8", "938 remainder 2", "938 remainder 8", "928 remainder 8"], ans: 2, exp: "9 × 938 = 8,442, and 8,450 − 8,442 = 8, so the answer is 938 remainder 8." },
+    { q: "A rope 3,726 cm long is cut into 5 equal pieces, with a little left over. How long is each piece and how much is left?", opts: ["745 cm, nothing left", "744 cm, 1 cm left", "746 cm, 1 cm left", "745 cm, 1 cm left"], ans: 3, exp: "3,726 ÷ 5 = 745 remainder 1, so each piece is 745 cm and 1 cm is left over." }
+  ]
+},
+{
+  id: "y4-equivalent-fractions",
+  strand: "Fractions, decimals & percentages",
+  title: "Equivalent fractions, mixed numbers and improper fractions",
+  blurb: "Make fractions that look different but are worth the same, and swap between mixed and improper forms.",
+  mins: 9,
+  keywords: "equivalent fractions mixed number improper numerator denominator simplify",
+  intro: "<p><b class=\"vocab\">Equivalent fractions</b> look different but are worth exactly the same, like ½ and 2/4. To make one, multiply the <b class=\"vocab\">numerator</b> (the top number) and the <b>denominator</b> (the bottom number) by the same amount. Dividing both by the same amount simplifies a fraction.</p><p>When the numerator is bigger than the denominator, the fraction is worth more than one whole. It is called an <b class=\"vocab\">improper fraction</b>, like 7/4. You can rewrite it as a <b class=\"vocab\">mixed number</b>, a whole number with a fraction beside it: 7/4 is the same as 1¾.</p><p>A number line helps you see where fractions belong. Split the gap between whole numbers into equal parts, then count along. Equivalent fractions always land on exactly the same point.</p>",
+  remember: "Whatever you do to the top of a fraction, do the same to the bottom.",
+  anim: { type: "fractionbar", title: "Watch it work", steps: [
+    { cap: "Here is one half of a bar shaded: 1 out of 2 equal parts.", bars: [{ parts: 2, shaded: 1, label: "1/2" }] },
+    { cap: "Cut each half into two smaller parts. Now 2 out of 4 parts are shaded, but the amount is unchanged.", bars: [{ parts: 2, shaded: 1, label: "1/2" }, { parts: 4, shaded: 2, label: "2/4" }] },
+    { cap: "Cut each part again and you get 4 out of 8. All three fractions are equivalent.", bars: [{ parts: 2, shaded: 1, label: "1/2" }, { parts: 4, shaded: 2, label: "2/4" }, { parts: 8, shaded: 4, label: "4/8" }] },
+    { cap: "Multiplying the top and bottom by the same number always keeps the value the same.", bars: [{ parts: 6, shaded: 3, label: "3/6" }] }
+  ] },
+  examples: [
+    { title: "Example 1", q: "Write a fraction equivalent to 3/5 with denominator 20.", steps: ["The denominator changes from 5 to 20, which is multiplying by 4.", "Do the same to the numerator: 3 × 4 = 12.", "So 3/5 is equivalent to 12/20."], answer: "12/20" },
+    { title: "Example 2", q: "Write 17/5 as a mixed number.", steps: ["Divide the numerator by the denominator: 17 ÷ 5 = 3 remainder 2.", "The 3 is the whole number part, because there are 3 complete sets of 5 fifths.", "The remainder 2 stays over the denominator 5."], answer: "3⅖" },
+    { title: "Example 3", q: "Write 2¾ as an improper fraction.", steps: ["Each whole is worth 4 quarters, so 2 wholes are worth 2 × 4 = 8 quarters.", "Add the extra 3 quarters: 8 + 3 = 11 quarters.", "Write 11 over the denominator 4."], answer: "11/4" }
+  ],
+  quiz: [
+    { q: "Which fraction is equivalent to 2/3?", opts: ["4/9", "6/9", "3/4", "2/6"], ans: 1, exp: "Multiply the top and bottom of 2/3 by 3 to get 6/9." },
+    { q: "What is 13/4 as a mixed number?", opts: ["3¼", "2¾", "3¾", "4¼"], ans: 0, exp: "13 ÷ 4 = 3 remainder 1, so 13/4 = 3¼." },
+    { q: "What is 3⅖ as an improper fraction?", opts: ["15/5", "8/5", "11/5", "17/5"], ans: 3, exp: "3 wholes are 3 × 5 = 15 fifths, plus 2 more fifths makes 17/5." },
+    { q: "Simplify 18/24 as far as possible.", opts: ["9/12", "6/8", "3/4", "2/3"], ans: 2, exp: "Divide the top and bottom by 6: 18 ÷ 6 = 3 and 24 ÷ 6 = 4, giving 3/4." },
+    { q: "Which fraction sits at the same point on a number line as 6/10?", opts: ["6/5", "3/5", "1/6", "10/6"], ans: 1, exp: "Divide the top and bottom of 6/10 by 2 to get 3/5, which has the same value." }
+  ]
+},
+{
+  id: "y4-add-subtract-fractions",
+  strand: "Fractions, decimals & percentages",
+  title: "Adding and subtracting fractions",
+  blurb: "Add and subtract fractions, including mixed numbers, by finding a common denominator.",
+  mins: 9,
+  keywords: "adding subtracting fractions common denominator mixed numbers simplify",
+  intro: "<p>When fractions have the same <b class=\"vocab\">denominator</b>, adding and subtracting is easy: just add or subtract the numerators and keep the denominator the same. The pieces are the same size, so you are simply counting them.</p><p>When the denominators are different, first turn the fractions into equivalent ones with a <b class=\"vocab\">common denominator</b>. If one denominator is a multiple of the other, that is easy: to add ¾ and 5/8, rewrite ¾ as 6/8, then add.</p><p>With <b class=\"vocab\">mixed numbers</b>, deal with the whole numbers and the fractions separately, or turn everything into improper fractions first. Always simplify your final answer if you can.</p>",
+  remember: "Make the denominators the same first, then add or subtract the numerators only.",
+  anim: { type: "fractionbar", title: "Watch it work", steps: [
+    { cap: "We want to add 3/4 and 5/8. The pieces are different sizes, so we cannot count them together yet.", bars: [{ parts: 4, shaded: 3, label: "3/4" }, { parts: 8, shaded: 5, label: "5/8" }] },
+    { cap: "Eight is a multiple of four, so rewrite 3/4 as an equivalent fraction in eighths: 6/8.", bars: [{ parts: 8, shaded: 6, label: "6/8" }, { parts: 8, shaded: 5, label: "5/8" }] },
+    { cap: "Now the pieces match. Add the numerators: 6 + 5 = 11 eighths.", bars: [{ parts: 8, shaded: 8, label: "8/8 = 1" }, { parts: 8, shaded: 3, label: "3/8" }] },
+    { cap: "11/8 is more than one whole, so write it as a mixed number: 1⅜.", bars: [{ parts: 8, shaded: 8, label: "1 whole" }, { parts: 8, shaded: 3, label: "3/8" }] }
+  ] },
+  examples: [
+    { title: "Example 1", q: "Work out 3/4 + 5/8.", steps: ["The denominators are 4 and 8, and 8 is a multiple of 4, so use eighths.", "Rewrite 3/4 as 6/8 by multiplying the top and bottom by 2.", "Add the numerators: 6/8 + 5/8 = 11/8, which is 1⅜ as a mixed number."], answer: "1⅜" },
+    { title: "Example 2", q: "Work out 7/8 − 1/4.", steps: ["Use eighths as the common denominator, since 8 is a multiple of 4.", "Rewrite 1/4 as 2/8.", "Subtract the numerators: 7/8 − 2/8 = 5/8."], answer: "5/8" },
+    { title: "Example 3", q: "Work out 2⅗ − 1 1/10.", steps: ["Subtract the whole numbers first: 2 − 1 = 1.", "For the fractions, use tenths: 3/5 is equivalent to 6/10.", "6/10 − 1/10 = 5/10, which simplifies to ½. Put the parts together."], answer: "1½" }
+  ],
+  quiz: [
+    { q: "What is 5/6 − 1/3?", opts: ["4/6", "4/3", "1/2", "2/3"], ans: 2, exp: "Rewrite 1/3 as 2/6. Then 5/6 − 2/6 = 3/6, which simplifies to 1/2." },
+    { q: "What is 3/10 + 2/5?", opts: ["5/15", "7/10", "5/10", "1/2"], ans: 1, exp: "Rewrite 2/5 as 4/10. Then 3/10 + 4/10 = 7/10." },
+    { q: "What is 11/12 − 1/6?", opts: ["10/12", "5/6", "1/2", "3/4"], ans: 3, exp: "Rewrite 1/6 as 2/12. Then 11/12 − 2/12 = 9/12, which simplifies to 3/4." },
+    { q: "What is 1⅜ + 2¼?", opts: ["3⅝", "3⅜", "3¾", "4⅝"], ans: 0, exp: "Add the wholes: 1 + 2 = 3. Rewrite 1/4 as 2/8, so 3/8 + 2/8 = 5/8. The total is 3⅝." },
+    { q: "What is 3¼ − 1⅜?", opts: ["2⅛", "1⅜", "1⅞", "2⅞"], ans: 2, exp: "Rewrite 1/4 as 2/8. The fraction part 2/8 is too small to take away 3/8, so borrow a whole: 3¼ = 2 10/8, and 2 10/8 − 1⅜ = 1⅞." }
+  ]
+}
+];
+
+var LEARN_Y4B = [
+{
+  id: "y4-multiply-fractions",
+  strand: "Fractions, decimals & percentages",
+  title: "Multiplying Fractions by Whole Numbers",
+  blurb: "Work out several lots of a fraction, including mixed numbers.",
+  mins: 8,
+  keywords: "fraction multiply numerator denominator mixed number bar model improper",
+  intro: "<p>Multiplying a fraction by a whole number means finding several equal lots of it. Three lots of 2/5 can be drawn as three bars, each with 2 out of 5 equal parts shaded.</p><p>The bottom number is the <b class=\"vocab\">denominator</b>. It tells you the size of each part, so it stays the same. The top number is the <b class=\"vocab\">numerator</b>. It counts the parts, so this is the number you multiply.</p><p>A <b class=\"vocab\">mixed number</b> such as 2 1/4 means 2 wholes and 1/4. You can split it into parts, or change it into an <b class=\"vocab\">improper fraction</b> first. If your answer is improper, change it back into a mixed number at the end.</p>",
+  remember: "Multiply the numerator, keep the denominator, then tidy the answer into a mixed number.",
+  anim: {type: "fractionbar", title: "Watch it work", steps: [
+    {cap: "Start with one lot of 2/5. Two of the five equal parts are shaded.", bars: [{parts: 5, shaded: 2, label: "2/5"}]},
+    {cap: "Three lots of 2/5 means three identical bars. Count the shaded fifths: 2 + 2 + 2 = 6.", bars: [{parts: 5, shaded: 2, label: "2/5"}, {parts: 5, shaded: 2, label: "2/5"}, {parts: 5, shaded: 2, label: "2/5"}]},
+    {cap: "That is 6/5 altogether. Five fifths make one whole, leaving 1/5, so 3 × 2/5 = 1 1/5.", bars: [{parts: 5, shaded: 5, label: "5/5 = 1"}, {parts: 5, shaded: 1, label: "1/5"}]}
+  ]},
+  examples: [
+    {title: "Example 1", q: "Work out 4 × 3/8.", steps: ["Multiply the numerator: 4 × 3 = 12. The denominator stays 8, giving 12/8.", "Eight eighths make one whole, so 12/8 = 1 4/8.", "Simplify 4/8 to 1/2."], answer: "1 1/2"},
+    {title: "Example 2", q: "Work out 3 × 2 1/4.", steps: ["Split the mixed number: 3 lots of 2, and 3 lots of 1/4.", "3 × 2 = 6 and 3 × 1/4 = 3/4.", "Add the two parts together."], answer: "6 3/4"},
+    {title: "Example 3", q: "Five ribbons are each 2/3 of a metre long. What is their total length?", steps: ["This is 5 lots of 2/3, so work out 5 × 2/3.", "Multiply the numerator: 5 × 2 = 10, giving 10/3.", "10/3 = 9/3 + 1/3 = 3 1/3."], answer: "3 1/3 metres"}
+  ],
+  quiz: [
+    {q: "What is 3 × 2/7?", opts: ["6/21", "6/7", "5/7", "2/21"], ans: 1, exp: "Multiply the numerator only: 3 × 2 = 6, and the denominator stays 7."},
+    {q: "What is 5 × 3/10, written as a mixed number?", opts: ["1 1/2", "15/50", "1 3/10", "8/10"], ans: 0, exp: "5 × 3/10 = 15/10. Ten tenths make one whole, leaving 5/10, which simplifies to 1/2."},
+    {q: "What is 4 × 1 2/3?", opts: ["4 2/3", "5 1/3", "6 2/3", "8 2/3"], ans: 2, exp: "Split it: 4 × 1 = 4 and 4 × 2/3 = 8/3 = 2 2/3. Adding gives 6 2/3."},
+    {q: "What is 6 × 5/12, written as a mixed number?", opts: ["30/72", "2 5/12", "1 1/2", "2 1/2"], ans: 3, exp: "6 × 5/12 = 30/12. That is 2 wholes (24/12) with 6/12 left, and 6/12 simplifies to 1/2."},
+    {q: "A bottle holds 3/4 of a litre. How much do 3 bottles hold altogether?", opts: ["9/12 of a litre", "2 1/4 litres", "3 3/4 litres", "1 1/4 litres"], ans: 1, exp: "3 × 3/4 = 9/4, which is 2 wholes and 1/4 left over."}
+  ]
+},
+{
+  id: "y4-decimals-percentages",
+  strand: "Fractions, decimals & percentages",
+  title: "Decimals and Percentages",
+  blurb: "Read thousandths, round and order decimals, and swap between fractions, decimals and percentages.",
+  mins: 9,
+  keywords: "decimal percentage percent thousandths rounding ordering equivalent fraction",
+  intro: "<p>After the decimal point come tenths, hundredths and then <b class=\"vocab\">thousandths</b>. In 4.375, the 3 is worth 3 tenths, the 7 is worth 7 hundredths and the 5 is worth 5 thousandths.</p><p>To order decimals, compare them place by place from the left. Writing extra zeros can help: 0.4 is the same as 0.400. To round, look at the digit just after the place you are keeping. Five or more rounds up; four or less stays the same.</p><p><b class=\"vocab\">Percent</b> means out of 100, so 35% is 35/100, which is 0.35 as a decimal. Fractions, decimals and percentages can all describe the same amount; these are called <b class=\"vocab\">equivalents</b>. Knowing 1/2 = 0.5 = 50%, 1/4 = 0.25 = 25% and 1/5 = 0.2 = 20% makes many questions much quicker.</p>",
+  remember: "Percent means out of 100, so 1/4 = 25/100 = 0.25 = 25%.",
+  anim: {type: "table", title: "Watch it work", head: ["Fraction", "Decimal", "Percentage"], rows: [["1/2", "0.5", "50%"], ["1/4", "0.25", "25%"], ["1/5", "0.2", "20%"], ["3/4", "0.75", "75%"]], steps: [
+    {cap: "These rows all show the same amount written three ways. First, one half is 0.5, which is 50 out of 100.", hlRow: 0},
+    {cap: "One quarter is 0.25. That is 25 hundredths, so it is 25%.", hlRow: 1},
+    {cap: "One fifth is 0.2, which is 20 hundredths, so it is 20%.", hlRow: 2},
+    {cap: "Three quarters is three lots of 25%, which makes 75%, or 0.75.", hlRow: 3}
+  ]},
+  examples: [
+    {title: "Example 1", q: "Write 0.47, 0.4 and 0.407 in order, smallest first.", steps: ["Give them all three decimal places: 0.470, 0.400 and 0.407.", "Compare the tenths first: all have 4 tenths. Then compare hundredths: 0.400 and 0.407 have 0 hundredths, but 0.470 has 7.", "Between 0.400 and 0.407, the thousandths decide: 0 is smaller than 7."], answer: "0.4, 0.407, 0.47"},
+    {title: "Example 2", q: "Round 3.746 to one decimal place, and then to the nearest whole number.", steps: ["For one decimal place, keep the 7 tenths and look at the hundredths digit, 4. Four or less stays the same, so it rounds to 3.7.", "For the nearest whole number, keep the 3 and look at the tenths digit, 7. Five or more rounds up."], answer: "3.7 to one decimal place; 4 to the nearest whole number"},
+    {title: "Example 3", q: "Write 2/5 as a decimal and as a percentage.", steps: ["One fifth is 0.2, so two fifths is 2 × 0.2 = 0.4.", "One fifth is 20%, so two fifths is 2 × 20% = 40%."], answer: "0.4 and 40%"}
+  ],
+  quiz: [
+    {q: "In the number 0.375, what is the value of the digit 5?", opts: ["5 tenths", "5 hundredths", "5 thousandths", "5 ones"], ans: 2, exp: "The digits after the point are tenths, hundredths, then thousandths. The 5 is in the thousandths place."},
+    {q: "What is 6.58 rounded to one decimal place?", opts: ["6.6", "6.5", "6.58", "7.0"], ans: 0, exp: "Keep the 5 tenths and look at the hundredths digit, 8. Five or more rounds the tenths up to 6."},
+    {q: "Which of these decimals is the largest?", opts: ["0.9", "0.89", "0.099", "0.909"], ans: 3, exp: "Write them with three places: 0.900, 0.890, 0.099 and 0.909. The largest is 0.909."},
+    {q: "What is 4/5 as a percentage?", opts: ["45%", "80%", "40%", "54%"], ans: 1, exp: "One fifth is 20%, so four fifths is 4 × 20% = 80%."},
+    {q: "What is 7% written as a decimal?", opts: ["0.7", "7.0", "0.07", "0.007"], ans: 2, exp: "Percent means out of 100, so 7% is 7/100, which is 0.07."}
+  ]
+},
+{
+  id: "y4-converting-units",
+  strand: "Measurement",
+  title: "Converting Units",
+  blurb: "Swap between kilometres, metres, kilograms, litres and minutes, and use rough imperial measures.",
+  mins: 8,
+  keywords: "convert kilometres metres centimetres kilograms grams litres millilitres inches pounds pints time",
+  intro: "<p>Converting means writing the same measurement in a different unit. Going to a smaller unit makes the number bigger, so you multiply. Going to a bigger unit makes the number smaller, so you divide.</p><p>For length: 1 km = 1,000 m, 1 m = 100 cm and 1 cm = 10 mm. For mass: 1 kg = 1,000 g. For <b class=\"vocab\">capacity</b>, the amount a container holds: 1 litre = 1,000 ml. For time: 1 hour = 60 minutes and 1 minute = 60 seconds.</p><p>Some older <b class=\"vocab\">imperial</b> units are still used. Roughly, 1 inch is about 2.5 cm, 1 mile is about 1.6 km, 1 pound is about 450 g and 1 pint is about 568 ml, a little over half a litre. These are <b class=\"vocab\">approximate</b>, which means nearly right rather than exact.</p>",
+  remember: "Smaller unit, bigger number: multiply. Bigger unit, smaller number: divide.",
+  anim: {type: "steps", title: "Watch it work", steps: [
+    {cap: "Convert 3.5 km into metres. Metres are smaller, so multiply by 1,000.", line: "3.5 km × 1,000", note: "1 km = 1,000 m"},
+    {cap: "The digits move three places, giving 3,500 metres.", line: "3.5 km = <b>3,500 m</b>", note: "Smaller unit, bigger number"},
+    {cap: "Now convert 2,500 g into kilograms. Kilograms are bigger, so divide by 1,000.", line: "2,500 g ÷ 1,000", note: "1 kg = 1,000 g"},
+    {cap: "That gives 2.5 kilograms. The measurement has not changed, only the unit.", line: "2,500 g = <b>2.5 kg</b>", note: "Bigger unit, smaller number"}
+  ]},
+  examples: [
+    {title: "Example 1", q: "A parcel has a mass of 2.65 kg. What is this in grams?", steps: ["Grams are smaller than kilograms, so multiply by 1,000.", "2.65 × 1,000 = 2,650."], answer: "2,650 g"},
+    {title: "Example 2", q: "A jug holds 3,750 ml of water. How many litres is this?", steps: ["Litres are bigger than millilitres, so divide by 1,000.", "3,750 ÷ 1,000 = 3.75."], answer: "3.75 litres"},
+    {title: "Example 3", q: "A film lasts 3 hours 20 minutes. How many minutes is this altogether?", steps: ["Convert the hours first: 3 × 60 = 180 minutes.", "Add the extra 20 minutes: 180 + 20 = 200."], answer: "200 minutes"}
+  ],
+  quiz: [
+    {q: "What is 6.3 m in centimetres?", opts: ["63 cm", "630 cm", "6,300 cm", "0.63 cm"], ans: 1, exp: "Centimetres are smaller, so multiply by 100: 6.3 × 100 = 630 cm."},
+    {q: "What is 4,500 g in kilograms?", opts: ["45 kg", "0.45 kg", "4.5 kg", "450 kg"], ans: 2, exp: "Kilograms are bigger, so divide by 1,000: 4,500 ÷ 1,000 = 4.5 kg."},
+    {q: "What is 0.85 litres in millilitres?", opts: ["850 ml", "85 ml", "8,500 ml", "8.5 ml"], ans: 0, exp: "Millilitres are smaller, so multiply by 1,000: 0.85 × 1,000 = 850 ml."},
+    {q: "How long is 150 minutes in hours and minutes?", opts: ["1 hour 50 minutes", "15 hours", "2 hours 50 minutes", "2 hours 30 minutes"], ans: 3, exp: "Two hours is 120 minutes. 150 − 120 = 30 minutes left over, so it is 2 hours 30 minutes."},
+    {q: "A journey is 3 miles. Roughly how many kilometres is this?", opts: ["About 1.6 km", "About 4.8 km", "About 3 km", "About 6.4 km"], ans: 1, exp: "One mile is about 1.6 km, so 3 miles is about 3 × 1.6 = 4.8 km."}
+  ]
+},
+{
+  id: "y4-perimeter-area",
+  strand: "Measurement",
+  title: "Perimeter and Area",
+  blurb: "Measure the distance around shapes and the surface they cover, including compound shapes.",
+  mins: 9,
+  keywords: "perimeter area rectangle compound shape square centimetres estimate irregular",
+  intro: "<p>The <b class=\"vocab\">perimeter</b> of a shape is the distance all the way around its edge. Add up every side length. For a rectangle, a quick way is to double the length and width added together.</p><p>The <b class=\"vocab\">area</b> is the amount of surface a shape covers. It is measured in square units such as cm² or m². The area of a rectangle is length × width, because that counts how many unit squares fit inside.</p><p>A <b class=\"vocab\">compound shape</b> is made by joining rectangles. Split it into rectangles, find each area, then add them. For an irregular shape on squared paper, count whole squares and pair up part squares to estimate the area.</p>",
+  remember: "Perimeter goes around the edge; area covers the surface, so area uses square units.",
+  anim: {type: "gridarea", title: "Watch it work", w: 6, h: 4, unit: "cm", steps: [
+    {cap: "This rectangle is 6 cm long and 4 cm wide. One row holds 6 squares, each 1 cm².", rows: 1, label: "1 row = 6 cm²"},
+    {cap: "Two rows hold 2 × 6 = 12 squares.", rows: 2, label: "2 rows = 12 cm²"},
+    {cap: "All four rows hold 4 × 6 = 24 squares. That is why area is length × width.", rows: 4, label: "Area = 6 × 4 = 24 cm²"}
+  ]},
+  examples: [
+    {title: "Example 1", q: "A rectangle is 9 cm long and 5 cm wide. Find its perimeter and its area.", steps: ["Perimeter: add one length and one width, then double. 9 + 5 = 14, and 14 × 2 = 28.", "Area: multiply length by width. 9 × 5 = 45."], answer: "Perimeter 28 cm; area 45 cm²"},
+    {title: "Example 2", q: "An L-shaped garden is 10 m wide and 7 m tall. Its bottom part is a rectangle 10 m by 4 m, and the part standing on the left is 4 m wide and 3 m tall. Find its area.", steps: ["Split the L shape into two rectangles.", "Bottom rectangle: 10 × 4 = 40 m².", "Top-left rectangle: 4 × 3 = 12 m².", "Add them: 40 + 12 = 52."], answer: "52 m²"},
+    {title: "Example 3", q: "A leaf shape drawn on centimetre squared paper covers 12 whole squares and about 6 half squares. Estimate its area.", steps: ["The 12 whole squares give 12 cm².", "Six half squares make about 3 whole squares.", "Add them: 12 + 3 = 15. It is an estimate because the edge is curved."], answer: "About 15 cm²"}
+  ],
+  quiz: [
+    {q: "What is the perimeter of a rectangle 12 cm long and 7 cm wide?", opts: ["19 cm", "84 cm", "38 cm", "26 cm"], ans: 2, exp: "Add length and width, then double: (12 + 7) × 2 = 38 cm. 84 cm² would be the area."},
+    {q: "What is the area of a rectangle 8 cm long and 6 cm wide?", opts: ["48 cm²", "28 cm²", "14 cm²", "48 cm"], ans: 0, exp: "Area is length × width: 8 × 6 = 48, and area is measured in square centimetres."},
+    {q: "A square has sides of 9 cm. What is its area?", opts: ["36 cm²", "18 cm²", "81 cm", "81 cm²"], ans: 3, exp: "Multiply the side by itself: 9 × 9 = 81 cm². 36 cm would be the perimeter."},
+    {q: "A compound shape is made from a rectangle 7 cm by 3 cm joined to a rectangle 5 cm by 4 cm. What is its total area?", opts: ["35 cm²", "41 cm²", "20 cm²", "62 cm²"], ans: 1, exp: "Find each area, then add: 7 × 3 = 21 and 5 × 4 = 20, giving 41 cm²."},
+    {q: "A rectangle has a perimeter of 30 cm and a length of 9 cm. What is its width?", opts: ["21 cm", "12 cm", "6 cm", "3 cm"], ans: 2, exp: "Half the perimeter is 15 cm, which is one length plus one width. 15 − 9 = 6 cm."}
+  ]
+},
+{
+  id: "y4-volume",
+  strand: "Measurement",
+  title: "Volume",
+  blurb: "Compare and estimate volume and capacity, and count cubes to measure solid shapes.",
+  mins: 8,
+  keywords: "volume capacity cubes cuboid litre millilitre estimate space",
+  intro: "<p><b class=\"vocab\">Volume</b> is the amount of space a solid object takes up. <b class=\"vocab\">Capacity</b> is how much a container can hold, such as the water in a jug. They are closely linked: a bigger container has a bigger capacity.</p><p>Volume can be measured by counting cubes. A cube with sides of 1 cm has a volume of 1 <b class=\"vocab\">cubic centimetre</b>, written 1 cm³. For a cuboid, count the cubes in one layer, then multiply by the number of layers.</p><p>Liquids are usually measured in litres and millilitres, where 1 litre = 1,000 ml. To compare or estimate, put measurements into the same unit first, and think about a container you know, such as a 1 litre bottle.</p>",
+  remember: "Count one layer of cubes, then multiply by the number of layers.",
+  anim: {type: "cubes", title: "Watch it work", l: 4, w: 3, h: 2, steps: [
+    {cap: "This cuboid is 4 cubes long and 3 cubes wide. One layer holds 4 × 3 = 12 cubes.", layers: 1, label: "One layer = 12 cubes"},
+    {cap: "There are 2 layers, so the total is 12 × 2 = 24 cubes.", layers: 2, label: "24 cubes altogether"},
+    {cap: "Each cube is 1 cm³, so the volume of the cuboid is 24 cm³.", layers: 2, label: "Volume = 24 cm³"}
+  ]},
+  examples: [
+    {title: "Example 1", q: "A cuboid is made from centimetre cubes. It is 5 cubes long, 3 cubes wide and 2 cubes tall. What is its volume?", steps: ["One layer holds 5 × 3 = 15 cubes.", "There are 2 layers, so multiply by 2: 15 × 2 = 30."], answer: "30 cm³"},
+    {title: "Example 2", q: "A bucket holds 2.5 litres. How many millilitres is this?", steps: ["Millilitres are the smaller unit, so multiply by 1,000.", "2.5 × 1,000 = 2,500."], answer: "2,500 ml"},
+    {title: "Example 3", q: "Estimate how many 250 ml cups can be filled from a 2 litre bottle.", steps: ["Change 2 litres into millilitres: 2 × 1,000 = 2,000 ml.", "Divide by the cup size: 2,000 ÷ 250 = 8."], answer: "8 cups"}
+  ],
+  quiz: [
+    {q: "A cuboid of centimetre cubes is 6 long, 2 wide and 3 tall. What is its volume?", opts: ["11 cm³", "36 cm³", "18 cm³", "72 cm³"], ans: 1, exp: "One layer is 6 × 2 = 12 cubes, and there are 3 layers, so 12 × 3 = 36 cm³."},
+    {q: "One layer of a cuboid is 7 cubes long and 4 cubes wide. How many cubes are in the layer?", opts: ["11 cubes", "22 cubes", "28 cubes", "14 cubes"], ans: 2, exp: "Multiply length by width: 7 × 4 = 28 cubes in one layer."},
+    {q: "What is 1.5 litres in millilitres?", opts: ["1,500 ml", "150 ml", "15,000 ml", "105 ml"], ans: 0, exp: "Multiply by 1,000 to change litres to millilitres: 1.5 × 1,000 = 1,500 ml."},
+    {q: "Which container holds the most?", opts: ["900 ml", "1,050 ml", "0.95 litres", "1.2 litres"], ans: 3, exp: "In millilitres these are 900, 1,050, 950 and 1,200. The largest is 1.2 litres."},
+    {q: "A cube has sides of 3 cm. What is its volume?", opts: ["9 cm³", "27 cm³", "12 cm³", "18 cm³"], ans: 1, exp: "One layer is 3 × 3 = 9 cubes and there are 3 layers, so 9 × 3 = 27 cm³."}
+  ]
+},
+{
+  id: "y4-angles",
+  strand: "Geometry",
+  title: "Angles",
+  blurb: "Measure and draw angles with a protractor, and use straight lines and full turns to find missing angles.",
+  mins: 9,
+  keywords: "angle degrees protractor acute obtuse reflex right angle straight line point",
+  intro: "<p>An angle measures a turn, in degrees, written with the symbol °. A right angle is exactly 90°. An <b class=\"vocab\">acute</b> angle is smaller than 90°, an <b class=\"vocab\">obtuse</b> angle is between 90° and 180°, and a <b class=\"vocab\">reflex</b> angle is bigger than 180° but smaller than 360°.</p><p>To measure with a <b class=\"vocab\">protractor</b>, put its centre exactly on the corner of the angle and line the zero up with one side. Then read the scale where the other side crosses it, starting from zero. Drawing works the same way: mark the size first, then join the mark to the corner.</p><p>Two facts solve many missing-angle questions. Angles on a straight line add up to 180°. Angles around a point add up to 360°, one full turn.</p>",
+  remember: "Straight line: 180°. Around a point: 360°.",
+  anim: {type: "angle", title: "Watch it work", steps: [
+    {cap: "A small turn of 45° is less than a right angle, so it is acute.", deg: 45, label: "Acute angle = 45°"},
+    {cap: "A quarter turn makes a right angle of exactly 90°, like the corner of a book.", deg: 90, label: "Right angle = 90°"},
+    {cap: "A half turn makes a straight line. Angles on a straight line add up to 180°.", deg: 180, label: "Straight line = 180°"},
+    {cap: "Turning past a straight line gives a reflex angle. This one is 270°, three right angles.", deg: 270, label: "Reflex angle = 270°"}
+  ]},
+  examples: [
+    {title: "Example 1", q: "Two angles sit on a straight line. One is 65°. What is the other?", steps: ["Angles on a straight line add up to 180°.", "Subtract the known angle: 180 − 65 = 115."], answer: "115°"},
+    {title: "Example 2", q: "Angles around a point are 90°, 120°, 80° and one missing angle. Find the missing angle.", steps: ["Angles around a point add up to 360°.", "Add the known angles: 90 + 120 + 80 = 290.", "Subtract from 360: 360 − 290 = 70."], answer: "70°"},
+    {title: "Example 3", q: "A right angle is split into two parts. One part is 38°. What is the other part?", steps: ["A right angle is 90° altogether.", "Subtract: 90 − 38 = 52."], answer: "52°"}
+  ],
+  quiz: [
+    {q: "Two angles on a straight line are 148° and one missing angle. What is the missing angle?", opts: ["42°", "32°", "212°", "22°"], ans: 1, exp: "Angles on a straight line add to 180°, and 180 − 148 = 32°."},
+    {q: "Angles around a point are 110°, 95°, 85° and one missing angle. What is the missing angle?", opts: ["70°", "80°", "60°", "90°"], ans: 0, exp: "The known angles add to 290°. Around a point the total is 360°, so 360 − 290 = 70°."},
+    {q: "Which word describes an angle of 89°?", opts: ["Obtuse", "Reflex", "Right angle", "Acute"], ans: 3, exp: "89° is just less than a right angle of 90°, so it is acute."},
+    {q: "A right angle is split into 27° and one other part. How big is the other part?", opts: ["73°", "153°", "63°", "53°"], ans: 2, exp: "The parts add to 90°, and 90 − 27 = 63°."},
+    {q: "How many degrees are in three right angles added together?", opts: ["180°", "270°", "360°", "240°"], ans: 1, exp: "Each right angle is 90°, so three of them make 3 × 90 = 270°."}
+  ]
+},
+{
+  id: "y4-shape-properties",
+  strand: "Geometry",
+  title: "Properties of 2D and 3D Shapes",
+  blurb: "Sort regular and irregular polygons, and count faces, edges and vertices of solid shapes.",
+  mins: 8,
+  keywords: "polygon regular irregular sides vertices faces edges net cube cuboid pyramid",
+  intro: "<p>A <b class=\"vocab\">polygon</b> is a flat shape with straight sides. Triangles have 3 sides, quadrilaterals 4, pentagons 5, hexagons 6 and octagons 8. The corners, where sides meet, are called <b class=\"vocab\">vertices</b>.</p><p>A <b class=\"vocab\">regular</b> polygon has all its sides the same length and all its angles the same size, like a square. If the sides or angles differ, the polygon is irregular, like most rectangles.</p><p>Solid shapes have <b class=\"vocab\">faces</b> (flat surfaces), edges (where faces meet) and vertices (corners). A cube has 6 faces, 12 edges and 8 vertices. A net is a flat pattern that folds up into a solid; a cube net is made of 6 squares.</p>",
+  remember: "Regular means every side and every angle is equal.",
+  anim: {type: "shapes", title: "Watch it work", steps: [
+    {cap: "A pentagon is a polygon with 5 straight sides.", shape: "pentagon", hl: "sides", label: "5 sides"},
+    {cap: "A hexagon has 6 sides and 6 vertices, one at each corner.", shape: "hexagon", hl: "vertices", label: "6 vertices"},
+    {cap: "A cube is a solid with 6 square faces, 12 edges and 8 vertices.", shape: "cube", hl: "faces", label: "6 faces"},
+    {cap: "A square-based pyramid has 8 edges: 4 around the base and 4 rising to the point.", shape: "pyramid", hl: "edges", label: "8 edges"}
+  ]},
+  examples: [
+    {title: "Example 1", q: "A regular octagon is drawn. How many sides and vertices does it have, and what is special about its sides?", steps: ["Octagon means 8 sides.", "Each side meets the next at a vertex, so there are also 8 vertices.", "Regular means all the sides are the same length and all the angles are equal."], answer: "8 sides, 8 vertices, all sides equal and all angles equal"},
+    {title: "Example 2", q: "How many faces, edges and vertices does a cuboid have?", steps: ["Faces: top, bottom, front, back, left and right make 6.", "Edges: 4 around the top, 4 around the bottom and 4 joining them make 12.", "Vertices: 4 on top and 4 underneath make 8."], answer: "6 faces, 12 edges, 8 vertices"},
+    {title: "Example 3", q: "A net is made from two circles and one rectangle. Which solid does it fold into?", steps: ["The two circles become the two ends.", "The rectangle wraps around to form the curved surface between them."], answer: "A cylinder"}
+  ],
+  quiz: [
+    {q: "How many sides does a regular hexagon have?", opts: ["5", "8", "6", "7"], ans: 2, exp: "Hexagon means 6 sides. Regular tells you they are all the same length."},
+    {q: "How many vertices does a triangle have?", opts: ["3", "2", "4", "6"], ans: 0, exp: "A triangle has 3 sides, and they meet at 3 corners, or vertices."},
+    {q: "How many edges does a cube have?", opts: ["6", "8", "10", "12"], ans: 3, exp: "There are 4 edges around the top, 4 around the bottom and 4 joining them: 12 in total. 6 is the number of faces and 8 the vertices."},
+    {q: "How many faces does a square-based pyramid have?", opts: ["4", "5", "6", "8"], ans: 1, exp: "It has 4 triangular faces and 1 square base, making 5 faces altogether."},
+    {q: "Which of these is an irregular polygon?", opts: ["A square", "A rectangle 6 cm by 4 cm", "An equilateral triangle", "A regular pentagon"], ans: 1, exp: "In a 6 cm by 4 cm rectangle the sides are not all equal, so it is irregular, even though its angles are equal."}
+  ]
+},
+{
+  id: "y4-coordinates",
+  strand: "Geometry",
+  title: "Coordinates, Translation and Reflection",
+  blurb: "Plot points in the first quadrant, slide shapes, and flip them in mirror lines.",
+  mins: 8,
+  keywords: "coordinates quadrant plot translation reflection mirror line axes grid",
+  intro: "<p>Points on a grid are described by <b class=\"vocab\">coordinates</b>, written in brackets like (4, 2). The first number tells you how far across from zero, and the second tells you how far up. A handy way to remember is: along the corridor, then up the stairs.</p><p>The area where both numbers are positive is called the <b class=\"vocab\">first quadrant</b>. The horizontal line is the x-axis and the vertical line is the y-axis. They meet at the origin, (0, 0).</p><p>A <b class=\"vocab\">translation</b> slides a shape without turning or flipping it, so every point moves the same distance in the same direction. A <b class=\"vocab\">reflection</b> flips a shape in a mirror line; each point ends up the same distance from the mirror, on the opposite side.</p>",
+  remember: "Coordinates go across first, then up: (across, up).",
+  anim: {type: "coords", title: "Watch it work", min: 0, max: 6, steps: [
+    {cap: "The point (2, 3) is 2 across and 3 up from the origin.", points: [{x: 2, y: 3, label: "(2, 3)"}]},
+    {cap: "Joining points makes a shape. This triangle has vertices (1, 1), (4, 1) and (4, 3).", points: [{x: 1, y: 1, label: "(1, 1)"}, {x: 4, y: 1, label: "(4, 1)"}, {x: 4, y: 3, label: "(4, 3)"}], shape: [[1, 1], [4, 1], [4, 3]]},
+    {cap: "Translating the triangle 2 squares to the right adds 2 to every x-coordinate. Its shape and size stay the same.", points: [{x: 3, y: 1, label: "(3, 1)"}, {x: 6, y: 1, label: "(6, 1)"}, {x: 6, y: 3, label: "(6, 3)"}], shape: [[3, 1], [6, 1], [6, 3]], arrow: {from: [1, 1], to: [3, 1]}},
+    {cap: "Reflecting (2, 4) in the vertical mirror line x = 3 flips it to (4, 4), the same distance on the other side.", points: [{x: 2, y: 4, label: "(2, 4)"}, {x: 4, y: 4, label: "(4, 4)"}]}
+  ]},
+  examples: [
+    {title: "Example 1", q: "Describe where the point (4, 2) sits on a coordinate grid.", steps: ["The first number is the distance across: move 4 squares right from the origin.", "The second number is the distance up: move 2 squares up."], answer: "4 across and 2 up"},
+    {title: "Example 2", q: "The point (2, 5) is translated 3 squares right and 2 squares down. What are its new coordinates?", steps: ["Moving right adds to the first number: 2 + 3 = 5.", "Moving down subtracts from the second number: 5 − 2 = 3."], answer: "(5, 3)"},
+    {title: "Example 3", q: "The point (1, 4) is reflected in the vertical mirror line x = 3. Where does it land?", steps: ["The point is 2 squares to the left of the mirror line.", "Its image must be 2 squares to the right of the mirror line, at the same height.", "That is x = 5, y = 4."], answer: "(5, 4)"}
+  ],
+  quiz: [
+    {q: "A point is 5 squares across and 2 squares up from the origin. What are its coordinates?", opts: ["(2, 5)", "(5, 2)", "(7, 0)", "(5, 5)"], ans: 1, exp: "Coordinates are written (across, up), so 5 across and 2 up is (5, 2)."},
+    {q: "The point (3, 1) is translated 2 squares left and 4 squares up. What are its new coordinates?", opts: ["(5, 5)", "(5, 3)", "(1, 5)", "(1, 3)"], ans: 2, exp: "Left subtracts from the first number: 3 − 2 = 1. Up adds to the second: 1 + 4 = 5. So the point is (1, 5)."},
+    {q: "The point (2, 6) is reflected in the vertical mirror line x = 4. Where does it land?", opts: ["(6, 6)", "(2, 2)", "(4, 6)", "(6, 2)"], ans: 0, exp: "The point is 2 squares left of the mirror, so its image is 2 squares right of it, at the same height: (6, 6)."},
+    {q: "The point (0, 4) lies on which line?", opts: ["The x-axis", "Neither axis", "Both axes", "The y-axis"], ans: 3, exp: "The first number is 0, so the point has not moved across at all. It sits on the vertical y-axis, 4 up."},
+    {q: "A shape has a vertex at (6, 3). The shape is translated 3 squares down. Where is that vertex now?", opts: ["(3, 3)", "(6, 6)", "(6, 0)", "(9, 3)"], ans: 2, exp: "Moving down subtracts from the second number only: 3 − 3 = 0, so the vertex is (6, 0)."}
+  ]
+},
+{
+  id: "y4-line-graphs",
+  strand: "Statistics",
+  title: "Line Graphs and Timetables",
+  blurb: "Read and interpret line graphs, and work out times and intervals from timetables.",
+  mins: 8,
+  keywords: "line graph timetable axis scale interpret time interval journey",
+  intro: "<p>A <b class=\"vocab\">line graph</b> shows how something changes over time, such as the temperature during a day. Points are plotted for each reading and joined with straight lines, so you can see the pattern at a glance.</p><p>Always check the <b class=\"vocab\">scale</b> on each axis first: each square might be worth 1, 2, 5 or more. The line between points lets you estimate values in between, and a steep line means a fast change.</p><p>A <b class=\"vocab\">timetable</b> lists times in rows and columns, often using the 24-hour clock. To find a time <b class=\"vocab\">interval</b>, count on in chunks: first to the next whole hour, then the minutes left over.</p>",
+  remember: "Check the scale first, then read across and up to the line.",
+  anim: {type: "linegraph", title: "Watch it work", points: [[0, 4], [1, 6], [2, 9], [3, 11], [4, 10]], xLabel: "Hours", yLabel: "°C", steps: [
+    {cap: "At the start, after 0 hours, the temperature was 4°C.", upto: 1, highlight: 0},
+    {cap: "After 1 hour it had risen to 6°C, and after 2 hours to 9°C. The line slopes upwards.", upto: 3, highlight: 2},
+    {cap: "The warmest reading was 11°C after 3 hours.", upto: 4, highlight: 3},
+    {cap: "After 4 hours the temperature had fallen slightly to 10°C, so the line slopes down.", upto: 5, highlight: 4}
+  ]},
+  examples: [
+    {title: "Example 1", q: "A line graph shows the temperature every hour. The readings are 4°C at 9 am, 7°C at 10 am, 10°C at 11 am and 12°C at midday. What was the temperature at 11 am, and how much did it rise between 9 am and midday?", steps: ["Read the value above 11 am: it is 10°C.", "For the rise, subtract the first reading from the last: 12 − 4 = 8."], answer: "10°C at 11 am; it rose by 8°C"},
+    {title: "Example 2", q: "A bus leaves at 09:35 and arrives at 10:12. How long is the journey?", steps: ["Count on from 09:35 to 10:00: that is 25 minutes.", "Then count on from 10:00 to 10:12: another 12 minutes.", "Add them: 25 + 12 = 37 minutes."], answer: "37 minutes"},
+    {title: "Example 3", q: "A timetable shows trains leaving at 14:05, 14:25, 14:45 and 15:05. Amara arrives at the station at 14:30. Which is the first train she can catch, and how long will she wait?", steps: ["The 14:25 train has already gone, so the next one is at 14:45.", "From 14:30 to 14:45 is 15 minutes."], answer: "The 14:45 train; she waits 15 minutes"}
+  ],
+  quiz: [
+    {q: "A line graph of a plant's height shows 6 cm in week 1, 9 cm in week 2, 13 cm in week 3 and 18 cm in week 4. How tall was the plant in week 3?", opts: ["9 cm", "18 cm", "13 cm", "7 cm"], ans: 2, exp: "Read the value plotted above week 3, which is 13 cm."},
+    {q: "Using the same plant graph, how much did the plant grow between week 1 and week 4?", opts: ["12 cm", "24 cm", "18 cm", "6 cm"], ans: 0, exp: "Subtract the first height from the last: 18 − 6 = 12 cm of growth."},
+    {q: "A train leaves at 14:20 and arrives at 15:05. How long is the journey?", opts: ["85 minutes", "25 minutes", "45 minutes", "55 minutes"], ans: 2, exp: "Count on: 14:20 to 15:00 is 40 minutes, then 5 more minutes makes 45 minutes."},
+    {q: "Buses leave every 20 minutes. One leaves at 10:40. When does the next bus leave?", opts: ["10:50", "11:20", "10:60", "11:00"], ans: 3, exp: "Add 20 minutes to 10:40. That takes you to 11:00 exactly."},
+    {q: "A film starts at 13:45 and lasts 1 hour 35 minutes. When does it finish?", opts: ["15:20", "14:80", "14:20", "15:35"], ans: 0, exp: "Add the hour first: 13:45 + 1 hour = 14:45. Then add 35 minutes: 15 minutes takes you to 15:00, and 20 more makes 15:20."}
+  ]
+}
+];
+
+var LEARN_Y5A = [
+{
+  id: "y5-place-value",
+  strand: "Number",
+  title: "Place value to 10,000,000, rounding and negative numbers",
+  blurb: "Read, order and round very large numbers, and work confidently below zero.",
+  mins: 9,
+  keywords: "millions place value rounding negative temperature order interval zero",
+  intro: "<p>Every digit in a number has a job. Its <b class=\"vocab\">place value</b> tells you how much it is worth. In 4,372,815, the 4 is worth 4,000,000 and the 7 is worth 70,000. Read large numbers in groups of three: millions, thousands, then ones.</p><p>To <b class=\"vocab\">round</b>, look at the digit just to the right of the place you are rounding to. If it is 5 or more, round up. If it is 4 or less, keep the digit the same. Replace every digit after it with zero.</p><p><b class=\"vocab\">Negative numbers</b> are less than zero. On a number line, −8 is further left than −3, so −8 is smaller. The <b class=\"vocab\">interval</b> across zero is found by counting from the negative number up to zero, then on to the positive number.</p>",
+  remember: "Look one place to the right to round: 5 or more goes up.",
+  anim: { type: "placevalue", title: "Watch it work", digits: "4372815", steps: [
+    { cap: "Start with 4,372,815. The first digit is in the millions place.", col: 0, note: "4 millions = 4,000,000" },
+    { cap: "The next group is the thousands group: 372 thousand.", col: 1, note: "3 hundred-thousands = 300,000" },
+    { cap: "The 7 is in the ten-thousands place.", col: 2, note: "7 ten-thousands = 70,000" },
+    { cap: "The final group is 815. Together the number is four million, three hundred and seventy-two thousand, eight hundred and fifteen.", col: 6, note: "5 ones = 5" }
+  ]},
+  examples: [
+    { title: "Example 1", q: "Round 6,482,917 to the nearest 100,000.", steps: ["The hundred-thousands digit is 4, giving 6,400,000 so far.", "Look one place right: the ten-thousands digit is 8.", "8 is 5 or more, so round the 4 up to 5."], answer: "6,500,000" },
+    { title: "Example 2", q: "The temperature rises from −6°C to 5°C. By how much does it rise?", steps: ["Count from −6 up to 0: that is 6 degrees.", "Count from 0 up to 5: that is 5 more degrees.", "Add the two parts: 6 + 5 = 11."], answer: "11°C" },
+    { title: "Example 3", q: "Put these in order, smallest first: 2,405,000; 2,045,000; 2,450,000.", steps: ["All start with 2 million, so compare the thousands groups.", "045 thousand is smallest, then 405 thousand, then 450 thousand."], answer: "2,045,000; 2,405,000; 2,450,000" }
+  ],
+  quiz: [
+    { q: "What is the value of the 7 in 7,240,915?", opts: ["700,000", "7,000,000", "70,000", "7,000"], ans: 1, exp: "The 7 is in the millions place, so it is worth 7,000,000." },
+    { q: "Round 4,768,291 to the nearest 100,000.", opts: ["4,700,000", "4,760,000", "4,800,000", "5,000,000"], ans: 2, exp: "The ten-thousands digit is 6, which is 5 or more, so 4,700,000 rounds up to 4,800,000." },
+    { q: "Which is the smallest number?", opts: ["−3", "0", "5", "−8"], ans: 3, exp: "−8 is furthest left on the number line, so it is the smallest." },
+    { q: "The temperature rises from −4°C to 7°C. What is the rise?", opts: ["3°C", "11°C", "7°C", "4°C"], ans: 1, exp: "From −4 to 0 is 4 degrees, then 0 to 7 is 7 more: 4 + 7 = 11°C." },
+    { q: "Round 63,499 to the nearest 1,000.", opts: ["64,000", "63,500", "60,000", "63,000"], ans: 3, exp: "The hundreds digit is 4, which is less than 5, so 63,499 rounds down to 63,000." }
+  ]
+},
+{
+  id: "y5-bodmas",
+  strand: "Number",
+  title: "Order of operations (BODMAS)",
+  blurb: "Use BODMAS to tackle calculations with brackets, indices and several operations.",
+  mins: 8,
+  keywords: "brackets order multiply divide add subtract indices bodmas estimate",
+  intro: "<p>When a calculation has several operations, the order matters. <b class=\"vocab\">BODMAS</b> gives the order: Brackets, Orders (powers such as squares), Division and Multiplication, then Addition and Subtraction.</p><p>Division and multiplication have equal importance, so work through them from left to right. Addition and subtraction are also equal, so work left to right for those too.</p><p>An <b class=\"vocab\">estimate</b> is a sensible rough answer. Round the numbers first, calculate, and use it to check whether your exact answer is plausible. An <b class=\"vocab\">index</b> such as 4² means 4 × 4.</p>",
+  remember: "BODMAS: Brackets, Orders, Divide and Multiply, Add and Subtract.",
+  anim: { type: "steps", title: "Watch it work", steps: [
+    { cap: "Look at the whole calculation before you start.", line: "(5 + 3) × 2² − 6 ÷ 3", note: "Plan the order first" },
+    { cap: "Brackets first: 5 + 3 = 8.", line: "8 × 2² − 6 ÷ 3", note: "Brackets done" },
+    { cap: "Orders next: 2² = 2 × 2 = 4.", line: "8 × 4 − 6 ÷ 3", note: "Orders done" },
+    { cap: "Now multiply and divide, left to right.", line: "32 − 2", note: "8 × 4 = 32 and 6 ÷ 3 = 2" },
+    { cap: "Finally subtract.", line: "<b>30</b>", note: "32 − 2 = 30" }
+  ]},
+  examples: [
+    { title: "Example 1", q: "Calculate 7 + 3 × 4.", steps: ["Multiplication comes before addition.", "3 × 4 = 12.", "7 + 12 = 19."], answer: "19" },
+    { title: "Example 2", q: "Calculate (10 − 4)² ÷ 9.", steps: ["Brackets first: 10 − 4 = 6.", "Orders next: 6² = 36.", "Then divide: 36 ÷ 9 = 4."], answer: "4" },
+    { title: "Example 3", q: "Estimate 398 × 21, then say whether 8,358 is plausible.", steps: ["Round 398 to 400 and 21 to 20.", "400 × 20 = 8,000.", "8,358 is close to 8,000, so it is plausible."], answer: "About 8,000; yes, 8,358 is plausible" }
+  ],
+  quiz: [
+    { q: "Calculate 3 + 4 × 2.", opts: ["14", "11", "24", "10"], ans: 1, exp: "Multiply first: 4 × 2 = 8, then 3 + 8 = 11." },
+    { q: "Calculate (3 + 4) × 2.", opts: ["11", "24", "14", "9"], ans: 2, exp: "Brackets first: 3 + 4 = 7, then 7 × 2 = 14." },
+    { q: "Calculate 5² + 3.", opts: ["13", "28", "25", "64"], ans: 1, exp: "5² = 5 × 5 = 25, then 25 + 3 = 28." },
+    { q: "Calculate 18 ÷ 3 + 4 × 2.", opts: ["20", "28", "14", "12"], ans: 2, exp: "Divide and multiply first: 18 ÷ 3 = 6 and 4 × 2 = 8, then 6 + 8 = 14." },
+    { q: "Which is the best estimate for 49 × 21?", opts: ["1,000", "100", "500", "10,000"], ans: 0, exp: "Round to 50 × 20 = 1,000." }
+  ]
+},
+{
+  id: "y5-long-division",
+  strand: "Number",
+  title: "Long division",
+  blurb: "Divide four-digit numbers by two-digit numbers and interpret remainders sensibly.",
+  mins: 10,
+  keywords: "long division remainder chunking buses fraction decimal interpret",
+  intro: "<p><b class=\"vocab\">Long division</b> breaks a large division into manageable steps. At each stage, ask how many whole groups of the divisor fit, multiply, subtract, and bring down the next digit.</p><p>A <b class=\"vocab\">remainder</b> is what is left over. Depending on the question, you might leave it as a whole-number remainder, write it as a fraction, or continue dividing to give a decimal.</p><p>Always interpret the answer in context. If 250 children travel in buses holding 30 each, 8 remainder 10 means you need 9 buses, because the last 10 children still need transport.</p>",
+  remember: "Divide, multiply, subtract, bring down — then decide what the remainder means.",
+  anim: { type: "column", title: "Watch it work", rows: ["      204", "  24)4896", "    48   ", "    --   ", "     96  ", "     96  ", "     --  ", "      0  "], steps: [
+    { cap: "Set out 4,896 ÷ 24. First, 48 ÷ 24 = 2, so write 2 above the 8.", show: 2, hl: [1, 5, 6] },
+    { cap: "Multiply 2 × 24 = 48 and subtract. Nothing is left from 48.", show: 4, hl: [2, 4, 5] },
+    { cap: "Bring down the 9. 9 is too small for a whole 24, so write 0 in the answer and bring down the 6 to make 96.", show: 5, hl: [4, 5, 6] },
+    { cap: "96 ÷ 24 = 4. Subtract 96 to leave 0, so 4,896 ÷ 24 = 204.", show: 8, hl: [0, 6, 8] }
+  ]},
+  examples: [
+    { title: "Example 1", q: "Calculate 3,672 ÷ 12.", steps: ["36 ÷ 12 = 3, so the answer starts with 3.", "Bring down 7: 7 ÷ 12 = 0, so write 0 and bring down 2 to make 72.", "72 ÷ 12 = 6."], answer: "306" },
+    { title: "Example 2", q: "Calculate 155 ÷ 6. Give the remainder as a fraction.", steps: ["6 × 25 = 150.", "155 − 150 = 5 left over.", "Write the remainder over the divisor: 5/6."], answer: "25 5/6" },
+    { title: "Example 3", q: "Four friends share £47 equally. How much does each get?", steps: ["47 ÷ 4 = 11 remainder 3.", "Continue with decimals: 3.0 ÷ 4 = 0.75.", "Add this to 11."], answer: "£11.75 each" }
+  ],
+  quiz: [
+    { q: "Calculate 4,896 ÷ 24.", opts: ["24", "240", "204", "214"], ans: 2, exp: "48 ÷ 24 = 2, then 9 is too small so write 0, then 96 ÷ 24 = 4, giving 204." },
+    { q: "Calculate 735 ÷ 15.", opts: ["45", "49", "51", "47"], ans: 1, exp: "15 × 49 = 735, so 735 ÷ 15 = 49." },
+    { q: "Calculate 100 ÷ 6, giving a whole-number remainder.", opts: ["16 remainder 4", "15 remainder 10", "17 remainder 2", "16 remainder 6"], ans: 0, exp: "6 × 16 = 96 and 100 − 96 = 4, so the answer is 16 remainder 4." },
+    { q: "Calculate 47 ÷ 4 as a decimal.", opts: ["11.25", "11.5", "12.75", "11.75"], ans: 3, exp: "4 × 11 = 44, leaving 3. Then 3 ÷ 4 = 0.75, so the answer is 11.75." },
+    { q: "250 children travel in buses holding 30 children each. How many buses are needed?", opts: ["8", "9", "10", "8 remainder 10"], ans: 1, exp: "250 ÷ 30 = 8 remainder 10. The last 10 children still need a bus, so 9 buses are needed." }
+  ]
+},
+{
+  id: "y5-common-factors",
+  strand: "Number",
+  title: "Common factors, multiples and prime numbers",
+  blurb: "Find factor pairs, highest common factors, lowest common multiples and primes.",
+  mins: 9,
+  keywords: "factor multiple prime hcf lcm square cube factor pairs",
+  intro: "<p>A <b class=\"vocab\">factor</b> divides exactly into a number. Factors often come in pairs: for 36, the pairs are 1 × 36, 2 × 18, 3 × 12, 4 × 9 and 6 × 6.</p><p>The <b class=\"vocab\">highest common factor</b> (HCF) is the largest factor shared by two numbers. The <b class=\"vocab\">lowest common multiple</b> (LCM) is the smallest multiple shared by two numbers.</p><p>A <b class=\"vocab\">prime number</b> has exactly two factors: 1 and itself. Square numbers are made by multiplying a number by itself, such as 7² = 49. Cube numbers multiply a number by itself twice, such as 3³ = 27.</p>",
+  remember: "HCF is the biggest shared factor; LCM is the smallest shared multiple.",
+  anim: { type: "table", title: "Watch it work", head: ["Number", "Factors"], rows: [["12", "1, 2, 3, 4, 6, 12"], ["18", "1, 2, 3, 6, 9, 18"], ["Shared", "1, 2, 3, 6"]], steps: [
+    { cap: "List every factor of 12 using factor pairs.", hlRow: 0 },
+    { cap: "List every factor of 18 in the same way.", hlRow: 1 },
+    { cap: "The shared factors are 1, 2, 3 and 6. The highest is 6.", hlRow: 2 }
+  ]},
+  examples: [
+    { title: "Example 1", q: "Find the HCF of 20 and 30.", steps: ["Factors of 20: 1, 2, 4, 5, 10, 20.", "Factors of 30: 1, 2, 3, 5, 6, 10, 15, 30.", "The largest shared factor is 10."], answer: "10" },
+    { title: "Example 2", q: "Find the LCM of 6 and 8.", steps: ["Multiples of 6: 6, 12, 18, 24, 30...", "Multiples of 8: 8, 16, 24, 32...", "The first multiple in both lists is 24."], answer: "24" },
+    { title: "Example 3", q: "Is 51 prime? Explain.", steps: ["Check small factors: 51 is odd, so 2 is not a factor.", "5 + 1 = 6, which is divisible by 3, so 51 is divisible by 3.", "51 = 3 × 17, so it has more than two factors."], answer: "No, 51 = 3 × 17" }
+  ],
+  quiz: [
+    { q: "What is the HCF of 12 and 18?", opts: ["3", "6", "36", "2"], ans: 1, exp: "The shared factors of 12 and 18 are 1, 2, 3 and 6. The highest is 6." },
+    { q: "What is the LCM of 4 and 6?", opts: ["24", "2", "12", "18"], ans: 2, exp: "Multiples of 4 include 4, 8, 12. Multiples of 6 include 6, 12. The lowest shared multiple is 12." },
+    { q: "Which number is prime?", opts: ["27", "33", "39", "29"], ans: 3, exp: "29 has only two factors, 1 and 29. The others are divisible by 3." },
+    { q: "Which is a factor pair of 36?", opts: ["5 × 7", "4 × 9", "6 × 7", "3 × 11"], ans: 1, exp: "4 × 9 = 36, so 4 and 9 are a factor pair of 36." },
+    { q: "Which number is a cube number?", opts: ["16", "25", "27", "36"], ans: 2, exp: "3³ = 3 × 3 × 3 = 27. The others are square numbers." }
+  ]
+},
+{
+  id: "y5-simplify-fractions",
+  strand: "Fractions, decimals & percentages",
+  title: "Simplifying and comparing fractions",
+  blurb: "Simplify fractions using common factors and compare fractions fairly.",
+  mins: 8,
+  keywords: "simplify equivalent fractions compare order denominator numerator common factor",
+  intro: "<p>The top number of a fraction is the <b class=\"vocab\">numerator</b> and the bottom number is the <b class=\"vocab\">denominator</b>. <b class=\"vocab\">Equivalent fractions</b> look different but have the same value, such as 2/4 and 1/2.</p><p>To simplify, divide the numerator and denominator by a <b class=\"vocab\">common factor</b>. Using the highest common factor gets you to the simplest form in one step.</p><p>To compare fractions with different denominators, rewrite them with a common denominator. Then compare the numerators, because the parts are now the same size.</p>",
+  remember: "Whatever you do to the numerator, do the same to the denominator.",
+  anim: { type: "fractionbar", title: "Watch it work", steps: [
+    { cap: "Start with 6/8. Six of the eight equal parts are shaded.", bars: [{ parts: 8, shaded: 6, label: "6/8" }] },
+    { cap: "Group the parts in twos. The same amount is now three of four larger parts.", bars: [{ parts: 8, shaded: 6, label: "6/8" }, { parts: 4, shaded: 3, label: "3/4" }] },
+    { cap: "Dividing top and bottom by 2 gives 3/4. The value has not changed.", bars: [{ parts: 4, shaded: 3, label: "3/4" }] }
+  ]},
+  examples: [
+    { title: "Example 1", q: "Simplify 20/30.", steps: ["The HCF of 20 and 30 is 10.", "20 ÷ 10 = 2 and 30 ÷ 10 = 3."], answer: "2/3" },
+    { title: "Example 2", q: "Which is larger, 3/5 or 5/8?", steps: ["Use denominator 40: 3/5 = 24/40.", "5/8 = 25/40.", "25 is larger than 24."], answer: "5/8" },
+    { title: "Example 3", q: "Write a fraction equivalent to 4/7 with denominator 28.", steps: ["7 × 4 = 28, so multiply the numerator by 4 too.", "4 × 4 = 16."], answer: "16/28" }
+  ],
+  quiz: [
+    { q: "Simplify 18/24.", opts: ["9/12", "3/4", "6/8", "2/3"], ans: 1, exp: "Divide numerator and denominator by their HCF, 6: 18 ÷ 6 = 3 and 24 ÷ 6 = 4." },
+    { q: "Which fraction is equivalent to 2/5?", opts: ["4/15", "6/10", "6/15", "5/8"], ans: 2, exp: "Multiply numerator and denominator by 3: 2/5 = 6/15." },
+    { q: "Which is larger, 5/8 or 2/3?", opts: ["5/8", "2/3", "They are equal", "Cannot tell"], ans: 1, exp: "With denominator 24, 5/8 = 15/24 and 2/3 = 16/24, so 2/3 is larger." },
+    { q: "Which is the smallest: 3/4, 5/6 or 2/3?", opts: ["3/4", "5/6", "2/3", "They are equal"], ans: 2, exp: "With denominator 12 they are 9/12, 10/12 and 8/12. The smallest is 8/12, which is 2/3." },
+    { q: "Simplify 14/21.", opts: ["7/10", "1/2", "7/21", "2/3"], ans: 3, exp: "Divide numerator and denominator by 7: 14 ÷ 7 = 2 and 21 ÷ 7 = 3." }
+  ]
+},
+{
+  id: "y5-add-subtract-fractions",
+  strand: "Fractions, decimals & percentages",
+  title: "Adding and subtracting fractions",
+  blurb: "Add and subtract fractions and mixed numbers with different denominators.",
+  mins: 9,
+  keywords: "add subtract fractions common denominator mixed numbers improper",
+  intro: "<p>You can only add or subtract fractions directly when the denominators match, because the parts must be the same size. Find a <b class=\"vocab\">common denominator</b>, rewrite each fraction, then add or subtract the numerators.</p><p>A <b class=\"vocab\">mixed number</b> combines a whole number and a fraction, such as 2 3/4. An <b class=\"vocab\">improper fraction</b> has a numerator larger than its denominator, such as 11/4. Converting to improper fractions often makes mixed-number calculations easier.</p><p>Simplify your final answer whenever possible, and check that it is a sensible size.</p>",
+  remember: "Same denominator first, then add or subtract only the numerators.",
+  anim: { type: "fractionbar", title: "Watch it work", steps: [
+    { cap: "We want 1/2 + 1/4. The parts are different sizes, so we cannot add yet.", bars: [{ parts: 2, shaded: 1, label: "1/2" }, { parts: 4, shaded: 1, label: "1/4" }] },
+    { cap: "Rewrite 1/2 as 2/4 so both fractions use quarters.", bars: [{ parts: 4, shaded: 2, label: "2/4" }, { parts: 4, shaded: 1, label: "1/4" }] },
+    { cap: "Now add the numerators: 2/4 + 1/4 = 3/4.", bars: [{ parts: 4, shaded: 3, label: "3/4" }] }
+  ]},
+  examples: [
+    { title: "Example 1", q: "Calculate 2/3 + 1/6.", steps: ["Rewrite 2/3 as 4/6.", "4/6 + 1/6 = 5/6."], answer: "5/6" },
+    { title: "Example 2", q: "Calculate 1 3/4 + 2 1/2.", steps: ["Convert: 1 3/4 = 7/4 and 2 1/2 = 10/4.", "7/4 + 10/4 = 17/4.", "17 ÷ 4 = 4 remainder 1."], answer: "4 1/4" },
+    { title: "Example 3", q: "Calculate 5/6 − 1/4.", steps: ["Use denominator 12: 5/6 = 10/12 and 1/4 = 3/12.", "10/12 − 3/12 = 7/12."], answer: "7/12" }
+  ],
+  quiz: [
+    { q: "Calculate 1/3 + 1/4.", opts: ["2/7", "1/12", "7/12", "5/12"], ans: 2, exp: "Use denominator 12: 1/3 = 4/12 and 1/4 = 3/12, so the sum is 7/12." },
+    { q: "Calculate 5/6 − 1/3.", opts: ["4/3", "1/2", "4/6", "2/3"], ans: 1, exp: "1/3 = 2/6, so 5/6 − 2/6 = 3/6, which simplifies to 1/2." },
+    { q: "Calculate 2 1/2 + 1 3/4.", opts: ["3 1/4", "3 3/4", "4 3/4", "4 1/4"], ans: 3, exp: "2 1/2 = 2 2/4. Adding gives 3 5/4, which is 4 1/4." },
+    { q: "Calculate 3 − 1 2/5.", opts: ["1 3/5", "2 2/5", "2 3/5", "1 2/5"], ans: 0, exp: "3 = 2 5/5. Subtract 1 2/5 to get 1 3/5." },
+    { q: "Calculate 7/8 − 1/2.", opts: ["6/6", "5/8", "1/4", "3/8"], ans: 3, exp: "1/2 = 4/8, so 7/8 − 4/8 = 3/8." }
+  ]
+},
+{
+  id: "y5-multiply-divide-fractions",
+  strand: "Fractions, decimals & percentages",
+  title: "Multiplying and dividing fractions",
+  blurb: "Multiply fractions, divide by whole numbers and link fractions with division.",
+  mins: 9,
+  keywords: "multiply divide fractions mixed numbers reciprocal division sharing",
+  intro: "<p>To multiply fractions, multiply the numerators together and multiply the denominators together. You do not need a common denominator. Simplify the answer if you can.</p><p>Dividing a fraction by a whole number means sharing it into equal smaller parts. For example, 3/5 ÷ 3 = 1/5. Another method is to multiply the denominator by the whole number.</p><p>Every fraction is also a division: 3/4 means 3 ÷ 4. For <b class=\"vocab\">mixed numbers</b>, convert to <b class=\"vocab\">improper fractions</b> before multiplying. Taking a fraction <b class=\"vocab\">of</b> an amount means multiplying.</p>",
+  remember: "Multiply straight across; sharing a fraction makes the parts smaller.",
+  anim: { type: "steps", title: "Watch it work", steps: [
+    { cap: "Calculate 2/3 × 3/4. No common denominator is needed.", line: "2/3 × 3/4", note: "Multiply across" },
+    { cap: "Multiply the numerators: 2 × 3 = 6.", line: "6 / (3 × 4)", note: "Top × top" },
+    { cap: "Multiply the denominators: 3 × 4 = 12.", line: "6/12", note: "Bottom × bottom" },
+    { cap: "Simplify by dividing top and bottom by 6.", line: "<b>1/2</b>", note: "6/12 = 1/2" }
+  ]},
+  examples: [
+    { title: "Example 1", q: "Calculate 3/4 × 2/5.", steps: ["Multiply numerators: 3 × 2 = 6.", "Multiply denominators: 4 × 5 = 20.", "Simplify 6/20 by dividing by 2."], answer: "3/10" },
+    { title: "Example 2", q: "Calculate 4/5 ÷ 2.", steps: ["Share four fifths between 2.", "Each share is two fifths."], answer: "2/5" },
+    { title: "Example 3", q: "Calculate 1 1/3 × 3/4.", steps: ["Convert 1 1/3 to 4/3.", "4/3 × 3/4 = 12/12.", "12/12 is one whole."], answer: "1" }
+  ],
+  quiz: [
+    { q: "Calculate 2/3 × 3/4.", opts: ["6/7", "5/12", "1/2", "3/4"], ans: 2, exp: "2 × 3 = 6 and 3 × 4 = 12, giving 6/12, which simplifies to 1/2." },
+    { q: "Calculate 3/5 ÷ 3.", opts: ["9/5", "1/5", "1/3", "1/15"], ans: 1, exp: "Sharing three fifths into 3 equal parts gives one fifth in each part." },
+    { q: "Calculate 1 1/2 × 2/3.", opts: ["1 1/3", "2/3", "1", "3/5"], ans: 2, exp: "1 1/2 = 3/2. Then 3/2 × 2/3 = 6/6 = 1." },
+    { q: "Which fraction means 3 ÷ 4?", opts: ["3/4", "4/3", "1/12", "7/4"], ans: 0, exp: "A fraction is a division: 3/4 means 3 divided by 4." },
+    { q: "Calculate 3 × 2/7.", opts: ["6/21", "5/7", "6/7", "2/21"], ans: 2, exp: "Three lots of 2/7 make 6/7. The denominator stays the same." }
+  ]
+},
+{
+  id: "y5-decimals",
+  strand: "Fractions, decimals & percentages",
+  title: "Decimals: multiplying and dividing",
+  blurb: "Shift digits for × and ÷ by 10, 100 and 1,000, and calculate with decimals accurately.",
+  mins: 9,
+  keywords: "decimals multiply divide 10 100 1000 rounding decimal places equivalent",
+  intro: "<p>Multiplying by 10, 100 or 1,000 moves every digit one, two or three places to the left. Dividing moves every digit to the right. The decimal point itself stays fixed; the digits move.</p><p>To multiply a decimal by a whole number, calculate as if it were a whole number, then place the decimal point using estimation. For 3.4 × 6, 34 × 6 = 204, and the answer must be near 18 to 24, so it is 20.4.</p><p>Division can give a decimal answer: 7 ÷ 4 = 1.75. <b class=\"vocab\">Rounding to two decimal places</b> means keeping two digits after the point. Some <b class=\"vocab\">fraction-decimal equivalents</b> are worth memorising: 1/2 = 0.5, 1/4 = 0.25, 3/4 = 0.75 and 1/5 = 0.2.</p>",
+  remember: "Digits move left to multiply by 10 and right to divide by 10.",
+  anim: { type: "steps", title: "Watch it work", steps: [
+    { cap: "Start with 4.37 and multiply by 100.", line: "4.37 × 100", note: "Two places to move" },
+    { cap: "Multiplying by 100 moves every digit two places left.", line: "437", note: "4 ones become 4 hundreds" },
+    { cap: "Now divide 56.2 by 10.", line: "56.2 ÷ 10", note: "One place to move" },
+    { cap: "Dividing by 10 moves every digit one place right.", line: "<b>5.62</b>", note: "5 tens become 5 ones" }
+  ]},
+  examples: [
+    { title: "Example 1", q: "Calculate 0.084 × 1,000.", steps: ["Multiplying by 1,000 moves digits three places left.", "0.084 becomes 84."], answer: "84" },
+    { title: "Example 2", q: "Calculate 2.35 × 4.", steps: ["235 × 4 = 940.", "2.35 × 4 is about 8 to 12, so place the point to make 9.40.", "9.40 is the same as 9.4."], answer: "9.4" },
+    { title: "Example 3", q: "Write 3/5 as a decimal and round 4.256 to two decimal places.", steps: ["3 ÷ 5 = 0.6, so 3/5 = 0.6.", "For 4.256, look at the third decimal digit, 6.", "6 is 5 or more, so round 4.25 up."], answer: "0.6 and 4.26" }
+  ],
+  quiz: [
+    { q: "Calculate 0.84 × 1,000.", opts: ["8.4", "84", "840", "8,400"], ans: 2, exp: "Multiplying by 1,000 moves the digits three places left: 0.84 becomes 840." },
+    { q: "Round 5.678 to two decimal places.", opts: ["5.68", "5.67", "5.7", "6.00"], ans: 0, exp: "The third decimal digit is 8, so round the second decimal digit up: 5.68." },
+    { q: "Calculate 3.4 × 6.", opts: ["18.4", "204", "2.04", "20.4"], ans: 3, exp: "34 × 6 = 204. The answer is about 20, so it is 20.4." },
+    { q: "Calculate 7 ÷ 4.", opts: ["1.75", "1.25", "1.4", "2.25"], ans: 0, exp: "4 goes into 7 once with 3 left, and 3 ÷ 4 = 0.75, so the answer is 1.75." },
+    { q: "Write 3/8 as a decimal.", opts: ["0.38", "0.83", "0.625", "0.375"], ans: 3, exp: "3 ÷ 8 = 0.375. Check: 0.375 × 8 = 3." }
+  ]
+},
+{
+  id: "y5-percentages",
+  strand: "Fractions, decimals & percentages",
+  title: "Percentages of amounts",
+  blurb: "Find percentages by building from 10%, 25%, 50% and 1%, and compare values.",
+  mins: 9,
+  keywords: "percent percentage amount increase decrease fraction decimal compare",
+  intro: "<p><b class=\"vocab\">Per cent</b> means out of 100. So 25% is 25/100, which simplifies to 1/4, and as a decimal it is 0.25.</p><p>Find easy building blocks first: 50% is half, 25% is a quarter, 10% is found by dividing by 10, and 1% is found by dividing by 100. Then build other percentages. For 35%, add 25% and 10%.</p><p>For a percentage <b class=\"vocab\">increase</b>, find the percentage of the original amount and add it on. For a <b class=\"vocab\">decrease</b>, subtract it. To compare fractions, decimals and percentages, convert them all to the same form.</p>",
+  remember: "Find 10%, 25%, 50% or 1% first, then build the percentage you need.",
+  anim: { type: "piechart", title: "Watch it work", slices: [{ label: "50%", pct: 50 }, { label: "25%", pct: 25 }, { label: "10%", pct: 10 }, { label: "15%", pct: 15 }], steps: [
+    { cap: "The whole circle is 100%. Half of it is 50%.", highlight: 0 },
+    { cap: "A quarter of the whole is 25%.", highlight: 1 },
+    { cap: "One tenth of the whole is 10%. Find it by dividing by 10.", highlight: 2 },
+    { cap: "The remaining slice is 15%, because 50 + 25 + 10 + 15 = 100.", highlight: 3 }
+  ]},
+  examples: [
+    { title: "Example 1", q: "Find 30% of 240.", steps: ["10% of 240 is 240 ÷ 10 = 24.", "30% is three lots of 10%: 24 × 3 = 72."], answer: "72" },
+    { title: "Example 2", q: "Find 15% of 80.", steps: ["10% of 80 = 8.", "5% is half of 10%, so 5% of 80 = 4.", "15% = 8 + 4 = 12."], answer: "12" },
+    { title: "Example 3", q: "A £60 jacket is reduced by 25%. What is the sale price?", steps: ["25% of £60 is £60 ÷ 4 = £15.", "Subtract the reduction: £60 − £15 = £45."], answer: "£45" }
+  ],
+  quiz: [
+    { q: "Find 10% of 240.", opts: ["2.4", "120", "240", "24"], ans: 3, exp: "Divide by 10: 240 ÷ 10 = 24." },
+    { q: "Find 25% of 80.", opts: ["25", "40", "20", "16"], ans: 2, exp: "25% is one quarter, so divide by 4: 80 ÷ 4 = 20." },
+    { q: "Find 35% of 200.", opts: ["35", "60", "70", "75"], ans: 2, exp: "25% of 200 = 50 and 10% of 200 = 20. Add them: 50 + 20 = 70." },
+    { q: "Increase 50 by 10%. What is the new amount?", opts: ["60", "55", "51", "45"], ans: 1, exp: "10% of 50 = 5. Add it on: 50 + 5 = 55." },
+    { q: "Which is the largest: 0.65, 60% or 5/8?", opts: ["60%", "5/8", "0.65", "They are equal"], ans: 2, exp: "60% = 0.60 and 5/8 = 0.625. The largest is 0.65." }
+  ]
+}
+];
+
+var LEARN_Y5B = [
+{
+  id: "y5-ratio",
+  strand: "Ratio & algebra",
+  title: "Ratio and proportion",
+  blurb: "Simplify ratios, share amounts fairly in unequal parts, and scale recipes up and down.",
+  mins: 9,
+  keywords: "share parts scale recipe proportion simplify unequal",
+  intro: "<p>A <b class=\"vocab\">ratio</b> compares amounts. If a drink mixes squash and water in the ratio 1 : 4, then for every 1 part of squash there are 4 parts of water. The order matters: 1 : 4 is not the same as 4 : 1.</p><p>Ratios can be <b class=\"vocab\">simplified</b> just like fractions, by dividing every part by the same number. So 12 : 18 becomes 2 : 3, because both numbers divide by 6. The mixture tastes the same; only the description is shorter.</p><p>When you share an amount in a ratio, first add the parts together, then divide the amount by the total number of parts to find the value of <b class=\"vocab\">one part</b>. Multiplying back gives each share. This one method solves sharing, recipes and <b class=\"vocab\">scaling</b> problems.</p>",
+  remember: "Add the parts, divide to find one part, then multiply back for each share.",
+  anim: { type: "ratiobar", title: "Watch it work", steps: [
+    { cap: "Share 20 sweets in the ratio 3 : 2. First draw 3 parts and 2 parts.", groups: [{parts: 3, label: "red"}, {parts: 2, label: "blue"}] },
+    { cap: "There are 5 parts altogether, and 20 ÷ 5 = 4, so one part is worth 4 sweets.", groups: [{parts: 3, label: "red"}, {parts: 2, label: "blue"}], unit: "1 part = 4" },
+    { cap: "Red gets 3 × 4 = 12 sweets and blue gets 2 × 4 = 8 sweets.", groups: [{parts: 3, label: "red = 12"}, {parts: 2, label: "blue = 8"}], unit: "1 part = 4" },
+    { cap: "Check: 12 + 8 = 20, and 12 : 8 simplifies back to 3 : 2.", groups: [{parts: 3, label: "12"}, {parts: 2, label: "8"}], unit: "total = 20" }
+  ]},
+  examples: [
+    { title: "Example 1", q: "Simplify the ratio 24 : 36.", steps: ["Both numbers divide by 12.", "24 ÷ 12 = 2 and 36 ÷ 12 = 3."], answer: "2 : 3" },
+    { title: "Example 2", q: "Share £70 between Ana and Ben in the ratio 3 : 4.", steps: ["Total parts = 3 + 4 = 7.", "One part = £70 ÷ 7 = £10.", "Ana gets 3 × £10 = £30 and Ben gets 4 × £10 = £40."], answer: "Ana £30, Ben £40" },
+    { title: "Example 3", q: "A recipe for 4 people uses 280 g of rice. How much rice is needed for 6 people?", steps: ["One person needs 280 ÷ 4 = 70 g.", "Six people need 70 × 6 = 420 g."], answer: "420 g" }
+  ],
+  quiz: [
+    { q: "Simplify the ratio 12 : 18.", opts: ["3 : 4", "2 : 3", "6 : 9", "4 : 6"], ans: 1, exp: "Divide both parts by 6: 12 ÷ 6 = 2 and 18 ÷ 6 = 3, giving 2 : 3 in its simplest form." },
+    { q: "Share £60 in the ratio 2 : 3. What is the larger share?", opts: ["£24", "£30", "£36", "£40"], ans: 2, exp: "There are 5 parts, so one part is £60 ÷ 5 = £12. The larger share is 3 × £12 = £36." },
+    { q: "A recipe for 4 people uses 300 g of flour. How much flour is needed for 6 people?", opts: ["400 g", "450 g", "500 g", "360 g"], ans: 1, exp: "One person needs 300 ÷ 4 = 75 g, so 6 people need 75 × 6 = 450 g." },
+    { q: "Red and blue counters are in the ratio 5 : 2. There are 35 counters altogether. How many are red?", opts: ["10", "20", "30", "25"], ans: 3, exp: "There are 7 parts, so one part is 35 ÷ 7 = 5. Red is 5 parts, so 5 × 5 = 25 counters." },
+    { q: "Two ages are in the ratio 4 : 5 and the difference between the ages is 3 years. How old is the younger person?", opts: ["12 years", "15 years", "9 years", "20 years"], ans: 0, exp: "The difference is 5 − 4 = 1 part, so one part is 3 years. The younger age is 4 × 3 = 12 years." }
+  ]
+},
+{
+  id: "y5-algebra",
+  strand: "Ratio & algebra",
+  title: "Algebra: formulae, sequences and equations",
+  blurb: "Use letters for unknown numbers, build sequences, and solve equations step by step.",
+  mins: 10,
+  keywords: "formula sequence equation unknown solve term letter",
+  intro: "<p>In algebra, a letter stands for a number we do not know yet. That letter is called an <b class=\"vocab\">unknown</b>. A <b class=\"vocab\">formula</b> is a rule written with letters, such as P = 2l + 2w for the perimeter of a rectangle. Put numbers in place of the letters and work it out.</p><p>A <b class=\"vocab\">sequence</b> is a list of numbers following a rule. In 5, 9, 13, 17, each term grows by 4, so the rule is linked to 4 × the position number. Spotting the jump between terms is the key first step.</p><p>An <b class=\"vocab\">equation</b> says two sides are equal, like a balance. Whatever you do to one side, you must do to the other. Undo operations in reverse order to leave the unknown on its own.</p>",
+  remember: "Keep the balance level: do the same to both sides until the letter stands alone.",
+  anim: { type: "balance", title: "Watch it work", steps: [
+    { cap: "Solve 3x + 4 = 19. The two sides balance.", left: "3x + 4", right: "19", note: "Same on both sides" },
+    { cap: "Undo the + 4 first by subtracting 4 from both sides.", left: "3x", right: "15", note: "Subtract 4 from both sides" },
+    { cap: "Now undo the × 3 by dividing both sides by 3.", left: "x", right: "5", note: "Divide both sides by 3" },
+    { cap: "Check by substituting: 3 × 5 + 4 = 19. Correct.", left: "3 × 5 + 4", right: "19", note: "It balances" }
+  ]},
+  examples: [
+    { title: "Example 1", q: "Use the formula P = 2l + 2w to find P when l = 7 and w = 3.", steps: ["Substitute: P = 2 × 7 + 2 × 3.", "P = 14 + 6 = 20."], answer: "P = 20" },
+    { title: "Example 2", q: "The sequence is 5, 9, 13, 17, ... What is the 10th term?", steps: ["Each term increases by 4, so the rule starts with 4 × position.", "For position 1, 4 × 1 = 4, which is 1 less than 5, so the rule is 4n + 1.", "The 10th term is 4 × 10 + 1 = 41."], answer: "41" },
+    { title: "Example 3", q: "Solve 2x − 3 = 11.", steps: ["Add 3 to both sides: 2x = 14.", "Divide both sides by 2: x = 7.", "Check: 2 × 7 − 3 = 11."], answer: "x = 7" }
+  ],
+  quiz: [
+    { q: "Solve x + 7 = 15.", opts: ["x = 8", "x = 22", "x = 7", "x = 9"], ans: 0, exp: "Subtract 7 from both sides: x = 15 − 7 = 8." },
+    { q: "Solve 4x − 5 = 19.", opts: ["x = 4", "x = 5", "x = 6", "x = 7"], ans: 2, exp: "Add 5 to both sides to get 4x = 24, then divide by 4: x = 6." },
+    { q: "A sequence starts 5, 9, 13, 17, ... What is the 10th term?", opts: ["37", "41", "45", "40"], ans: 1, exp: "The terms grow by 4 and the rule is 4n + 1, so the 10th term is 4 × 10 + 1 = 41." },
+    { q: "Use P = 2l + 2w. What is P when l = 8 and w = 5?", opts: ["13", "40", "21", "26"], ans: 3, exp: "Substitute the values: P = 2 × 8 + 2 × 5 = 16 + 10 = 26." },
+    { q: "Two numbers add to 12 and their difference is 4. What is the larger number?", opts: ["8", "6", "10", "7"], ans: 0, exp: "Call them a and b: a + b = 12 and a − b = 4. Adding gives 2a = 16, so a = 8 (and b = 4)." }
+  ]
+},
+{
+  id: "y5-measurement",
+  strand: "Measurement",
+  title: "Measurement conversions and compound units",
+  blurb: "Convert between units of length, mass, volume and time, and meet speed as a compound unit.",
+  mins: 9,
+  keywords: "convert kilometres grams litres miles speed units decimal",
+  intro: "<p>Metric units are built on tens, hundreds and thousands. To change a bigger unit into a smaller one you multiply; to change a smaller unit into a bigger one you divide. The <b class=\"vocab\">conversion</b> facts to know are 1 km = 1000 m, 1 m = 100 cm, 1 kg = 1000 g and 1 litre = 1000 ml.</p><p>Answers often use <b class=\"vocab\">decimal notation</b>, so 2.45 km means 2 whole kilometres and 45 hundredths of a kilometre, which is 2450 m. Writing the number with the right number of decimal places keeps every digit in its correct place.</p><p>Some units combine two measures. Speed is a <b class=\"vocab\">compound unit</b>: miles per hour tells you a distance and a time together. For miles and kilometres, use the approximation 5 miles ≈ 8 km.</p>",
+  remember: "Big unit to small unit: multiply. Small unit to big unit: divide.",
+  anim: { type: "steps", title: "Watch it work", steps: [
+    { cap: "Convert 2.45 km into metres. Kilometres are the bigger unit.", line: "1 km = 1000 m", note: "Use the conversion fact" },
+    { cap: "Going from big to small, so multiply by 1000.", line: "2.45 × 1000", note: "Multiply, do not divide" },
+    { cap: "Multiplying by 1000 moves the digits three places to the left.", line: "2.45 × 1000 = <b>2450</b>", note: "Each digit shifts three places" },
+    { cap: "So 2.45 km is the same distance as 2450 m.", line: "2.45 km = <b>2450 m</b>", note: "Same length, smaller unit, bigger number" }
+  ]},
+  examples: [
+    { title: "Example 1", q: "Convert 3.6 kg into grams.", steps: ["1 kg = 1000 g, and we are going from big to small, so multiply.", "3.6 × 1000 = 3600."], answer: "3600 g" },
+    { title: "Example 2", q: "Convert 150 minutes into hours.", steps: ["60 minutes make 1 hour, and we are going from small to big, so divide.", "150 ÷ 60 = 2.5."], answer: "2.5 hours" },
+    { title: "Example 3", q: "A car travels 90 miles in 3 hours at a steady speed. What is its speed?", steps: ["Speed = distance ÷ time.", "90 ÷ 3 = 30 miles each hour."], answer: "30 miles per hour" }
+  ],
+  quiz: [
+    { q: "How many metres are there in 2.45 km?", opts: ["245 m", "2450 m", "24.5 m", "24500 m"], ans: 1, exp: "Multiply by 1000 to change kilometres to metres: 2.45 × 1000 = 2450 m." },
+    { q: "How many grams are there in 3.6 kg?", opts: ["36 g", "360 g", "3600 g", "36000 g"], ans: 2, exp: "Multiply by 1000 to change kilograms to grams: 3.6 × 1000 = 3600 g." },
+    { q: "How many millilitres are there in 0.75 litres?", opts: ["75 ml", "7500 ml", "7.5 ml", "750 ml"], ans: 3, exp: "Multiply by 1000 to change litres to millilitres: 0.75 × 1000 = 750 ml." },
+    { q: "About how many kilometres are there in 5 miles?", opts: ["8 km", "3 km", "10 km", "5 km"], ans: 0, exp: "Use the approximation 5 miles ≈ 8 km." },
+    { q: "A cyclist travels 60 miles in 2 hours at a steady speed. What is the speed?", opts: ["120 miles per hour", "30 miles per hour", "62 miles per hour", "58 miles per hour"], ans: 1, exp: "Speed = distance ÷ time = 60 ÷ 2 = 30 miles per hour." }
+  ]
+},
+{
+  id: "y5-area-shapes",
+  strand: "Measurement",
+  title: "Area of triangles and parallelograms",
+  blurb: "Use base × height formulae, split compound shapes, and compare area with perimeter.",
+  mins: 9,
+  keywords: "area triangle parallelogram base height compound perimeter",
+  intro: "<p><b class=\"vocab\">Area</b> measures the space inside a flat shape and is counted in square units such as cm². For a rectangle, area = length × width. A <b class=\"vocab\">parallelogram</b> is like a slanted rectangle, and its area is base × height.</p><p>The <b class=\"vocab\">height</b> must be measured at right angles to the base, not along the slanted side. A triangle is exactly half of a parallelogram with the same base and height, so its area is ½ × base × height.</p><p>For a <b class=\"vocab\">compound shape</b>, split it into rectangles and triangles you know, find each area, then add them together. Remember that shapes with the same area can have different perimeters.</p>",
+  remember: "Triangle area is half of base × height, and the height is always at right angles to the base.",
+  anim: { type: "shapearea", shape: "triangle", base: 8, height: 5, unit: "cm", title: "Watch it work", steps: [
+    { cap: "This triangle has a base of 8 cm and a height of 5 cm.", stage: 0, label: "Base 8 cm, height 5 cm" },
+    { cap: "Imagine the rectangle around it: 8 × 5 = 40 cm². The triangle fills half of it.", stage: 1, label: "Rectangle area = 40 cm²" },
+    { cap: "So the triangle area is ½ × 8 × 5 = 20 cm².", stage: 2, label: "Area = 20 cm²" }
+  ]},
+  examples: [
+    { title: "Example 1", q: "Find the area of a parallelogram with base 9 cm and height 4 cm.", steps: ["Area of a parallelogram = base × height.", "9 × 4 = 36."], answer: "36 cm²" },
+    { title: "Example 2", q: "A shape is made from a rectangle 8 cm by 5 cm with a triangle on top. The triangle has base 8 cm and height 3 cm. Find the total area.", steps: ["Rectangle area = 8 × 5 = 40 cm².", "Triangle area = ½ × 8 × 3 = 12 cm².", "Total area = 40 + 12 = 52 cm²."], answer: "52 cm²" },
+    { title: "Example 3", q: "A triangle has area 24 cm² and base 8 cm. What is its height?", steps: ["Area = ½ × base × height, so 24 = ½ × 8 × height = 4 × height.", "Height = 24 ÷ 4 = 6 cm."], answer: "6 cm" }
+  ],
+  quiz: [
+    { q: "What is the area of a triangle with base 10 cm and height 6 cm?", opts: ["60 cm²", "16 cm²", "32 cm²", "30 cm²"], ans: 3, exp: "Area = ½ × base × height = ½ × 10 × 6 = 30 cm²." },
+    { q: "What is the area of a parallelogram with base 9 cm and height 4 cm?", opts: ["18 cm²", "26 cm²", "36 cm²", "13 cm²"], ans: 2, exp: "Area = base × height = 9 × 4 = 36 cm². Do not halve it; only triangles are halved." },
+    { q: "A triangle has area 24 cm² and base 8 cm. What is its height?", opts: ["3 cm", "16 cm", "6 cm", "12 cm"], ans: 2, exp: "24 = ½ × 8 × height = 4 × height, so height = 24 ÷ 4 = 6 cm." },
+    { q: "A compound shape is a rectangle 8 cm by 5 cm joined to a triangle with base 8 cm and height 3 cm. What is the total area?", opts: ["64 cm²", "52 cm²", "40 cm²", "44 cm²"], ans: 1, exp: "Rectangle: 8 × 5 = 40 cm². Triangle: ½ × 8 × 3 = 12 cm². Total = 40 + 12 = 52 cm²." },
+    { q: "Two rectangles both have area 24 cm². One is 6 cm by 4 cm and the other is 8 cm by 3 cm. Which has the larger perimeter?", opts: ["The 6 cm by 4 cm rectangle", "They are equal", "The 8 cm by 3 cm rectangle", "It cannot be worked out"], ans: 2, exp: "Perimeters: 2 × (6 + 4) = 20 cm and 2 × (8 + 3) = 22 cm. Same area, but the 8 cm by 3 cm rectangle has the larger perimeter." }
+  ]
+},
+{
+  id: "y5-volume-cuboids",
+  strand: "Measurement",
+  title: "Volume of cuboids",
+  blurb: "Count layers of cubes to find volume, and link cubic centimetres to capacity.",
+  mins: 8,
+  keywords: "volume cuboid cubes capacity cubic centimetres layers",
+  intro: "<p><b class=\"vocab\">Volume</b> measures the space inside a solid shape. It is counted in cubic units such as cm³, which means cubes measuring 1 cm on each side.</p><p>For a <b class=\"vocab\">cuboid</b>, think in layers. One layer holds length × width cubes, and the height tells you how many layers there are. So volume = length × width × height.</p><p>Volume links to <b class=\"vocab\">capacity</b>, the amount a container holds. One cubic centimetre holds exactly 1 millilitre, and 1000 cm³ holds 1 litre. A cubic metre, written m³, holds 1000 litres.</p>",
+  remember: "Volume of a cuboid = length × width × height, counted in cubic units.",
+  anim: { type: "cubes", l: 4, w: 3, h: 2, title: "Watch it work", steps: [
+    { cap: "This cuboid is 4 cubes long and 3 cubes wide. One layer holds 4 × 3 = 12 cubes.", layers: 1, label: "One layer = 12 cubes" },
+    { cap: "The cuboid is 2 cubes high, so there are 2 layers.", layers: 2, label: "2 layers of 12" },
+    { cap: "Volume = 4 × 3 × 2 = 24 cubic units.", layers: 2, label: "Volume = 24 cm³" }
+  ]},
+  examples: [
+    { title: "Example 1", q: "Find the volume of a cuboid measuring 5 cm by 3 cm by 4 cm.", steps: ["Volume = length × width × height.", "5 × 3 × 4 = 60."], answer: "60 cm³" },
+    { title: "Example 2", q: "A cuboid has volume 72 cm³, length 6 cm and width 4 cm. What is its height?", steps: ["One layer is 6 × 4 = 24 cm², so 24 × height = 72.", "Height = 72 ÷ 24 = 3 cm."], answer: "3 cm" },
+    { title: "Example 3", q: "A tank measures 10 cm by 5 cm by 4 cm. How many millilitres of water does it hold when full?", steps: ["Volume = 10 × 5 × 4 = 200 cm³.", "1 cm³ holds 1 ml, so the tank holds 200 ml."], answer: "200 ml" }
+  ],
+  quiz: [
+    { q: "What is the volume of a cuboid measuring 5 cm by 3 cm by 4 cm?", opts: ["12 cm³", "60 cm³", "47 cm³", "20 cm³"], ans: 1, exp: "Volume = length × width × height = 5 × 3 × 4 = 60 cm³." },
+    { q: "A cuboid has volume 72 cm³, length 6 cm and width 4 cm. What is its height?", opts: ["12 cm", "6 cm", "3 cm", "4 cm"], ans: 2, exp: "One layer is 6 × 4 = 24, and 72 ÷ 24 = 3, so the height is 3 cm." },
+    { q: "How many litres does a volume of 2 m³ hold?", opts: ["200 litres", "20 litres", "2000 litres", "2 litres"], ans: 2, exp: "1 m³ holds 1000 litres, so 2 m³ holds 2 × 1000 = 2000 litres." },
+    { q: "A tank measures 10 cm by 5 cm by 4 cm. How many millilitres does it hold when full?", opts: ["200 ml", "100 ml", "40 ml", "1000 ml"], ans: 0, exp: "Volume = 10 × 5 × 4 = 200 cm³, and 1 cm³ holds 1 ml, so it holds 200 ml." },
+    { q: "A cuboid has volume 40 cm³. Its height is doubled but its length and width stay the same. What is the new volume?", opts: ["42 cm³", "160 cm³", "40 cm³", "80 cm³"], ans: 3, exp: "Doubling one measurement doubles the volume: 40 × 2 = 80 cm³." }
+  ]
+},
+{
+  id: "y5-angles-shapes",
+  strand: "Geometry",
+  title: "Angles in shapes and around a point",
+  blurb: "Find missing angles on straight lines, around points, and inside triangles and quadrilaterals.",
+  mins: 9,
+  keywords: "angle straight line point triangle quadrilateral polygon opposite",
+  intro: "<p>Angles on a <b class=\"vocab\">straight line</b> add up to 180°, and angles <b class=\"vocab\">around a point</b> add up to 360°, one full turn. When two straight lines cross, the angles opposite each other are equal; these are called <b class=\"vocab\">vertically opposite</b> angles.</p><p>Inside shapes there are fixed totals too. The angles in any triangle add up to 180°, and the angles in any quadrilateral add up to 360°.</p><p>In a <b class=\"vocab\">regular polygon</b> all sides and angles are equal. A regular pentagon can be split into 3 triangles, so its angles total 3 × 180° = 540°, and each angle is 540° ÷ 5 = 108°.</p>",
+  remember: "Straight line 180°, full turn 360°, triangle 180°, quadrilateral 360°.",
+  anim: { type: "angle", title: "Watch it work", steps: [
+    { cap: "Angles on a straight line add up to 180°.", deg: 180, label: "Straight line = 180°" },
+    { cap: "If one angle is 65°, the missing angle is 180° − 65°.", deg: 115, label: "Missing angle = 115°" },
+    { cap: "Angles around a point make a full turn of 360°.", deg: 360, label: "Around a point = 360°" },
+    { cap: "A right angle is a quarter turn, exactly 90°.", deg: 90, label: "Right angle = 90°" }
+  ]},
+  examples: [
+    { title: "Example 1", q: "Angles on a straight line are 65° and x. Find x.", steps: ["Angles on a straight line add up to 180°.", "x = 180° − 65° = 115°."], answer: "115°" },
+    { title: "Example 2", q: "A triangle has angles of 50° and 60°. What is the third angle?", steps: ["Angles in a triangle add up to 180°.", "50° + 60° = 110°, and 180° − 110° = 70°."], answer: "70°" },
+    { title: "Example 3", q: "Angles around a point are 90°, 140°, 80° and x. Find x.", steps: ["Angles around a point add up to 360°.", "90° + 140° + 80° = 310°, and 360° − 310° = 50°."], answer: "50°" }
+  ],
+  quiz: [
+    { q: "Angles on a straight line are 65° and x. What is x?", opts: ["25°", "115°", "125°", "295°"], ans: 1, exp: "Angles on a straight line add up to 180°, so x = 180° − 65° = 115°." },
+    { q: "Angles around a point are 90°, 140°, 80° and x. What is x?", opts: ["40°", "60°", "50°", "130°"], ans: 2, exp: "Angles around a point add up to 360°. The known angles total 310°, so x = 360° − 310° = 50°." },
+    { q: "A triangle has angles of 50° and 60°. What is the third angle?", opts: ["70°", "110°", "80°", "60°"], ans: 0, exp: "Angles in a triangle add up to 180°, so the third angle is 180° − 50° − 60° = 70°." },
+    { q: "A quadrilateral has angles of 90°, 85° and 110°. What is the fourth angle?", opts: ["65°", "85°", "105°", "75°"], ans: 3, exp: "Angles in a quadrilateral add up to 360°. The known angles total 285°, so the fourth angle is 360° − 285° = 75°." },
+    { q: "What is each interior angle of a regular pentagon?", opts: ["72°", "108°", "90°", "120°"], ans: 1, exp: "The angles total 540° (3 × 180°), and 540° ÷ 5 = 108° for each equal angle." }
+  ]
+},
+{
+  id: "y5-circles",
+  strand: "Geometry",
+  title: "Circles: radius, diameter and circumference",
+  blurb: "Name the parts of a circle and use pi to estimate the distance around it.",
+  mins: 8,
+  keywords: "circle radius diameter circumference pi centre",
+  intro: "<p>Every point on a circle is the same distance from its <b class=\"vocab\">centre</b>. The distance from the centre to the edge is the <b class=\"vocab\">radius</b>. A straight line through the centre from one side to the other is the <b class=\"vocab\">diameter</b>, and it is always twice the radius.</p><p>The distance all the way around a circle is its <b class=\"vocab\">circumference</b>. If you unroll it, the circumference is a little more than 3 diameters long. That special number is called pi, written π, and we use π ≈ 3.14.</p><p>So circumference ≈ 3.14 × diameter. A quick estimate uses 3 × diameter, which is close enough to check whether an answer looks sensible.</p>",
+  remember: "Diameter = 2 × radius, and circumference ≈ 3.14 × diameter.",
+  anim: { type: "circle", r: 5, unit: "cm", title: "Watch it work", steps: [
+    { cap: "Start at the centre of the circle.", show: "centre" },
+    { cap: "The radius goes from the centre to the edge. Here it is 5 cm.", show: "radius" },
+    { cap: "The diameter crosses the whole circle through the centre: 2 × 5 = 10 cm.", show: "diameter" },
+    { cap: "The circumference is the distance around the edge: about 3.14 × 10 = 31.4 cm.", show: "circumference" },
+    { cap: "Unrolled, the edge is just over 3 diameters long. That is pi at work.", show: "unroll" }
+  ]},
+  examples: [
+    { title: "Example 1", q: "A circle has radius 7 cm. What is its diameter?", steps: ["Diameter = 2 × radius.", "2 × 7 = 14 cm."], answer: "14 cm" },
+    { title: "Example 2", q: "Find the circumference of a circle with diameter 10 cm. Use π = 3.14.", steps: ["Circumference ≈ 3.14 × diameter.", "3.14 × 10 = 31.4 cm."], answer: "31.4 cm" },
+    { title: "Example 3", q: "Estimate the circumference of a circle with diameter 20 cm.", steps: ["Circumference is about 3 × diameter.", "3 × 20 = 60 cm, so the true value is a little more."], answer: "About 60 cm" }
+  ],
+  quiz: [
+    { q: "A circle has radius 7 cm. What is its diameter?", opts: ["3.5 cm", "14 cm", "49 cm", "21 cm"], ans: 1, exp: "Diameter = 2 × radius = 2 × 7 = 14 cm." },
+    { q: "A circle has diameter 18 cm. What is its radius?", opts: ["36 cm", "12 cm", "9 cm", "6 cm"], ans: 2, exp: "Radius is half the diameter: 18 ÷ 2 = 9 cm." },
+    { q: "What is the circumference of a circle with diameter 10 cm? Use π = 3.14.", opts: ["15.7 cm", "62.8 cm", "30 cm", "31.4 cm"], ans: 3, exp: "Circumference ≈ 3.14 × diameter = 3.14 × 10 = 31.4 cm." },
+    { q: "What is the circumference of a circle with radius 5 cm? Use π = 3.14.", opts: ["15.7 cm", "31.4 cm", "78.5 cm", "25 cm"], ans: 1, exp: "The diameter is 2 × 5 = 10 cm, so circumference ≈ 3.14 × 10 = 31.4 cm." },
+    { q: "A circle has circumference about 24 cm. Using π ≈ 3, about what is its diameter?", opts: ["8 cm", "72 cm", "12 cm", "6 cm"], ans: 0, exp: "Circumference ≈ 3 × diameter, so diameter ≈ 24 ÷ 3 = 8 cm." }
+  ]
+},
+{
+  id: "y5-coordinates",
+  strand: "Geometry",
+  title: "Coordinates in four quadrants, translation and reflection",
+  blurb: "Plot points with negative coordinates, slide shapes, and reflect them in the axes.",
+  mins: 9,
+  keywords: "coordinates quadrants negative translation reflection axes plot",
+  intro: "<p>A <b class=\"vocab\">coordinate</b> pair (x, y) gives a position on a grid. The first number moves you left or right along the x-axis, and the second moves you up or down along the y-axis. Always go along the corridor, then up the stairs.</p><p>Extending both axes past zero creates four <b class=\"vocab\">quadrants</b>. Negative x values sit to the left of the y-axis, and negative y values sit below the x-axis, so (−3, 4) is in the top-left quadrant.</p><p>A <b class=\"vocab\">translation</b> slides a shape without turning it: add to x to move right, subtract from y to move down. A <b class=\"vocab\">reflection</b> flips a shape in a mirror line such as an axis, which changes the sign of one coordinate.</p>",
+  remember: "Along first, then up: (x, y) — and reflecting in an axis flips one sign.",
+  anim: { type: "coords", min: -5, max: 5, title: "Watch it work", steps: [
+    { cap: "Plot (−2, 3): move 2 left from zero, then 3 up.", points: [{x: -2, y: 3, label: "(−2, 3)"}] },
+    { cap: "This rectangle has corners at (1, 1), (4, 1) and (4, 3), with the fourth at (1, 3).", shape: [[1, 1], [4, 1], [4, 3], [1, 3]] },
+    { cap: "Translate the rectangle 3 units left: every x value decreases by 3.", shape: [[-2, 1], [1, 1], [1, 3], [-2, 3]], arrow: {from: [4, 1], to: [1, 1]} },
+    { cap: "Reflect the point (3, −2) in the x-axis and it lands at (3, 2). Only the y sign flips.", points: [{x: 3, y: -2, label: "(3, −2)"}, {x: 3, y: 2, label: "(3, 2)"}] }
+  ]},
+  examples: [
+    { title: "Example 1", q: "Describe where the point (−3, 4) sits on the grid.", steps: ["The x value is −3, so move 3 left from zero.", "The y value is 4, so move 4 up.", "That is the top-left quadrant."], answer: "Top-left quadrant" },
+    { title: "Example 2", q: "Translate the point (2, −1) by 3 units right and 2 units down.", steps: ["Moving right adds to x: 2 + 3 = 5.", "Moving down subtracts from y: −1 − 2 = −3."], answer: "(5, −3)" },
+    { title: "Example 3", q: "Reflect the point (−4, 2) in the y-axis.", steps: ["Reflecting in the y-axis flips the sign of x only.", "−4 becomes 4, and y stays as 2."], answer: "(4, 2)" }
+  ],
+  quiz: [
+    { q: "In which quadrant is the point (−3, 4)?", opts: ["Top right", "Top left", "Bottom left", "Bottom right"], ans: 1, exp: "Negative x is left of the y-axis and positive y is above the x-axis, so the point is top left." },
+    { q: "Translate the point (2, −1) by 3 units right and 2 units down. Where does it land?", opts: ["(5, 1)", "(−1, −3)", "(5, −3)", "(1, −3)"], ans: 2, exp: "Add 3 to x: 2 + 3 = 5. Subtract 2 from y: −1 − 2 = −3. The new point is (5, −3)." },
+    { q: "Reflect the point (−4, 2) in the y-axis. Where does it land?", opts: ["(4, 2)", "(−4, −2)", "(4, −2)", "(2, −4)"], ans: 0, exp: "Reflecting in the y-axis flips the sign of x only: (−4, 2) becomes (4, 2)." },
+    { q: "Reflect the point (3, −5) in the x-axis. Where does it land?", opts: ["(−3, −5)", "(−3, 5)", "(5, 3)", "(3, 5)"], ans: 3, exp: "Reflecting in the x-axis flips the sign of y only: (3, −5) becomes (3, 5)." },
+    { q: "A rectangle has corners (−2, −1), (3, −1) and (3, 2). What is the fourth corner?", opts: ["(−2, 2)", "(2, −2)", "(−3, 2)", "(−2, −2)"], ans: 0, exp: "The fourth corner shares its x value with (−2, −1) and its y value with (3, 2), so it is (−2, 2)." }
+  ]
+},
+{
+  id: "y5-pie-mean",
+  strand: "Statistics",
+  title: "Pie charts and the mean",
+  blurb: "Read fractions and percentages from pie charts, and calculate the mean as an average.",
+  mins: 9,
+  keywords: "pie chart mean average percentage fraction total slice",
+  intro: "<p>A <b class=\"vocab\">pie chart</b> shows how a whole is shared out. The full circle is 100%, or 360°. A slice covering a quarter of the circle is 25% of the total, and a half is 50%.</p><p>To find how many items a slice represents, work out that fraction or percentage of the <b class=\"vocab\">total</b>. For example, 40% of 50 children is 0.4 × 50 = 20 children.</p><p>The <b class=\"vocab\">mean</b> is one type of average. Add up all the values, then divide by how many values there are. It is like sharing the total out equally, so the mean can even be a decimal when the values are whole numbers.</p>",
+  remember: "Mean = total ÷ number of values; a pie slice is a fraction of the whole total.",
+  anim: { type: "piechart", slices: [{label: "Football", pct: 40}, {label: "Dance", pct: 35}, {label: "Art", pct: 25}], title: "Watch it work", steps: [
+    { cap: "100 children chose a club. Football takes 40% of the pie.", highlight: 0 },
+    { cap: "40% of 100 is 40, so 40 children chose football.", highlight: 0 },
+    { cap: "Dance takes 35% of 100, which is 35 children.", highlight: 1 },
+    { cap: "Art takes 25%, exactly a quarter of the circle, which is 25 children. Check: 40 + 35 + 25 = 100.", highlight: 2 }
+  ]},
+  examples: [
+    { title: "Example 1", q: "In a pie chart of 50 children, 40% chose football. How many children is that?", steps: ["Find 40% of 50.", "0.4 × 50 = 20."], answer: "20 children" },
+    { title: "Example 2", q: "Find the mean of 4, 7, 9 and 8.", steps: ["Add the values: 4 + 7 + 9 + 8 = 28.", "Divide by how many values there are: 28 ÷ 4 = 7."], answer: "7" },
+    { title: "Example 3", q: "A slice of a pie chart has an angle of 90°. What percentage of the total is it?", steps: ["The full circle is 360°, and 90° is a quarter of 360°.", "A quarter of 100% is 25%."], answer: "25%" }
+  ],
+  quiz: [
+    { q: "In a pie chart of 50 children, 40% chose football. How many children chose football?", opts: ["40", "20", "10", "25"], ans: 1, exp: "40% of 50 = 0.4 × 50 = 20 children." },
+    { q: "A pie chart slice has an angle of 90°. What fraction of the total does it represent?", opts: ["One half", "One third", "One quarter", "One tenth"], ans: 2, exp: "90° out of the full 360° is one quarter, which is also 25%." },
+    { q: "What is the mean of 4, 7, 9 and 8?", opts: ["28", "8", "6", "7"], ans: 3, exp: "Total = 4 + 7 + 9 + 8 = 28, and 28 ÷ 4 values = 7." },
+    { q: "Five numbers have a total of 60. What is their mean?", opts: ["12", "15", "55", "300"], ans: 0, exp: "Mean = total ÷ number of values = 60 ÷ 5 = 12." },
+    { q: "The mean of 6, 8 and x is 9. What is x?", opts: ["9", "11", "13", "15"], ans: 2, exp: "The total must be 9 × 3 = 27. Since 6 + 8 = 14, x = 27 − 14 = 13." }
+  ]
+}
+];
+
+/* ================= LEARN =================
+   Topic lessons with step-through animations, worked examples and
+   5-question quizzes. Content follows the student year: the topics
+   shown are the ones that student is working towards. */
+var LEARN_TOPICS={'Year 4':LEARN_Y4A.concat(LEARN_Y4B),'Year 5':LEARN_Y5A.concat(LEARN_Y5B)};
+var learnYear='Year 4', learnYearManual=false, learnSearch='';
+var learnTopic=null, animStep=0, quizIdx=0, quizScore=0, quizAnswered=false;
+var learnProgress={};
+
+function learnTopics(){ return LEARN_TOPICS[learnYear]||[]; }
+function findLearnTopic(id){
+  var years=['Year 4','Year 5'];
+  for(var i=0;i<years.length;i++){
+    var list=LEARN_TOPICS[years[i]];
+    for(var j=0;j<list.length;j++) if(list[j].id===id) return {topic:list[j],year:years[i],index:j};
+  }
+  return null;
+}
+function escHtml(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+function showLearn(){
+  clearInterval(timerId); closeAccountMenu(); resolveAuth();
+  ['view-landing','view-home','view-progress','view-exam','view-results','view-auth-required','view-syllabus'].forEach(function(id){document.getElementById(id).classList.add('hidden');});
+  document.getElementById('view-learn').classList.remove('hidden');
+  setNav('learn'); updateAuthUI();
+  if(!learnYearManual) learnYear=defaultYearFilter();
+  learnTopic=null;
+  renderLearnIndex();
+  window.scrollTo(0,0);
+}
+function setLearnYear(v){
+  learnYear=(v==='Year 5')?'Year 5':'Year 4';
+  learnYearManual=true; learnTopic=null;
+  renderLearnIndex();
+}
+function setLearnSearch(v){ learnSearch=String(v||'').toLowerCase().trim(); renderLearnGrid(); }
+
+function renderLearnIndex(){
+  document.getElementById('learnLesson').classList.add('hidden');
+  var idx=document.getElementById('learnIndex');
+  idx.classList.remove('hidden');
+  var topics=learnTopics();
+  var done=topics.filter(function(t){var p=learnProgress[t.id];return p&&p.done;}).length;
+  var stars=topics.reduce(function(s,t){var p=learnProgress[t.id];return s+(p&&p.best>=5?3:p&&p.best>=4?2:p&&p.best>=3?1:0);},0);
+  idx.innerHTML=
+    '<div class="learn-hero"><div class="eyebrow">Learn · Maths</div>'
+    +'<h2>Learn the method, <span class="accent">then beat the timer.</span></h2>'
+    +'<p>Pick a topic and work through it properly: a clear explanation, an animation that shows the method step by step, worked examples, and a 5-question quiz. Then take it into the timed papers.</p>'
+    +'<div class="learn-hero-stats"><div><b>'+topics.length+'</b><span>topics</span></div>'
+    +'<div><b>'+done+' / '+topics.length+'</b><span>completed</span></div>'
+    +'<div><b>⭐ '+stars+'</b><span>quiz stars</span></div></div></div>'
+    +'<div class="learn-toolbar">'
+    +'<label class="learn-search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>'
+    +'<input id="learnSearchInput" type="search" placeholder="Search topics — try “percent”, “angles”, “fractions”…" value="'+escHtml(learnSearch)+'" oninput="setLearnSearch(this.value)" aria-label="Search topics"></label>'
+    +'<label class="learn-year">Student year <select id="learnYearSelect" onchange="setLearnYear(this.value)" aria-label="Student year">'
+    +'<option value="Year 4"'+(learnYear==='Year 4'?' selected':'')+'>Year 4</option>'
+    +'<option value="Year 5"'+(learnYear==='Year 5'?' selected':'')+'>Year 5</option></select></label>'
+    +'<span class="learn-count" id="learnCount"></span></div>'
+    +(fbUser?'':'<div class="learn-guest">You are learning as a guest — every lesson and quiz is open, but your completed topics and quiz scores will not be saved. <button class="back-link" style="min-height:0;padding:0" onclick="goAuth(\'signup\')">Create a free parent account</button> to save them.</div>')
+    +'<div id="learnGrid"></div>';
+  renderLearnGrid();
+}
+function renderLearnGrid(){
+  var grid=document.getElementById('learnGrid'); if(!grid) return;
+  var topics=learnTopics().filter(function(t){
+    if(!learnSearch) return true;
+    var hay=(t.title+' '+t.strand+' '+t.blurb+' '+(t.keywords||'')).toLowerCase();
+    return learnSearch.split(/\s+/).every(function(w){return hay.indexOf(w)>-1;});
+  });
+  var count=document.getElementById('learnCount');
+  if(count) count.textContent=topics.length+' of '+learnTopics().length+' topics';
+  if(!topics.length){
+    grid.innerHTML='<div class="learn-empty"><b>No topics match “'+escHtml(learnSearch)+'”.</b><br>Try a shorter word, like “fraction”, “angle” or “area”.</div>';
+    return;
+  }
+  var strands=[];
+  topics.forEach(function(t){ if(strands.indexOf(t.strand)<0) strands.push(t.strand); });
+  grid.innerHTML=strands.map(function(strand){
+    var list=topics.filter(function(t){return t.strand===strand;});
+    return '<div class="strand-head"><h3>'+escHtml(strand)+'</h3><span>'+list.length+' topic'+(list.length>1?'s':'')+'</span><div class="strand-rule"></div></div>'
+      +'<div class="learn-grid">'+list.map(function(t){
+        var p=learnProgress[t.id];
+        var state=p&&p.done?'<span class="lc-state done">✓ Completed · best '+p.best+'/5</span>'
+          :p&&typeof p.best==='number'?'<span class="lc-state best">Quiz best '+p.best+'/5</span>'
+          :'<span class="lc-state todo">Not started</span>';
+        return '<button class="learn-card" onclick="openTopic(\''+t.id+'\')">'
+          +'<span class="lc-strand">'+escHtml(t.strand)+'</span>'
+          +'<h4>'+escHtml(t.title)+'</h4><p>'+escHtml(t.blurb)+'</p>'
+          +'<span class="lc-meta"><span class="lc-chip">⏱ about '+t.mins+' min</span><span class="lc-chip">5-question quiz</span>'+state+'</span>'
+          +'</button>';
+      }).join('')+'</div>';
+  }).join('');
+}
+
+function openTopic(id){
+  var found=findLearnTopic(id); if(!found) return;
+  learnYear=found.year; learnTopic=found.topic; animStep=0;
+  quizIdx=0; quizScore=0; quizAnswered=false;
+  ['view-landing','view-home','view-progress','view-exam','view-results','view-auth-required','view-syllabus'].forEach(function(v){document.getElementById(v).classList.add('hidden');});
+  document.getElementById('view-learn').classList.remove('hidden');
+  setNav('learn'); updateAuthUI();
+  renderLesson();
+  window.scrollTo(0,0);
+}
+function backToTopics(){ learnTopic=null; renderLearnIndex(); window.scrollTo(0,0); }
+function stepTopic(dir){
+  var list=learnTopics();
+  var i=list.indexOf(learnTopic)+dir;
+  if(i<0||i>=list.length) return;
+  openTopic(list[i].id);
+}
+
+function renderLesson(){
+  var t=learnTopic; if(!t) return;
+  document.getElementById('learnIndex').classList.add('hidden');
+  var el=document.getElementById('learnLesson');
+  el.classList.remove('hidden');
+  var list=learnTopics(), i=list.indexOf(t);
+  var p=learnProgress[t.id];
+  el.innerHTML=
+    '<div class="lesson-top"><button class="back-link" onclick="backToTopics()">← All topics</button>'
+    +'<span class="lc-chip">'+escHtml(t.strand)+'</span><span class="lc-chip">⏱ about '+t.mins+' min</span>'
+    +(p&&p.done?'<span class="lc-state done">✓ Completed · quiz best '+p.best+'/5</span>':'')
+    +'</div>'
+    +'<div class="lesson-head"><h2>'+escHtml(t.title)+'</h2></div>'
+    +'<div class="lesson-card"><h3><span class="step-badge">STEP 1</span> Understand it</h3>'
+    +'<div class="lesson-body">'+t.intro+'</div>'
+    +'<div class="remember"><b>Remember this</b>'+escHtml(t.remember)+'</div></div>'
+    +'<div class="lesson-card"><h3><span class="step-badge">STEP 2</span> '+escHtml(t.anim.title||'Watch it work')+'</h3>'
+    +'<div id="animStage"></div></div>'
+    +'<div class="lesson-card"><h3><span class="step-badge">STEP 3</span> Worked examples</h3>'
+    +t.examples.map(function(ex){
+      return '<div class="example"><h4>'+escHtml(ex.title)+'</h4><p class="ex-q">'+escHtml(ex.q)+'</p>'
+        +'<ol>'+ex.steps.map(function(s){return '<li>'+escHtml(s)+'</li>';}).join('')+'</ol>'
+        +'<div class="ex-answer">Answer: '+escHtml(ex.answer)+'</div></div>';
+    }).join('')+'</div>'
+    +'<div class="lesson-card"><h3><span class="step-badge">STEP 4</span> Quick quiz — 5 questions</h3>'
+    +'<div id="quizStage"></div></div>'
+    +'<div class="lesson-foot">'
+    +'<button class="btn btn-gold" onclick="practiseMaths()">Now practise — Maths papers →</button>'
+    +'<button class="btn btn-outline" onclick="backToTopics()">Back to all topics</button></div>'
+    +'<div class="topic-nav">'
+    +'<button onclick="stepTopic(-1)"'+(i<=0?' disabled':'')+'>← '+(i>0?escHtml(list[i-1].title):'Previous topic')+'</button>'
+    +'<button onclick="stepTopic(1)"'+(i>=list.length-1?' disabled':'')+'>'+(i<list.length-1?escHtml(list[i+1].title):'Next topic')+' →</button>'
+    +'</div>';
+  renderAnim();
+  renderQuiz();
+}
+function practiseMaths(){
+  showHome();
+  if(typeof setSubjectTab==='function') setSubjectTab('maths');
+}
+
+/* ----- Animation stage ----- */
+function renderAnim(){
+  var stage=document.getElementById('animStage'); if(!stage||!learnTopic) return;
+  var anim=learnTopic.anim, steps=anim.steps;
+  animStep=Math.max(0,Math.min(animStep,steps.length-1));
+  var step=steps[animStep];
+  var dots=steps.map(function(_,i){return '<span class="'+(i===animStep?'on':'')+'"></span>';}).join('');
+  stage.innerHTML=
+    '<div class="anim-stage"><div class="anim-inner">'+renderAnimStep(anim,step)+'</div></div>'
+    +'<p class="anim-cap">'+escHtml(step.cap||'')+'</p>'
+    +'<div class="anim-controls">'
+    +'<button class="btn btn-outline btn-small" onclick="animGo(-1)"'+(animStep===0?' disabled style="opacity:.45"':'')+'>← Back</button>'
+    +'<span class="anim-dots">'+dots+'</span>'
+    +'<span class="anim-step-label">Step '+(animStep+1)+' of '+steps.length+'</span>'
+    +(animStep<steps.length-1
+      ?'<button class="btn btn-primary btn-small" onclick="animGo(1)">Next step →</button>'
+      :'<button class="btn btn-gold btn-small" onclick="animReplay()">↻ Replay</button>')
+    +'</div>';
+}
+function animGo(dir){ animStep+=dir; renderAnim(); }
+function animReplay(){ animStep=0; renderAnim(); }
+
+/* ----- Links from Syllabus / My Progress into lessons ----- */
+function hideLearn(){ var v=document.getElementById('view-learn'); if(v) v.classList.add('hidden'); }
+var LEARN_LINK_MAP={
+  'Year 4':['y4-place-value','y4-decimals-percentages',null,null,'y4-angles','y4-converting-units','y4-line-graphs',null],
+  'Year 5':['y5-place-value','y5-percentages','y5-ratio','y5-algebra','y5-angles-shapes','y5-measurement','y5-pie-mean',null]
+};
+var LEARN_TOPIC_NAMES=['Number & place value','Fractions, decimals & percentages','Ratio & proportion','Algebra & sequences','Geometry & measures','Time, money & measures','Statistics & probability','Multi-step problem solving'];
+function learnLinkButton(topicIndex){
+  var year=defaultYearFilter();
+  var id=(LEARN_LINK_MAP[year]||[])[topicIndex];
+  return '<button class="btn btn-outline btn-small learn-link-btn" onclick="openLearnForSyllabus('+topicIndex+')">'
+    +(id?'📘 Learn this topic →':'📘 Browse maths lessons →')+'</button>';
+}
+function openLearnForSyllabus(topicIndex){
+  var year=defaultYearFilter();
+  var id=(LEARN_LINK_MAP[year]||[])[topicIndex];
+  if(id&&findLearnTopic(id)) openTopic(id); else showLearn();
+}
+function openLearnForTopicName(encodedName){
+  var idx=LEARN_TOPIC_NAMES.indexOf(decodeURIComponent(encodedName));
+  if(idx>=0) openLearnForSyllabus(idx); else showLearn();
+}
+
+/* ----- Animation renderers (inline SVG/HTML, no dependencies) ----- */
+var ANIM_COLORS=['var(--primary)','var(--gold)','var(--subj-1)','var(--subj-2)','var(--subj-3)','var(--subj-4)'];
+function svgWrap(w,h,inner){ return '<svg class="anim-svg" viewBox="0 0 '+w+' '+h+'" width="'+Math.min(w,640)+'" role="img" aria-label="Animation diagram">'+inner+'</svg>'; }
+function renderAnimStep(anim,step){
+  switch(anim.type){
+    case 'numberline': return animNumberline(anim,step);
+    case 'placevalue': return animPlacevalue(anim,step);
+    case 'column': return animColumn(anim,step);
+    case 'fractionbar': return animFractionbar(anim,step);
+    case 'gridarea': return animGridarea(anim,step);
+    case 'angle': return animAngle(anim,step);
+    case 'coords': return animCoords(anim,step);
+    case 'linegraph': return animLinegraph(anim,step);
+    case 'piechart': return animPiechart(anim,step);
+    case 'steps': return '<div class="anim-expr">'+(step.line||'')+'</div>'+(step.note?'<div class="anim-note">'+step.note+'</div>':'');
+    case 'shapes': return animShapes(anim,step);
+    case 'cubes': return animCubes(anim,step);
+    case 'circle': return animCircle(anim,step);
+    case 'balance': return animBalance(anim,step);
+    case 'ratiobar': return animRatiobar(anim,step);
+    case 'table': return animTable(anim,step);
+    case 'sequence': return animSequence(anim,step);
+    case 'shapearea': return animShapearea(anim,step);
+    default: return '<div class="anim-expr">'+escHtml(step.cap||'')+'</div>';
+  }
+}
+function animNumberline(anim,step){
+  var min=anim.min,max=anim.max,W=640,H=170,pad=44;
+  function X(v){ return pad+(v-min)/(max-min)*(W-2*pad); }
+  var y=104,out='';
+  out+='<line x1="'+(pad-16)+'" y1="'+y+'" x2="'+(W-pad+16)+'" y2="'+y+'" stroke="var(--ink2)" stroke-width="3" stroke-linecap="round"/>';
+  out+='<path d="M '+(W-pad+16)+' '+y+' l -12 -7 v 14 z" fill="var(--ink2)"/><path d="M '+(pad-16)+' '+y+' l 12 -7 v 14 z" fill="var(--ink2)"/>';
+  var range=max-min, tickStep=range>40?10:range>20?5:1;
+  for(var v=Math.ceil(min/tickStep)*tickStep;v<=max;v+=tickStep){
+    var major=(v%(tickStep*5)===0)||tickStep>=5||v===0;
+    out+='<line x1="'+X(v)+'" y1="'+(y-(major?10:6))+'" x2="'+X(v)+'" y2="'+(y+(major?10:6))+'" stroke="var(--muted)" stroke-width="2"/>';
+    if(major||range<=20) out+='<text x="'+X(v)+'" y="'+(y+34)+'" text-anchor="middle" font-size="15">'+v+'</text>';
+  }
+  (step.marks||[]).forEach(function(m){
+    out+='<circle cx="'+X(m.v)+'" cy="'+y+'" r="7" fill="var(--gold)" stroke="var(--gold-dark)" stroke-width="2"/>';
+    if(m.label) out+='<text x="'+X(m.v)+'" y="'+(y-24)+'" text-anchor="middle" font-size="16">'+escHtml(m.label)+'</text>';
+  });
+  if(step.jump){
+    var x1=X(step.jump.from),x2=X(step.jump.to),mid=(x1+x2)/2,arcY=y-58;
+    out+='<path d="M '+x1+' '+(y-12)+' Q '+mid+' '+arcY+' '+x2+' '+(y-12)+'" fill="none" stroke="var(--primary)" stroke-width="3.5" stroke-dasharray="7 5"/>';
+    out+='<circle cx="'+x1+'" cy="'+y+'" r="6" fill="var(--surface)" stroke="var(--primary)" stroke-width="3"/>';
+    if(step.jump.label) out+='<text x="'+mid+'" y="'+(arcY+6)+'" text-anchor="middle" font-size="17" style="fill:var(--primary-text)">'+escHtml(step.jump.label)+'</text>';
+  }
+  if(typeof step.point==='number'){
+    out+='<circle cx="'+X(step.point)+'" cy="'+y+'" r="10" fill="var(--primary)" stroke="var(--surface)" stroke-width="3"/>';
+    out+='<text x="'+X(step.point)+'" y="'+(y-26)+'" text-anchor="middle" font-size="18" style="fill:var(--primary-text)">'+step.point+'</text>';
+  }
+  return svgWrap(W,H,out);
+}
+function animPlacevalue(anim,step){
+  var digits=String(anim.digits).split('');
+  var names=['Ten millions','Millions','Hundred thousands','Ten thousands','Thousands','Hundreds','Tens','Ones'];
+  var cols=names.slice(names.length-digits.length);
+  var cw=digits.length>7?76:88,W=cw*digits.length+8,H=190,out='';
+  digits.forEach(function(d,i){
+    var x=4+i*cw,on=(i===step.col);
+    out+='<rect x="'+x+'" y="34" width="'+(cw-8)+'" height="86" rx="14" fill="'+(on?'var(--gold-soft)':'var(--surface)')+'" stroke="'+(on?'var(--gold)':'var(--line2)')+'" stroke-width="'+(on?3.5:2)+'"/>';
+    out+='<text x="'+(x+(cw-8)/2)+'" y="92" text-anchor="middle" font-size="42" style="font-family:var(--font-display);fill:'+(on?'var(--gold-dark)':'var(--ink)')+'">'+d+'</text>';
+    var label=cols[i].split(' ');
+    label.forEach(function(word,wi){
+      out+='<text x="'+(x+(cw-8)/2)+'" y="'+(140+wi*17)+'" text-anchor="middle" font-size="12.5" style="fill:'+(on?'var(--gold-dark)':'var(--muted)')+'">'+word+'</text>';
+    });
+  });
+  var note=step.note?'<div class="anim-note" style="font-size:17px;font-weight:700;color:var(--primary-text)">'+escHtml(step.note)+'</div>':'';
+  return svgWrap(W,H,out)+note;
+}
+function animColumn(anim,step){
+  var rows=anim.rows.slice(0,step.show||anim.rows.length);
+  var html=rows.map(function(row,r){
+    var cells=row.split('').map(function(ch,c){
+      var hl=step.hl&&step.hl[0]===r&&c>=step.hl[1]&&c<=step.hl[2];
+      return hl?'<span class="hl">'+escHtml(ch)+'</span>':escHtml(ch);
+    }).join('');
+    return cells;
+  }).join('\n');
+  return '<div class="anim-column">'+html+'</div>';
+}
+function animFractionbar(anim,step){
+  var W=640,bars=step.bars||[],bh=52,gap=34,H=bars.length*(bh+gap)+16,out='';
+  bars.forEach(function(bar,bi){
+    var y=10+bi*(bh+gap),bw=W-150,x0=16;
+    for(var i=0;i<bar.parts;i++){
+      var x=x0+i*(bw/bar.parts);
+      out+='<rect x="'+x+'" y="'+y+'" width="'+(bw/bar.parts-3)+'" height="'+bh+'" rx="8" fill="'+(i<bar.shaded?ANIM_COLORS[bi%ANIM_COLORS.length]:'var(--surface)')+'" stroke="var(--line2)" stroke-width="2"/>';
+    }
+    if(bar.label) out+='<text x="'+(x0+bw+18)+'" y="'+(y+bh/2+8)+'" font-size="24" style="font-family:var(--font-display)">'+escHtml(bar.label)+'</text>';
+  });
+  return svgWrap(W,H,out);
+}
+function animGridarea(anim,step){
+  var w=anim.w,h=anim.h,cell=Math.min(56,Math.floor(460/Math.max(w,h))),W=w*cell+130,H=h*cell+64,x0=54,y0=26,out='';
+  for(var r=0;r<h;r++) for(var c=0;c<w;c++){
+    var filled=r<(step.rows||0);
+    out+='<rect x="'+(x0+c*cell)+'" y="'+(y0+r*cell)+'" width="'+(cell-3)+'" height="'+(cell-3)+'" rx="5" fill="'+(filled?'var(--primary-mid)':'var(--surface)')+'" stroke="var(--line2)" stroke-width="1.6"/>';
+  }
+  out+='<text x="'+(x0+w*cell/2)+'" y="'+(y0-8)+'" text-anchor="middle" font-size="16">'+w+' '+escHtml(anim.unit||'')+'</text>';
+  out+='<text x="'+(x0-14)+'" y="'+(y0+h*cell/2)+'" text-anchor="middle" font-size="16" transform="rotate(-90 '+(x0-14)+' '+(y0+h*cell/2)+')">'+h+' '+escHtml(anim.unit||'')+'</text>';
+  if(step.label) out+='<text x="'+(x0+w*cell+18)+'" y="'+(y0+h*cell/2+6)+'" font-size="18" style="fill:var(--primary-text)">'+escHtml(step.label)+'</text>';
+  return svgWrap(W,H,out);
+}
+function animAngle(anim,step){
+  var W=520,H=300,cx=110,cy=240,len=300,deg=step.deg||0,rad=deg*Math.PI/180;
+  var x2=cx+len*Math.cos(rad),y2=cy-len*Math.sin(rad);
+  var arcR=88,a1x=cx+arcR,a2x=cx+arcR*Math.cos(rad),a2y=cy-arcR*Math.sin(rad);
+  var large=deg>180?1:0;
+  var out='';
+  out+='<path d="M '+a1x+' '+cy+' A '+arcR+' '+arcR+' 0 '+large+' 0 '+a2x+' '+a2y+'" fill="var(--gold-soft)" stroke="var(--gold)" stroke-width="2.5"/>';
+  out+='<line x1="'+cx+'" y1="'+cy+'" x2="'+(cx+len)+'" y2="'+cy+'" stroke="var(--ink2)" stroke-width="5" stroke-linecap="round"/>';
+  out+='<line x1="'+cx+'" y1="'+cy+'" x2="'+x2+'" y2="'+y2+'" stroke="var(--primary)" stroke-width="5" stroke-linecap="round"/>';
+  out+='<circle cx="'+cx+'" cy="'+cy+'" r="8" fill="var(--ink)"/>';
+  var lx=cx+150*Math.cos(rad/2),ly=cy-150*Math.sin(rad/2);
+  out+='<text x="'+lx+'" y="'+(ly+7)+'" text-anchor="middle" font-size="24" style="font-family:var(--font-display);fill:var(--gold-dark)">'+deg+'°</text>';
+  if(step.label) out+='<text x="'+(W/2)+'" y="'+(H-14)+'" text-anchor="middle" font-size="18" style="fill:var(--primary-text)">'+escHtml(step.label)+'</text>';
+  return svgWrap(W,H,out);
+}
+function animCoords(anim,step){
+  var min=anim.min,max=anim.max,W=520,H=440,pad=46;
+  function X(v){return pad+(v-min)/(max-min)*(W-2*pad);}
+  function Y(v){return H-pad-(v-min)/(max-min)*(H-2*pad);}
+  var out='';
+  for(var v=min;v<=max;v++){
+    out+='<line x1="'+X(v)+'" y1="'+Y(min)+'" x2="'+X(v)+'" y2="'+Y(max)+'" stroke="var(--line)" stroke-width="1.4"/>';
+    out+='<line x1="'+X(min)+'" y1="'+Y(v)+'" x2="'+X(max)+'" y2="'+Y(v)+'" stroke="var(--line)" stroke-width="1.4"/>';
+    if(v!==0){ out+='<text x="'+X(v)+'" y="'+(Y(0)+22)+'" text-anchor="middle" font-size="13" style="fill:var(--muted)">'+v+'</text>';
+               out+='<text x="'+(X(0)-14)+'" y="'+(Y(v)+5)+'" text-anchor="end" font-size="13" style="fill:var(--muted)">'+v+'</text>'; }
+  }
+  out+='<line x1="'+X(min)+'" y1="'+Y(0)+'" x2="'+X(max)+'" y2="'+Y(0)+'" stroke="var(--ink2)" stroke-width="2.6"/>';
+  out+='<line x1="'+X(0)+'" y1="'+Y(min)+'" x2="'+X(0)+'" y2="'+Y(max)+'" stroke="var(--ink2)" stroke-width="2.6"/>';
+  if(step.shape&&step.shape.length){
+    out+='<polygon points="'+step.shape.map(function(p){return X(p[0])+','+Y(p[1]);}).join(' ')+'" fill="var(--primary-soft)" stroke="var(--primary)" stroke-width="3" stroke-linejoin="round"/>';
+  }
+  if(step.arrow){
+    var ax1=X(step.arrow.from[0]),ay1=Y(step.arrow.from[1]),ax2=X(step.arrow.to[0]),ay2=Y(step.arrow.to[1]);
+    out+='<line x1="'+ax1+'" y1="'+ay1+'" x2="'+ax2+'" y2="'+ay2+'" stroke="var(--gold-dark)" stroke-width="3.5" stroke-dasharray="8 5"/>';
+    out+='<circle cx="'+ax2+'" cy="'+ay2+'" r="6" fill="var(--gold)"/>';
+  }
+  (step.points||[]).forEach(function(p){
+    out+='<circle cx="'+X(p.x)+'" cy="'+Y(p.y)+'" r="8" fill="var(--gold)" stroke="var(--gold-dark)" stroke-width="2.4"/>';
+    if(p.label) out+='<text x="'+(X(p.x)+14)+'" y="'+(Y(p.y)-10)+'" font-size="16" style="fill:var(--gold-dark)">'+escHtml(p.label)+'</text>';
+  });
+  return svgWrap(W,H,out);
+}
+function animLinegraph(anim,step){
+  var pts=anim.points,W=620,H=360,padL=58,padB=48,padT=26,padR=26;
+  var maxX=Math.max.apply(null,pts.map(function(p){return p[0];})),maxY=Math.max.apply(null,pts.map(function(p){return p[1];}));
+  maxY=Math.ceil(maxY*1.15/5)*5||10;
+  function X(v){return padL+v/maxX*(W-padL-padR);}
+  function Y(v){return H-padB-v/maxY*(H-padB-padT);}
+  var out='';
+  for(var gy=0;gy<=4;gy++){ var val=maxY*gy/4;
+    out+='<line x1="'+padL+'" y1="'+Y(val)+'" x2="'+(W-padR)+'" y2="'+Y(val)+'" stroke="var(--line)" stroke-width="1.4"/>';
+    out+='<text x="'+(padL-10)+'" y="'+(Y(val)+5)+'" text-anchor="end" font-size="13" style="fill:var(--muted)">'+Math.round(val)+'</text>';
+  }
+  out+='<line x1="'+padL+'" y1="'+Y(0)+'" x2="'+(W-padR)+'" y2="'+Y(0)+'" stroke="var(--ink2)" stroke-width="2.6"/>';
+  out+='<line x1="'+padL+'" y1="'+Y(0)+'" x2="'+padL+'" y2="'+padT+'" stroke="var(--ink2)" stroke-width="2.6"/>';
+  var upto=Math.min(step.upto||pts.length,pts.length);
+  if(upto>1) out+='<polyline points="'+pts.slice(0,upto).map(function(p){return X(p[0])+','+Y(p[1]);}).join(' ')+'" fill="none" stroke="var(--primary)" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>';
+  pts.slice(0,upto).forEach(function(p,i){
+    var hl=(i===step.highlight);
+    out+='<circle cx="'+X(p[0])+'" cy="'+Y(p[1])+'" r="'+(hl?10:6.5)+'" fill="'+(hl?'var(--gold)':'var(--primary)')+'" stroke="var(--surface)" stroke-width="2.4"/>';
+    if(hl) out+='<text x="'+X(p[0])+'" y="'+(Y(p[1])-20)+'" text-anchor="middle" font-size="17" style="fill:var(--gold-dark)">'+p[1]+'</text>';
+  });
+  pts.forEach(function(p){ out+='<text x="'+X(p[0])+'" y="'+(H-padB+24)+'" text-anchor="middle" font-size="13" style="fill:var(--muted)">'+p[0]+'</text>'; });
+  out+='<text x="'+(W/2)+'" y="'+(H-6)+'" text-anchor="middle" font-size="14" style="fill:var(--muted)">'+escHtml(anim.xLabel||'')+'</text>';
+  out+='<text x="18" y="'+(H/2)+'" text-anchor="middle" font-size="14" style="fill:var(--muted)" transform="rotate(-90 18 '+(H/2)+')">'+escHtml(anim.yLabel||'')+'</text>';
+  return svgWrap(W,H,out);
+}
+function animPiechart(anim,step){
+  var W=640,H=340,cx=180,cy=170,r=140,out='',start=-90;
+  anim.slices.forEach(function(s,i){
+    var sweep=s.pct/100*360,end=start+sweep;
+    var x1=cx+r*Math.cos(start*Math.PI/180),y1=cy+r*Math.sin(start*Math.PI/180);
+    var x2=cx+r*Math.cos(end*Math.PI/180),y2=cy+r*Math.sin(end*Math.PI/180);
+    var hl=(i===step.highlight),rr=hl?r+10:r;
+    var hx1=cx+rr*Math.cos(start*Math.PI/180),hy1=cy+rr*Math.sin(start*Math.PI/180);
+    var hx2=cx+rr*Math.cos(end*Math.PI/180),hy2=cy+rr*Math.sin(end*Math.PI/180);
+    out+='<path d="M '+cx+' '+cy+' L '+hx1+' '+hy1+' A '+rr+' '+rr+' 0 '+(sweep>180?1:0)+' 1 '+hx2+' '+hy2+' Z" fill="'+ANIM_COLORS[i%ANIM_COLORS.length]+'" opacity="'+(step.highlight==null||hl?1:0.45)+'" stroke="var(--surface)" stroke-width="3"/>';
+    start=end;
+  });
+  anim.slices.forEach(function(s,i){
+    var y=86+i*44,hl=(i===step.highlight);
+    out+='<rect x="392" y="'+(y-17)+'" width="22" height="22" rx="6" fill="'+ANIM_COLORS[i%ANIM_COLORS.length]+'"/>';
+    out+='<text x="426" y="'+y+'" font-size="18" style="fill:'+(hl?'var(--ink)':'var(--muted)')+';font-weight:'+(hl?800:600)+'">'+escHtml(s.label)+' — '+s.pct+'%</text>';
+  });
+  return svgWrap(W,H,out);
+}
+
+function polygonPoints(n,cx,cy,r,rot){
+  var pts=[];
+  for(var i=0;i<n;i++){ var a=(rot||-90)*Math.PI/180+i*2*Math.PI/n; pts.push([cx+r*Math.cos(a),cy+r*Math.sin(a)]); }
+  return pts;
+}
+function animShapes(anim,step){
+  var W=560,H=320,cx=220,cy=158,out='';
+  var fill='var(--primary-soft)',stroke='var(--primary)';
+  var sides={triangle:3,square:4,pentagon:5,hexagon:6,octagon:8};
+  if(step.shape==='rectangle'){
+    out+='<rect x="'+(cx-150)+'" y="'+(cy-95)+'" width="300" height="190" rx="8" fill="'+fill+'" stroke="'+stroke+'" stroke-width="4"/>';
+    if(step.hl==='vertices') [[-150,-95],[150,-95],[150,95],[-150,95]].forEach(function(p){out+='<circle cx="'+(cx+p[0])+'" cy="'+(cy+p[1])+'" r="10" fill="var(--gold)" stroke="var(--gold-dark)" stroke-width="2.4"/>';});
+    if(step.hl==='angles') [[-150,-95],[150,-95],[150,95],[-150,95]].forEach(function(p){out+='<rect x="'+(cx+p[0]+(p[0]<0?0:-26))+'" y="'+(cy+p[1]+(p[1]<0?0:-26))+'" width="26" height="26" fill="none" stroke="var(--gold-dark)" stroke-width="3"/>';});
+  } else if(sides[step.shape]){
+    var pts=polygonPoints(sides[step.shape],cx,cy,step.shape==='triangle'?128:118,step.shape==='square'?-135:-90);
+    out+='<polygon points="'+pts.map(function(p){return p[0]+','+p[1];}).join(' ')+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="4" stroke-linejoin="round"/>';
+    if(step.hl==='vertices') pts.forEach(function(p){out+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="10" fill="var(--gold)" stroke="var(--gold-dark)" stroke-width="2.4"/>';});
+    if(step.hl==='sides'||step.hl==='edges') pts.forEach(function(p,i){var q=pts[(i+1)%pts.length];out+='<circle cx="'+((p[0]+q[0])/2)+'" cy="'+((p[1]+q[1])/2)+'" r="7" fill="var(--gold)" stroke="var(--gold-dark)" stroke-width="2.2"/>';});
+    if(step.hl==='angles') pts.forEach(function(p){out+='<circle cx="'+(cx+(p[0]-cx)*0.8)+'" cy="'+(cy+(p[1]-cy)*0.8)+'" r="9" fill="none" stroke="var(--gold-dark)" stroke-width="3"/>';});
+  } else if(step.shape==='cube'||step.shape==='cuboid'){
+    var w=step.shape==='cube'?170:230,h=170,d=64,x=cx-w/2-20,y=cy-h/2+26;
+    out+='<polygon points="'+x+','+y+' '+(x+d)+','+(y-d)+' '+(x+w+d)+','+(y-d)+' '+(x+w)+','+y+'" fill="var(--primary-mid)" stroke="'+stroke+'" stroke-width="3.5" stroke-linejoin="round"/>';
+    out+='<polygon points="'+(x+w)+','+y+' '+(x+w+d)+','+(y-d)+' '+(x+w+d)+','+(y+h-d)+' '+(x+w)+','+(y+h)+'" fill="var(--gold-soft)" stroke="'+stroke+'" stroke-width="3.5" stroke-linejoin="round"/>';
+    out+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="3.5"/>';
+    if(step.hl==='vertices') [[x,y],[x+w,y],[x+w,y+h],[x,y+h],[x+d,y-d],[x+w+d,y-d],[x+w+d,y+h-d]].forEach(function(p){out+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="8" fill="var(--gold)" stroke="var(--gold-dark)" stroke-width="2.2"/>';});
+    if(step.hl==='faces') out+='<text x="'+(x+w/2)+'" y="'+(y+h/2+8)+'" text-anchor="middle" font-size="20" style="fill:var(--primary-text)">front</text><text x="'+(x+w/2+d/2)+'" y="'+(y-d/2+6)+'" text-anchor="middle" font-size="17" style="fill:var(--primary-text)">top</text>';
+  } else if(step.shape==='cylinder'){
+    out+='<path d="M '+(cx-95)+' '+(cy-105)+' v 210 a 95 30 0 0 0 190 0 v -210" fill="'+fill+'" stroke="'+stroke+'" stroke-width="4"/>';
+    out+='<ellipse cx="'+cx+'" cy="'+(cy-105)+'" rx="95" ry="30" fill="var(--primary-mid)" stroke="'+stroke+'" stroke-width="4"/>';
+    if(step.hl==='faces') out+='<text x="'+cx+'" y="'+(cy-98)+'" text-anchor="middle" font-size="16" style="fill:var(--primary-text)">circle</text><text x="'+cx+'" y="'+(cy+30)+'" text-anchor="middle" font-size="16" style="fill:var(--primary-text)">curved surface</text>';
+  } else if(step.shape==='cone'){
+    out+='<path d="M '+cx+' '+(cy-130)+' L '+(cx-105)+' '+(cy+95)+' a 105 32 0 0 0 210 0 Z" fill="'+fill+'" stroke="'+stroke+'" stroke-width="4" stroke-linejoin="round"/>';
+    out+='<ellipse cx="'+cx+'" cy="'+(cy+95)+'" rx="105" ry="32" fill="var(--primary-mid)" stroke="'+stroke+'" stroke-width="4"/>';
+    if(step.hl==='vertices') out+='<circle cx="'+cx+'" cy="'+(cy-130)+'" r="10" fill="var(--gold)" stroke="var(--gold-dark)" stroke-width="2.4"/>';
+  } else if(step.shape==='sphere'){
+    out+='<circle cx="'+cx+'" cy="'+cy+'" r="122" fill="'+fill+'" stroke="'+stroke+'" stroke-width="4"/>';
+    out+='<ellipse cx="'+cx+'" cy="'+cy+'" rx="122" ry="42" fill="none" stroke="'+stroke+'" stroke-width="2.4" stroke-dasharray="7 6"/>';
+    out+='<ellipse cx="'+cx+'" cy="'+cy+'" rx="46" ry="122" fill="none" stroke="'+stroke+'" stroke-width="2.4" stroke-dasharray="7 6"/>';
+  } else if(step.shape==='pyramid'){
+    out+='<polygon points="'+cx+','+(cy-135)+' '+(cx-140)+','+(cy+95)+' '+(cx+20)+','+(cy+120)+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="4" stroke-linejoin="round"/>';
+    out+='<polygon points="'+cx+','+(cy-135)+' '+(cx+20)+','+(cy+120)+' '+(cx+150)+','+(cy+80)+'" fill="var(--gold-soft)" stroke="'+stroke+'" stroke-width="4" stroke-linejoin="round"/>';
+    if(step.hl==='vertices') [[cx,cy-135],[cx-140,cy+95],[cx+20,cy+120],[cx+150,cy+80]].forEach(function(p){out+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="9" fill="var(--gold)" stroke="var(--gold-dark)" stroke-width="2.2"/>';});
+  }
+  if(step.label) out+='<text x="452" y="'+(cy+8)+'" text-anchor="middle" font-size="21" style="font-family:var(--font-display);fill:var(--primary-text)">'+escHtml(step.label)+'</text>';
+  return svgWrap(W,H,out);
+}
+function animCubes(anim,step){
+  var l=anim.l,w=anim.w,h=anim.h,cell=Math.min(52,Math.floor(380/Math.max(l,w))),dx=22,dy=-18;
+  var layers=Math.min(step.layers||1,h);
+  var W=l*cell+w*dx+170,H=h*cell+w*Math.abs(dy)+80,x0=44,yBase=H-64,out='';
+  for(var layer=0;layer<layers;layer++){
+    for(var r=w-1;r>=0;r--) for(var c=0;c<l;c++){
+      var x=x0+c*cell+r*dx, y=yBase-(layer+1)*cell+r*dy;
+      var top=(layer===layers-1);
+      out+='<rect x="'+x+'" y="'+y+'" width="'+(cell-3)+'" height="'+(cell-3)+'" rx="6" fill="'+(top?'var(--primary-mid)':'var(--primary-soft)')+'" stroke="var(--primary)" stroke-width="2"/>';
+    }
+  }
+  out+='<text x="'+(x0+l*cell/2)+'" y="'+(yBase+30)+'" text-anchor="middle" font-size="16">'+l+' long</text>';
+  out+='<text x="'+(x0+l*cell+w*dx+16)+'" y="'+(yBase-h*cell/2)+'" font-size="16">'+h+' high</text>';
+  if(step.label) out+='<text x="'+(W-84)+'" y="'+(yBase+30)+'" text-anchor="middle" font-size="18" style="fill:var(--primary-text)">'+escHtml(step.label)+'</text>';
+  return svgWrap(W,H,out);
+}
+function animCircle(anim,step){
+  var W=620,H=340,cx=200,cy=170,r=128,out='';
+  out+='<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="var(--primary-soft)" stroke="var(--primary)" stroke-width="4"/>';
+  out+='<circle cx="'+cx+'" cy="'+cy+'" r="6" fill="var(--ink)"/>';
+  if(step.show==='centre') out+='<text x="'+(cx+16)+'" y="'+(cy-12)+'" font-size="17">centre</text>';
+  if(step.show==='radius'||step.show==='diameter'||step.show==='unroll'){
+    out+='<line x1="'+cx+'" y1="'+cy+'" x2="'+(cx+r)+'" y2="'+cy+'" stroke="var(--gold-dark)" stroke-width="4"/>';
+    out+='<text x="'+(cx+r/2)+'" y="'+(cy-14)+'" text-anchor="middle" font-size="17" style="fill:var(--gold-dark)">radius '+anim.r+' '+(anim.unit||'')+'</text>';
+  }
+  if(step.show==='diameter'){
+    out+='<line x1="'+(cx-r)+'" y1="'+cy+'" x2="'+(cx+r)+'" y2="'+cy+'" stroke="var(--subj-1)" stroke-width="4"/>';
+    out+='<text x="'+cx+'" y="'+(cy+34)+'" text-anchor="middle" font-size="17" style="fill:var(--subj-1)">diameter '+(anim.r*2)+' '+(anim.unit||'')+'</text>';
+  }
+  if(step.show==='circumference'||step.show==='unroll'){
+    out+='<circle cx="'+cx+'" cy="'+cy+'" r="'+(r+12)+'" fill="none" stroke="var(--gold)" stroke-width="4" stroke-dasharray="10 7"/>';
+    out+='<text x="'+cx+'" y="'+(cy-r-26)+'" text-anchor="middle" font-size="17" style="fill:var(--gold-dark)">circumference</text>';
+  }
+  if(step.show==='unroll'){
+    var uw=250,ux=352,uy=cy+40;
+    out+='<line x1="'+ux+'" y1="'+uy+'" x2="'+(ux+uw)+'" y2="'+uy+'" stroke="var(--gold-dark)" stroke-width="5" stroke-linecap="round"/>';
+    for(var i=0;i<=3;i++) out+='<line x1="'+(ux+uw*i/3.14)+'" y1="'+(uy-12)+'" x2="'+(ux+uw*i/3.14)+'" y2="'+(uy+12)+'" stroke="var(--gold-dark)" stroke-width="2.6"/>';
+    out+='<text x="'+(ux+uw/2)+'" y="'+(uy+42)+'" text-anchor="middle" font-size="16" style="fill:var(--gold-dark)">≈ 3.14 diameters long</text>';
+    out+='<text x="'+(ux+uw/2)+'" y="'+(uy-30)+'" text-anchor="middle" font-size="16">unrolled</text>';
+  }
+  return svgWrap(W,H,out);
+}
+function animBalance(anim,step){
+  return '<div class="anim-balance">'
+    +'<div class="anim-pan"><div class="pan-expr">'+escHtml(step.left||'')+'</div><div class="pan-bar"></div></div>'
+    +'<div class="anim-eq">=</div>'
+    +'<div class="anim-pan"><div class="pan-expr">'+escHtml(step.right||'')+'</div><div class="pan-bar"></div></div></div>'
+    +(step.note?'<div class="anim-note">'+escHtml(step.note)+'</div>':'');
+}
+function animRatiobar(anim,step){
+  var groups=step.groups||[],total=groups.reduce(function(s,g){return s+g.parts;},0);
+  var W=640,H=190,x0=30,bw=W-60,unit=bw/Math.max(total,1),x=x0,out='';
+  groups.forEach(function(g,gi){
+    for(var i=0;i<g.parts;i++){
+      out+='<rect x="'+(x+i*unit+2)+'" y="52" width="'+(unit-4)+'" height="58" rx="10" fill="'+ANIM_COLORS[gi%ANIM_COLORS.length]+'"/>';
+    }
+    out+='<text x="'+(x+g.parts*unit/2)+'" y="140" text-anchor="middle" font-size="17">'+escHtml(g.label)+' · '+g.parts+' part'+(g.parts>1?'s':'')+'</text>';
+    x+=g.parts*unit;
+  });
+  if(step.unit) out+='<text x="'+(W/2)+'" y="32" text-anchor="middle" font-size="18" style="fill:var(--primary-text)">'+escHtml(step.unit)+'</text>';
+  return svgWrap(W,H,out);
+}
+function animTable(anim,step){
+  var head='<tr>'+(anim.head||[]).map(function(h){return '<th>'+escHtml(h)+'</th>';}).join('')+'</tr>';
+  var rows=(anim.rows||[]).map(function(r,i){
+    return '<tr class="'+(i===step.hlRow?'hl':'')+'">'+r.map(function(c){return '<td>'+escHtml(c)+'</td>';}).join('')+'</tr>';
+  }).join('');
+  return '<table class="anim-table">'+head+rows+'</table>';
+}
+function animSequence(anim,step){
+  var terms=anim.terms||[];
+  var html='<div class="anim-seq">';
+  terms.forEach(function(t,i){
+    var hl=step.hl&&(i===step.hl[0]||i===step.hl[1]);
+    html+='<span class="term'+(hl?' hl':'')+'">'+escHtml(t)+'</span>';
+    if(step.hl&&i===step.hl[0]&&step.diff) html+='<span class="diff">'+escHtml(step.diff)+'</span>';
+    else if(i<terms.length-1) html+='<span style="color:var(--muted2);font-size:20px">→</span>';
+  });
+  return html+'</div>';
+}
+function animShapearea(anim,step){
+  var W=600,H=330,x0=110,y0=60,bw=340,bh=200,out='';
+  var stage=step.stage||0;
+  if(anim.shape==='triangle'){
+    if(stage>=1) out+='<rect x="'+x0+'" y="'+y0+'" width="'+bw+'" height="'+bh+'" fill="none" stroke="var(--muted2)" stroke-width="2.6" stroke-dasharray="8 6"/>';
+    out+='<polygon points="'+x0+','+(y0+bh)+' '+(x0+bw)+','+(y0+bh)+' '+(x0+bw)+','+y0+'" fill="'+(stage>=2?'var(--gold-soft)':'var(--primary-soft)')+'" stroke="var(--primary)" stroke-width="4" stroke-linejoin="round"/>';
+    if(stage>=1) out+='<polygon points="'+x0+','+(y0+bh)+' '+x0+','+y0+' '+(x0+bw)+','+y0+'" fill="none" stroke="var(--gold-dark)" stroke-width="2.6" stroke-dasharray="6 5"/>';
+  } else if(anim.shape==='parallelogram'){
+    var skew=stage>=2?0:86;
+    if(stage>=1) out+='<rect x="'+(x0+ (stage>=2?0:86))+'" y="'+y0+'" width="'+bw+'" height="'+bh+'" fill="none" stroke="var(--muted2)" stroke-width="2.6" stroke-dasharray="8 6"/>';
+    out+='<polygon points="'+(x0+skew)+','+y0+' '+(x0+skew+bw)+','+y0+' '+(x0+bw)+','+(y0+bh)+' '+x0+','+(y0+bh)+'" fill="var(--primary-soft)" stroke="var(--primary)" stroke-width="4" stroke-linejoin="round"/>';
+    out+='<line x1="'+(x0+skew)+'" y1="'+y0+'" x2="'+(x0+skew)+'" y2="'+(y0+bh)+'" stroke="var(--gold-dark)" stroke-width="2.6" stroke-dasharray="6 5"/>';
+  } else {
+    out+='<rect x="'+x0+'" y="'+y0+'" width="'+bw+'" height="'+bh+'" fill="var(--primary-soft)" stroke="var(--primary)" stroke-width="4"/>';
+  }
+  out+='<text x="'+(x0+bw/2+40)+'" y="'+(y0+bh+34)+'" text-anchor="middle" font-size="18">base '+anim.base+' '+escHtml(anim.unit||'')+'</text>';
+  out+='<text x="'+(x0-20)+'" y="'+(y0+bh/2)+'" text-anchor="middle" font-size="18" transform="rotate(-90 '+(x0-20)+' '+(y0+bh/2)+')">height '+anim.height+' '+escHtml(anim.unit||'')+'</text>';
+  if(step.label) out+='<text x="'+(W/2)+'" y="'+(H-8)+'" text-anchor="middle" font-size="18" style="fill:var(--primary-text)">'+escHtml(step.label)+'</text>';
+  return svgWrap(W,H,out);
+}
+
+/* ----- Quiz ----- */
+function renderQuiz(){
+  var stage=document.getElementById('quizStage'); if(!stage||!learnTopic) return;
+  var quiz=learnTopic.quiz;
+  if(quizIdx>=quiz.length){ renderQuizScore(stage); return; }
+  var q=quiz[quizIdx];
+  quizAnswered=false;
+  stage.innerHTML=
+    '<div class="quiz-progress"><span class="anim-step-label">Question '+(quizIdx+1)+' of '+quiz.length+'</span>'
+    +'<div class="bar"><div class="bar-fill" style="width:'+(quizIdx*100/quiz.length)+'%"></div></div>'
+    +'<span class="anim-step-label">Score so far: '+quizScore+'</span></div>'
+    +'<p class="quiz-q">'+escHtml(q.q)+'</p>'
+    +'<div class="quiz-opts">'+q.opts.map(function(opt,i){
+      return '<button class="quiz-opt" id="quizOpt'+i+'" onclick="answerQuiz('+i+')"><span class="letter">'+'ABCD'[i]+'</span><span>'+escHtml(opt)+'</span></button>';
+    }).join('')+'</div>'
+    +'<div id="quizFeedback"></div>';
+}
+function answerQuiz(i){
+  if(quizAnswered||!learnTopic) return;
+  quizAnswered=true;
+  var q=learnTopic.quiz[quizIdx], correct=(i===q.ans);
+  if(correct) quizScore++;
+  q.opts.forEach(function(_,j){
+    var b=document.getElementById('quizOpt'+j);
+    if(b){ b.disabled=true; if(j===q.ans) b.classList.add('correct'); else if(j===i) b.classList.add('wrong'); }
+  });
+  var fb=document.getElementById('quizFeedback');
+  var last=(quizIdx===learnTopic.quiz.length-1);
+  fb.innerHTML='<div class="quiz-feedback '+(correct?'good':'bad')+'"><b>'+(correct?'✓ Correct — well done!':'✗ Not quite. The answer is '+'ABCD'[q.ans]+'.')+'</b>'+escHtml(q.exp)+'</div>'
+    +'<div class="quiz-actions"><button class="btn btn-primary" onclick="nextQuiz()">'+(last?'See my score →':'Next question →')+'</button></div>';
+}
+function nextQuiz(){ quizIdx++; renderQuiz(); }
+function renderQuizScore(stage){
+  var total=learnTopic.quiz.length, score=quizScore;
+  var stars=score>=5?'⭐⭐⭐':score>=4?'⭐⭐':score>=3?'⭐':'';
+  var msg=score>=5?'Perfect score — you have mastered this topic. Take it into a timed paper!'
+    :score>=4?'Brilliant — nearly perfect. One more look at the worked examples and this topic is yours.'
+    :score>=3?'Good work. Re-read the explanation, watch the animation again, then retry the quiz to beat your score.'
+    :'Good effort — this topic needs another go. Work through the animation and examples once more, then retry.';
+  var prev=learnProgress[learnTopic.id]||{};
+  var best=Math.max(typeof prev.best==='number'?prev.best:0,score);
+  learnProgress[learnTopic.id]={best:best,done:!!prev.done||score>=3};
+  saveState();
+  stage.innerHTML='<div class="quiz-score"><div class="big">'+score+' / '+total+'</div>'
+    +(stars?'<div class="stars">'+stars+'</div>':'')
+    +'<p>'+msg+'</p>'
+    +(fbUser?'<p style="font-size:14px">Saved to your progress'+(best>score?' · your best is '+best+'/5':'')+'.</p>'
+             :'<p style="font-size:14px">As a guest this score is not saved — sign up free to keep your progress.</p>')
+    +'<div class="quiz-actions" style="justify-content:center">'
+    +'<button class="btn btn-outline" onclick="retryQuiz()">↻ Retry quiz</button>'
+    +'<button class="btn btn-gold" onclick="practiseMaths()">Now practise — Maths papers →</button>'
+    +'</div></div>';
+  var head=document.querySelector('#learnLesson .lesson-top');
+  if(head&&learnProgress[learnTopic.id].done&&!head.querySelector('.lc-state')){
+    head.insertAdjacentHTML('beforeend','<span class="lc-state done">✓ Completed · quiz best '+best+'/5</span>');
+  }
+}
+function retryQuiz(){ quizIdx=0; quizScore=0; quizAnswered=false; renderQuiz(); }
+
 loadState();
 updateProfileUI();
 updateAuthUI();
