@@ -87,6 +87,8 @@
   --hero-border:#DFE7D2;
   --topbar-bg:rgba(255,253,248,.86);
   --focus-ring:rgba(20,104,74,.38);
+  --topbar-h:76px;
+  --tabbar-h:calc(60px + env(safe-area-inset-bottom,0px));
 
   --shadow:0 1px 2px rgba(28,42,33,.05),0 2px 8px -2px rgba(28,42,33,.06);
   --shadow-md:0 10px 24px -10px rgba(28,42,33,.18),0 3px 8px -3px rgba(28,42,33,.08);
@@ -195,7 +197,7 @@ input,select{font-family:inherit}
 a{color:var(--primary-text)}
 ::selection{background:var(--primary-mid);color:var(--ink)}
 :focus-visible{outline:3px solid var(--focus-solid);outline-offset:2px;border-radius:8px}
-.section,.wrap,.landing-wrap,#papersSection{scroll-margin-top:110px}
+.section,.wrap,.landing-wrap,#papersSection{scroll-margin-top:calc(var(--topbar-h) + 28px)}
 
 /* ---------- Floating pill header ---------- */
 .topbar{
@@ -203,7 +205,7 @@ a{color:var(--primary-text)}
   max-width:1160px;margin:12px auto 0;padding:0 16px;
 }
 .topbar-inner{
-  display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;
+  display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:nowrap;
   background:var(--topbar-bg);
   -webkit-backdrop-filter:saturate(1.4) blur(14px);
   backdrop-filter:saturate(1.4) blur(14px);
@@ -221,14 +223,14 @@ a{color:var(--primary-text)}
 }
 .logo h1{font-size:18px;line-height:1.05;font-weight:700}
 .logo p{margin:1px 0 0;font-size:11.5px;color:var(--muted);font-weight:600;letter-spacing:.02em}
-.top-nav{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.top-nav{display:flex;gap:10px;align-items:center;flex-wrap:nowrap}
 .nav-track{
   display:flex;gap:2px;align-items:center;
   background:var(--surface2);border:1px solid var(--line);border-radius:999px;padding:3px;
 }
 .navbtn{
   border:1px solid transparent;background:transparent;color:var(--muted);
-  font-weight:700;font-size:14.5px;padding:8px 16px;border-radius:999px;min-height:40px;
+  font-weight:700;font-size:14.5px;padding:8px 14px;border-radius:999px;min-height:44px;white-space:nowrap;
 }
 .navbtn:hover{color:var(--ink)}
 .navbtn.active{background:var(--surface);color:var(--primary-text);border-color:var(--line);box-shadow:var(--shadow)}
@@ -386,16 +388,6 @@ a{color:var(--primary-text)}
   margin-top:16px;background:var(--surface);border:1px solid var(--line);
   border-radius:var(--r-lg);padding:14px;box-shadow:var(--shadow);
 }
-.subject-tabs{
-  display:flex;gap:2px;flex-wrap:wrap;margin:0 0 12px;
-  background:var(--surface2);border:1px solid var(--line);border-radius:999px;padding:4px;
-}
-.subj-tab{
-  flex:1 1 auto;border:1px solid transparent;background:transparent;color:var(--muted);
-  font-weight:800;font-size:14px;padding:10px 16px;border-radius:999px;min-height:44px;white-space:nowrap;
-}
-.subj-tab:hover{color:var(--ink)}
-.subj-tab.active{background:var(--surface);color:var(--primary-text);border-color:var(--line);box-shadow:var(--shadow)}
 .filter-row{
   display:flex;gap:14px;flex-wrap:wrap;align-items:flex-end;padding:2px 4px 0;
 }
@@ -471,12 +463,6 @@ a{color:var(--primary-text)}
 }
 .paper-card.done .paper-num,.paper-row.done .paper-num{background:var(--primary);border-color:var(--primary);color:#fff}
 .diff-chip{background:var(--pack-bg);color:var(--pack-ink);border:1px solid var(--pack-border)}
-.new-badge{
-  display:inline-flex;align-items:center;
-  background:var(--gold-soft);color:var(--gold-dark);border:1px solid var(--gold-border);
-  border-radius:999px;padding:3px 9px;font-size:11px;font-weight:800;letter-spacing:.03em;
-  text-transform:uppercase;margin-left:2px;
-}
 .next-badge{
   display:inline-flex;align-items:center;background:var(--gold-soft);color:var(--gold-dark);
   border:1px solid var(--gold-border);border-radius:999px;padding:3px 9px;
@@ -531,7 +517,8 @@ a{color:var(--primary-text)}
 }
 .badge b{display:block;font-size:15.5px;margin-top:12px;font-family:var(--font-display);font-weight:700}
 .badge span{font-size:13px;color:var(--muted);font-weight:500;line-height:1.55;display:block;margin-top:4px}
-.badge.locked{opacity:.55;filter:grayscale(.8);box-shadow:none;border-color:var(--line);background:var(--surface)}
+.badge.locked{box-shadow:none;border-color:var(--line);background:var(--surface)}
+.badge.locked .bicon{filter:grayscale(.7);opacity:.75}
 .history-list{
   display:grid;gap:0;margin-top:14px;background:var(--surface);
   border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;box-shadow:var(--shadow);
@@ -772,7 +759,7 @@ input[type="checkbox"]{accent-color:var(--primary)}
 /* ---------- Exam (focused, calm) ---------- */
 .exam-wrap{max-width:820px;margin:0 auto;padding:26px 16px 56px}
 .exam-head{
-  position:sticky;top:92px;z-index:10;
+  position:sticky;top:calc(var(--topbar-h) + 16px);z-index:10;
   background:var(--topbar-bg);
   -webkit-backdrop-filter:saturate(1.4) blur(14px);
   backdrop-filter:saturate(1.4) blur(14px);
@@ -842,7 +829,7 @@ input[type="checkbox"]{accent-color:var(--primary)}
 .navdot.current{box-shadow:0 0 0 2px var(--surface),0 0 0 4.5px var(--gold);color:var(--ink);border-color:var(--gold)}
 .navdot.done.current{color:var(--on-primary)}
 .exam-actions{
-  position:sticky;bottom:14px;z-index:10;
+  position:sticky;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:10;
   display:flex;gap:9px;flex-wrap:wrap;margin-top:16px;
   background:var(--topbar-bg);
   -webkit-backdrop-filter:saturate(1.4) blur(14px);
@@ -891,7 +878,7 @@ input[type="checkbox"]{accent-color:var(--primary)}
 .review-card.wrong{border-left:5px solid var(--rose)}
 .review-card h4{margin:0 0 12px;font-size:16.5px;line-height:1.65;font-weight:600;font-family:var(--font-body);letter-spacing:0}
 .ans-line{font-size:14.5px;padding:12px 14px;border-radius:12px;margin:7px 0;line-height:1.55;font-weight:500;color:var(--ink2)}
-.ans-line.yours{background:var(--red-bg)}
+.ans-line.yours{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--rose)}
 .ans-line.yours.right{background:var(--green-bg)}
 .ans-line.correct-ans{background:var(--green-bg)}
 .explain{
@@ -917,15 +904,9 @@ input[type="checkbox"]{accent-color:var(--primary)}
   animation:loadspin .8s linear infinite;
 }
 @keyframes loadspin{to{transform:rotate(360deg)}}
-html.auth-pending #view-landing,
-html.auth-pending #view-home,
-html.auth-pending #view-progress,
-html.auth-pending #view-exam,
-html.auth-pending #view-results,
-html.auth-pending #view-auth-required,
-html.auth-pending #view-syllabus,
-html.auth-pending #view-learn{display:none!important}
-html.auth-pending #view-loading{display:flex!important}
+/* Landing renders immediately while auth resolves; only account UI is gated. */
+html.auth-pending #authLoggedOut,
+html.auth-pending #accountMenuWrap{visibility:hidden!important}
 
 /* ---------- Modal ---------- */
 .modal{
@@ -965,9 +946,7 @@ html.auth-pending #view-loading{display:flex!important}
   .tips-row{grid-template-columns:1fr}
   .topic-row{grid-template-columns:1fr auto;grid-template-rows:auto auto}
   .topic-row .topic-bar{grid-column:1/-1;order:3}
-  .subject-tabs{border-radius:20px}
-  .subj-tab{flex:1 1 30%}
-}
+    }
 @media (max-width:640px){
   .wrap{padding:22px 16px 4px}
   .section{padding:24px 16px 4px}
@@ -985,7 +964,7 @@ html.auth-pending #view-loading{display:flex!important}
   .card-panel{padding:22px}
   .syllabus-hero{padding:28px 22px}
   .syllabus-card{padding:24px 20px 18px}
-  .exam-head{top:118px;padding:15px 16px}
+  .exam-head{padding:15px 16px}
   .qcard{padding:24px 18px}
   .qtext{font-size:17.5px}
   .filter-count{margin-left:0;width:100%}
@@ -1123,7 +1102,7 @@ html.auth-pending #view-loading{display:flex!important}
   .anim-stage{padding:18px 10px 12px;min-height:190px}
 }
 .topic-row{grid-template-columns:minmax(150px,1fr) minmax(110px,2fr) auto auto}
-@media (max-width:640px){.topic-row{grid-template-columns:1fr auto}.topic-row .topic-bar{display:none}}
+@media (max-width:640px){.topic-row{grid-template-columns:1fr auto}.topic-row .topic-bar{display:block;grid-column:1/-1;order:3}}
 
 /* ---------- Reduced motion ---------- */
 @media (prefers-reduced-motion:reduce){
@@ -1158,19 +1137,141 @@ body.exam-live .topbar,body.exam-live .tab-bar,body.exam-live .bottom-tab-bar{di
 @media (prefers-color-scheme:dark){
   :focus-visible{outline:3px solid var(--focus-solid);box-shadow:0 0 0 6px rgba(255,255,255,.85)}
 }
+/* ---------- Tranche 2: Home/IA, browsing, results, progress honesty ---------- */
+/* Greeting strip + one-line stats */
+.greeting-stats{margin-top:14px;font-size:14px;font-weight:700;color:var(--ink2);line-height:1.6}
+.greeting-stats b{color:var(--ink)}
+.hero-card.greeting{grid-template-columns:1fr;gap:18px}
+.hero-card.greeting .nextup-card{margin:0}
+.nextup-scope{font-size:12.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#F5C66B!important;display:block;margin-bottom:3px}
+.nextup-outside{display:block;margin-top:6px;font-size:13px;font-weight:700;color:#F5C66B!important}
+/* Compact subject tiles (single subject filter) */
+.subject-tiles{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:16px}
+.subj-tile{position:relative;text-align:left;background:var(--surface);border:1.5px solid var(--line);border-radius:var(--r-lg);padding:16px;min-height:96px;box-shadow:var(--shadow);color:var(--ink);display:flex;flex-direction:column;gap:7px;width:100%}
+.subj-tile::before{content:"";position:absolute;left:0;top:0;right:0;height:5px;border-radius:var(--r-lg) var(--r-lg) 0 0;background:var(--line2)}
+.subj-tile.subj-maths::before{background:var(--subj-1)}
+.subj-tile.subj-english::before{background:var(--subj-2)}
+.subj-tile.subj-verbal::before{background:var(--subj-3)}
+.subj-tile.subj-nonverbal::before{background:var(--subj-4)}
+.subj-tile:hover{border-color:var(--line2);box-shadow:var(--shadow-md)}
+.subj-tile.selected{border-color:var(--primary);box-shadow:0 0 0 2px var(--primary),var(--shadow-md)}
+.subj-tile h4{font-size:16.5px;line-height:1.25}
+.subj-tile .tile-state{font-size:12.5px;font-weight:800;color:var(--muted)}
+.subj-tile.selected .tile-state{color:var(--primary-text)}
+.subj-tile .bar{height:6px;margin-top:auto}
+.subj-tile .bar-label{margin-top:0;font-size:12.5px}
+/* More-filters disclosure */
+.more-filters-btn{border:1.5px solid var(--line2);background:var(--surface3);color:var(--ink2);font-weight:800;font-size:14px;padding:10px 18px;border-radius:999px;min-height:46px;display:inline-flex;align-items:center;gap:8px}
+.more-filters-btn:hover{border-color:var(--primary);color:var(--primary-text)}
+.more-filters-panel{margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.pack-definition{color:var(--muted);font-size:13.5px;line-height:1.6;margin:0 0 12px;max-width:760px}
+/* Whole-card clickable papers (stretched start button) */
+.paper-card .pc-start{width:100%;margin-top:4px}
+.paper-card .pc-start::after{content:"";position:absolute;inset:0;z-index:1}
+.paper-card:focus-within{outline:3px solid var(--focus-solid);outline-offset:2px}
+.paper-card .pc-start:focus-visible{outline:none}
+.diff-chip{display:inline-flex;align-items:center;border-radius:999px;padding:3px 11px;font-size:11.5px;font-weight:800;letter-spacing:.03em}
+/* Landing subject cards start a guest paper */
+button.subject-card{font:inherit;cursor:pointer;width:100%}
+.landing-wrap .subject-card{text-align:left}
+.subject-card .subject-start{display:block;margin-top:14px;font-weight:800;font-size:14.5px;color:var(--primary-text)}
+/* Results */
+.badge-banner{display:flex;gap:14px;align-items:center;flex-wrap:wrap;background:var(--gold-soft);border:1.5px solid var(--gold-border);border-radius:var(--r-lg);padding:16px 20px;margin-top:16px;color:var(--ink)}
+.badge-banner b{font-size:16px}
+.badge-banner .badge-banner-sub{display:block;font-size:13.5px;color:var(--muted);font-weight:600;margin-top:2px}
+.badge-banner .dismiss{margin-left:auto}
+.results-primary{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:18px}
+.results-primary .btn{min-height:54px}
+.results-secondary{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.retake-note{font-size:13px;color:var(--muted);font-weight:600}
+.topic-strip{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.topic-chip{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:13px;font-weight:700;color:var(--ink2)}
+.topic-chip.weak{background:var(--amber-soft);border-color:var(--gold-border);color:var(--amber)}
+.review-filter{display:inline-flex;gap:2px;flex-wrap:wrap;background:var(--surface2);border:1px solid var(--line);border-radius:999px;padding:4px;margin-top:16px}
+.review-filter button{border:1px solid transparent;background:transparent;color:var(--muted);font-weight:800;font-size:14px;padding:9px 16px;border-radius:999px;min-height:44px}
+.review-filter button[aria-pressed="true"]{background:var(--surface);color:var(--primary-text);border-color:var(--line);box-shadow:var(--shadow)}
+.review-card .passage{margin-bottom:14px}
+.review-learn{margin-top:12px}
+details.why-right{margin-top:11px}
+details.why-right summary{cursor:pointer;font-weight:800;color:var(--primary-text);font-size:14.5px;padding:10px 2px;min-height:44px;display:flex;align-items:center}
+details.why-right .explain{margin-top:2px}
+.results-end{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:22px}
+/* Progress honesty */
+.topic-tier{font-size:12px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);display:block;margin-top:2px}
+.topic-row.tier-amber{background:var(--amber-soft)}
+.topic-row.tier-amber .topic-bar-fill{background:linear-gradient(90deg,var(--gold-hover),var(--gold))}
+.topic-row.tier-amber .topic-tier{color:var(--amber)}
+.topic-row .topic-action{justify-self:end}
+.empty-state{background:var(--surface);border:1.5px dashed var(--line2);border-radius:var(--r-lg);padding:30px 22px;text-align:center;color:var(--muted)}
+.empty-state .empty-icon{width:52px;height:52px;margin:0 auto 12px;border-radius:50%;border:2px solid var(--primary-mid);background:var(--primary-soft);color:var(--primary-text);display:grid;place-items:center;font-family:var(--font-display);font-weight:700;font-size:22px}
+.empty-state h4{font-size:18px;color:var(--ink);margin-bottom:6px}
+.empty-state p{font-size:14.5px;font-weight:500;line-height:1.6;max-width:460px;margin:0 auto 16px}
+.badge .badge-state{font-weight:800;color:var(--primary-text)}
+.badge.locked .badge-state{color:var(--muted)}
+.history-more{text-align:center;margin-top:16px}
+/* Bottom tab bar (mobile app chrome) */
+.tab-bar{display:none}
+@media (max-width:760px){
+  :root{--topbar-h:64px}
+  .nav-track{display:none}
+  .topbar{padding:0 10px;top:8px;margin-top:8px}
+  .topbar-inner{border-radius:24px;padding:8px 10px 8px 14px;gap:8px}
+  .logo p{display:none}
+  .logo h1{font-size:16px}
+  .logo-badge{width:38px;height:38px;flex-basis:38px}
+  #authLoggedOut .btn{padding:8px 13px;min-height:44px;font-size:13.5px}
+  .profile-chip{padding-right:10px}
+  #chipName{max-width:92px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  body:not(.on-landing):not(.exam-live){padding-bottom:var(--tabbar-h)}
+  .tab-bar{
+    display:flex;position:fixed;left:0;right:0;bottom:0;z-index:40;
+    background:var(--topbar-bg);-webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px);
+    border-top:1px solid var(--line);box-shadow:0 -8px 24px -12px rgba(28,42,33,.25);
+    padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));
+  }
+  body.on-landing .tab-bar,body.exam-live .tab-bar{display:none!important}
+  body.guest .tab-progress{display:none!important}
+  .tab-btn{flex:1 1 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;background:none;border:none;border-radius:14px;padding:6px 2px;min-height:52px;color:var(--muted);font-weight:700}
+  .tab-btn svg{width:22px;height:22px;flex:none}
+  .tab-btn .tab-label{font-size:11.5px;line-height:1.25;text-align:center;overflow-wrap:break-word}
+  .tab-btn.active{color:var(--primary-text);background:var(--primary-soft)}
+  .subject-tiles{grid-template-columns:repeat(2,1fr)}
+  .subj-tile{min-height:88px}
+}
+@media (max-width:560px){
+  .paper-list{grid-template-columns:1fr;gap:10px}
+  .paper-card{flex-direction:row;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:16px}
+  .paper-card .pc-top{order:1}
+  .paper-card h4{order:2;flex:1 1 140px}
+  .paper-card .pc-meta{order:3;flex:1 1 100%}
+  .paper-card .pc-foot{order:4;margin-top:0}
+  .paper-card .pc-start{order:5;width:auto;margin-left:auto;margin-top:0}
+}
+@media (max-width:900px) and (min-width:761px){
+  .navbtn{padding:8px 7px;font-size:12.5px}
+  .logo p{display:none}
+  .logo h1{font-size:15px}
+  #authLoggedOut .btn{padding:8px 11px;font-size:13px}
+  .subject-tiles{grid-template-columns:repeat(3,1fr)}
+}
+@media (max-width:480px){
+  .logo>span:last-child{display:none}
+}
+body.exam-live .exam-head{top:12px}
+
 </style>
 <script>document.documentElement.classList.add('auth-pending');</script>
 </head>
-<body>
+<body class="on-landing guest">
 <header class="topbar">
   <div class="topbar-inner">
-  <button class="logo" onclick="goHome()"><span class="logo-badge" aria-hidden="true">11+</span><span><h1>Mock Tests</h1><p>10-question practice sets in GL style</p></span></button>
+  <button class="logo" aria-label="Mock Tests — home" onclick="goHome()"><span class="logo-badge" aria-hidden="true">11+</span><span><h1>Mock Tests</h1><p>10-question practice sets in GL style</p></span></button>
   <nav class="top-nav" aria-label="Main">
     <div class="nav-track">
-      <button class="navbtn active" id="navHome" onclick="goHome()">Home</button>
-      <button class="navbtn" id="navPractice" onclick="showHome()">Practice</button>
-      <button class="navbtn" id="navLearn" onclick="showLearn()">Learn Maths</button>
-      <button class="navbtn" id="navSyllabus" onclick="showSyllabus()">What&rsquo;s tested</button>
+      <button class="navbtn" id="navPractice" data-nav="practice" onclick="showHome()">Practice</button>
+      <button class="navbtn" id="navLearn" data-nav="learn" onclick="showLearn()">Learn Maths</button>
+      <button class="navbtn" id="navProgress" data-nav="progress" onclick="showProgress()">My Progress</button>
+      <button class="navbtn" id="navSyllabus" data-nav="syllabus" onclick="showSyllabus()">What&rsquo;s tested</button>
     </div>
     <span id="authLoggedOut" style="display:flex;gap:8px;align-items:center">
       <button class="btn btn-outline btn-small" onclick="goAuth('login')">Log in</button>
@@ -1190,6 +1291,7 @@ body.exam-live .topbar,body.exam-live .tab-bar,body.exam-live .bottom-tab-bar{di
   </div>
 </header>
 
+<main id="main">
 <div id="resumeBanner" class="hidden" role="region" aria-label="Unfinished paper"></div>
 <div id="view-loading" role="status" aria-live="polite"><span class="load-badge">11+</span><span class="load-spin" aria-hidden="true"></span><p style="color:var(--muted);font-weight:600;font-size:14.5px;margin:0">Loading your practice&hellip;</p></div>
 <!-- LANDING / HERO -->
@@ -1211,9 +1313,10 @@ body.exam-live .topbar,body.exam-live .tab-bar,body.exam-live .bottom-tab-bar{di
           <li><span aria-hidden="true">✓</span><span><b>Timed, calm and focused.</b> Each set auto-submits when its timer runs out, on a distraction-free exam screen. Shorter than a real sitting — made for regular practice.</span></li>
         </ul>
         <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:22px">
-          <button class="btn btn-gold" onclick="focusAuth('signup')">Create free parent account →</button>
-          <button class="btn btn-outline" onclick="enterAsGuest()">Try a paper as guest</button>
+          <button class="btn btn-gold" onclick="enterAsGuest()">Start a paper →</button>
+          <button class="btn btn-outline" onclick="focusAuth('signup')">Create free parent account</button>
         </div>
+        <p style="font-size:13px;margin-top:10px;color:var(--muted);font-weight:600">Start straight away as a guest — no account needed. Guest progress is kept on this device only.</p>
         <p style="font-size:12.5px;margin-top:14px;opacity:.75">Free to use. No card needed. Progress is private to your family account.</p>
       </div>
 
@@ -1254,10 +1357,10 @@ body.exam-live .topbar,body.exam-live .tab-bar,body.exam-live .bottom-tab-bar{di
     <div class="section" style="padding-left:0;padding-right:0">
       <div class="section-head"><div><div class="section-num">What's inside</div><h3>Four subjects, thirty papers each</h3><p>Every paper is a 10-question timed practice set in GL style, followed by a step-by-step review. Pack A — start here · Pack B — generally trickier · Pack C — generally the hardest. Packs are in intended order and are not yet calibrated to school years, so an individual paper may feel easier or harder than its pack suggests.</p></div></div>
       <div class="subjects">
-        <div class="subject-card"><span class="icon" aria-hidden="true">➗</span><span><h4>Maths</h4><p>Fractions, percentages, ratio, sequences and multi-step problem-solving — no calculator.</p></span><div class="subject-meta"><span>30 papers</span><span>Pack A → Pack C</span></div></div>
-        <div class="subject-card"><span class="icon" aria-hidden="true">📖</span><span><h4>English</h4><p>Comprehension passages, vocabulary, grammar, spelling and punctuation in GL style.</p></span><div class="subject-meta"><span>30 papers</span><span>Pack A → Pack C</span></div></div>
-        <div class="subject-card"><span class="icon" aria-hidden="true">🧩</span><span><h4>Verbal Reasoning</h4><p>Letter codes, sequences, analogies, hidden words and logic puzzles in GL style.</p></span><div class="subject-meta"><span>30 papers</span><span>Pack A → Pack C</span></div></div>
-        <div class="subject-card"><span class="icon" aria-hidden="true">🔷</span><span><h4>Non-Verbal Reasoning</h4><p>Patterns, rotations, reflections and odd-one-out shapes. Many questions currently describe shapes in words; picture-based questions are in development.</p></span><div class="subject-meta"><span>30 papers</span><span>Pack A → Pack C</span></div></div>
+        <button type="button" class="subject-card" onclick="startGuestSubject('maths')" aria-label="Start a guest Maths paper"><span class="icon" aria-hidden="true">➗</span><span><h4>Maths</h4><p>Fractions, percentages, ratio, sequences and multi-step problem-solving — no calculator.</p><span class="subject-start">Start a guest Maths paper →</span></span><span class="subject-meta"><span>30 papers</span><span>Pack A → Pack C</span></span></button>
+        <button type="button" class="subject-card" onclick="startGuestSubject('english')" aria-label="Start a guest English paper"><span class="icon" aria-hidden="true">📖</span><span><h4>English</h4><p>Comprehension passages, vocabulary, grammar, spelling and punctuation in GL style.</p><span class="subject-start">Start a guest English paper →</span></span><span class="subject-meta"><span>30 papers</span><span>Pack A → Pack C</span></span></button>
+        <button type="button" class="subject-card" onclick="startGuestSubject('verbal')" aria-label="Start a guest Verbal Reasoning paper"><span class="icon" aria-hidden="true">🧩</span><span><h4>Verbal Reasoning</h4><p>Letter codes, sequences, analogies, hidden words and logic puzzles in GL style.</p><span class="subject-start">Start a guest Verbal Reasoning paper →</span></span><span class="subject-meta"><span>30 papers</span><span>Pack A → Pack C</span></span></button>
+        <button type="button" class="subject-card" onclick="startGuestSubject('nonverbal')" aria-label="Start a guest Non-Verbal Reasoning paper"><span class="icon" aria-hidden="true">🔷</span><span><h4>Non-Verbal Reasoning</h4><p>Patterns, rotations, reflections and odd-one-out shapes. Many questions currently describe shapes in words; picture-based questions are in development.</p><span class="subject-start">Start a guest Non-Verbal Reasoning paper →</span></span><span class="subject-meta"><span>30 papers</span><span>Pack A → Pack C</span></span></button>
       </div>
     </div>
     <p class="footer">120 practice sets · 1200 questions · 10-question timed practice sets in GL style · For practice at home</p>
@@ -1270,21 +1373,19 @@ body.exam-live .topbar,body.exam-live .tab-bar,body.exam-live .bottom-tab-bar{di
     <div id="guestNoteSlot"></div>
     <div class="auth-error" id="cloudError" role="alert"></div>
     <div class="auth-success" id="cloudOk" role="status"></div>
-    <div class="hero-card">
+    <div class="hero-card greeting">
       <div class="welcome">
         <div class="big-av" id="welcomeAvatar" aria-hidden="true">🦊</div>
         <div style="flex:1;min-width:240px">
-          <div class="eyebrow">11+ Practice</div>
+          <div class="eyebrow">Practice</div>
           <h2 id="welcomeTitle">Hello! Ready to learn?</h2>
           <p id="welcomeText">Pick a subject below, choose a paper, and see how many points you can earn. Every question is explained afterwards, so mistakes turn into learning.</p>
-          <div class="hero-actions">
-            <button class="btn btn-primary" onclick="smoothScrollToId('papersSection')">Choose a paper ↓</button>
-          </div>
+          <div class="greeting-stats" id="overviewStrip"></div>
         </div>
       </div>
-      <div class="overview" id="overviewStrip"></div>
+      <div id="nextUpCard"></div>
     </div>
-    <div class="journey" aria-label="How it works">
+    <div class="journey" id="journeyStrip" aria-label="How it works">
       <span class="step"><b>1</b> Pick a subject</span><span class="arrow">—</span>
       <span class="step"><b>2</b> Take a timed paper</span><span class="arrow">—</span>
       <span class="step"><b>3</b> Review &amp; earn points</span>
@@ -1292,36 +1393,23 @@ body.exam-live .topbar,body.exam-live .tab-bar,body.exam-live .bottom-tab-bar{di
   </div>
 
   <div class="section">
-    <div class="section-head"><div><div class="section-num">Your subjects</div><h3>Progress by subject</h3><p>Tap a subject card to filter the papers below. Papers are pitched hard: even Pack A includes some Year 6 topics. A low score on a first attempt is normal — the explanations are where the learning happens.</p></div></div>
-    <div class="subjects" id="subjectCards"></div>
+    <div class="section-head"><div><div class="section-num">Your subjects</div><h3>Choose a subject</h3><p>Tap a subject to filter the papers below — tap it again, or choose All subjects, to see everything. Papers are pitched hard: even Pack A includes some Year 6 topics. A low score on a first attempt is normal — the explanations are where the learning happens.</p></div></div>
+    <div class="subject-tiles" id="subjectCards" role="group" aria-label="Filter papers by subject"></div>
   </div>
 
   <div class="section" id="papersSection">
-    <div class="section-head"><div><div class="section-num">Papers</div><h3 id="papersTitle">Choose a paper</h3><p id="papersSub">10-question timed practice sets in GL style. No calculators for Maths — have scrap paper and a pencil ready.</p><p class="pack-note">Pack A — start here · Pack B — generally trickier · Pack C — generally the hardest. Packs are in intended order and are not yet calibrated to school years, so an individual paper may feel easier or harder than its pack suggests.</p></div></div>
-    <div id="nextUpCard" style="margin-top:14px"></div>
+    <div class="section-head"><div><div class="section-num">Papers</div><h3 id="papersTitle" tabindex="-1">Choose a paper</h3><p id="papersSub">10-question timed practice sets in GL style. No calculators for Maths — have scrap paper and a pencil ready.</p><p class="pack-note">Pack A — start here · Pack B — generally trickier · Pack C — generally the hardest. Packs are in intended order and are not yet calibrated to school years, so an individual paper may feel easier or harder than its pack suggests.</p></div></div>
     <div class="filter-bar" aria-label="Filter papers">
-      <div class="subject-tabs" role="group" aria-label="Filter by subject">
-        <button class="subj-tab active" data-subj="all" aria-pressed="false" onclick="setSubjectTab('all')">All subjects</button>
-        <button class="subj-tab" data-subj="maths" aria-pressed="false" onclick="setSubjectTab('maths')">Maths</button>
-        <button class="subj-tab" data-subj="english" aria-pressed="false" onclick="setSubjectTab('english')">English</button>
-        <button class="subj-tab" data-subj="verbal" aria-pressed="false" onclick="setSubjectTab('verbal')">Verbal Reasoning</button>
-        <button class="subj-tab" data-subj="nonverbal" aria-pressed="false" onclick="setSubjectTab('nonverbal')">Non-Verbal Reasoning</button>
-      </div>
       <div class="filter-row">
-        <label class="filter-field">Student year
-          <select id="yearFilter" onchange="setYearFilter(this.value)">
-            <option value="Year 4">Year 4</option>
-            <option value="Year 5">Year 5</option>
-          </select>
-        </label>
-        <label class="filter-field">Month
-          <select id="monthFilter" onchange="setMonthFilter(this.value)">
-            <option value="all">All months</option>
-            <option value="November 2026">November 2026</option>
-            <option value="December 2026">December 2026</option>
-            <option value="January 2027">January 2027</option>
-          </select>
-        </label>
+        <button type="button" class="more-filters-btn" id="moreFiltersBtn" aria-expanded="false" aria-controls="moreFiltersPanel" onclick="toggleMoreFilters()">More filters <span aria-hidden="true">▾</span></button>
+        <div class="filter-field">Show
+          <button type="button" class="toggle-chip" id="hideDoneToggle" aria-pressed="false" onclick="setHideDone(!hideDone)">Not tried yet</button>
+        </div>
+        <span class="filter-count" id="paperCount" aria-live="polite">Showing 1–8 of 120 papers</span>
+        <button type="button" class="clear-filters hidden" id="clearFiltersBtn" onclick="clearFilters()">Clear filters ✕</button>
+      </div>
+      <div class="more-filters-panel hidden" id="moreFiltersPanel">
+        <p class="pack-definition">Pack A — start here · Pack B — generally trickier · Pack C — generally the hardest. Packs are in intended order and are not yet calibrated to school years, so an individual paper may feel easier or harder than its pack suggests.</p>
         <label class="filter-field">Pack
           <select id="diffFilter" onchange="setDiffFilter(this.value)">
             <option value="all">All packs</option>
@@ -1330,11 +1418,6 @@ body.exam-live .topbar,body.exam-live .tab-bar,body.exam-live .bottom-tab-bar{di
             <option value="Pack C">Pack C — generally the hardest</option>
           </select>
         </label>
-        <div class="filter-field">Show
-          <button type="button" class="toggle-chip" id="hideDoneToggle" aria-pressed="false" onclick="setHideDone(!hideDone)">Not tried yet</button>
-        </div>
-        <span class="filter-count" id="paperCount" aria-live="polite">Showing 1–8 of 120 papers</span>
-        <button type="button" class="clear-filters hidden" id="clearFiltersBtn" onclick="clearFilters()">Clear filters ✕</button>
       </div>
     </div>
     <div class="paper-panel"><div class="paper-list" id="paperGrid"></div></div>
@@ -1414,7 +1497,7 @@ body.exam-live .topbar,body.exam-live .tab-bar,body.exam-live .bottom-tab-bar{di
   <div class="section">
     <div class="card-panel">
       <h3>Topics to work on</h3>
-      <p style="color:var(--muted);font-size:14px;margin:6px 0 14px">How each topic is going across the papers finished so far. Topics below 60% are highlighted — those are the quickest wins.</p>
+      <p style="color:var(--muted);font-size:14px;margin:6px 0 14px">How each topic is going, counting the first attempt at each paper only — retakes of the same paper are left out so the picture stays honest. Small numbers are labelled as early signals, not verdicts.</p>
       <div class="topic-progress" id="topicProgress"></div>
     </div>
   </div>
@@ -1425,6 +1508,7 @@ body.exam-live .topbar,body.exam-live .tab-bar,body.exam-live .bottom-tab-bar{di
   <div class="section">
     <div class="section-head"><h3>Papers I've finished</h3><p>Your most recent papers are at the top.</p></div>
     <div class="history-list" id="historyList"></div>
+    <div class="history-more" id="historyMore"></div>
     <div style="text-align:center;margin-top:18px"><button class="btn btn-primary" onclick="showHome()">Practise another paper →</button></div>
   </div>
 </div>
@@ -1480,21 +1564,30 @@ body.exam-live .topbar,body.exam-live .tab-bar,body.exam-live .bottom-tab-bar{di
 <div id="view-results" class="hidden">
   <div class="exam-wrap">
     <div class="score-hero" id="scoreHero"></div>
+    <div id="badgeBanner"></div>
+    <div id="resultsActions"></div>
     <div id="syncStatusResults" class="sync-status" role="status" style="text-align:center;margin-top:14px"></div>
-    <div class="results-actions">
-      <button class="btn btn-primary" onclick="showHome()">← All papers</button>
-      <button class="btn btn-outline" onclick="showProgress()"><span aria-hidden="true">★</span> See my progress</button>
-      <button class="btn btn-gold" id="retakeBtn"><span aria-hidden="true">↻</span> Retake this paper</button>
-      <button class="btn btn-outline" onclick="filterReview('all')">Show all</button>
-      <button class="btn btn-outline" onclick="filterReview('wrong')">Only mistakes</button>
-      <button class="btn btn-outline" onclick="filterReview('correct')">Only correct</button>
-    </div>
-    <h3 style="font-size:24px;margin:30px 0 4px;font-weight:600">Detailed review — learn from every question</h3>
+    <div id="topicStrip"></div>
+    <h3 id="reviewHeading" tabindex="-1" style="font-size:24px;margin:30px 0 4px;font-weight:600">Detailed review — learn from every question</h3>
     <p style="color:var(--muted);margin:0;font-size:14px">Read the explanation even if you were correct — it often shows a quicker method.</p>
+    <div class="review-filter" role="group" aria-label="Filter the review">
+      <button type="button" id="reviewFilterAll" aria-pressed="false" onclick="filterReview('all')">All questions</button>
+      <button type="button" id="reviewFilterWrong" aria-pressed="false" onclick="filterReview('wrong')">Only mistakes</button>
+      <button type="button" id="reviewFilterCorrect" aria-pressed="false" onclick="filterReview('correct')">Only correct</button>
+    </div>
     <div class="review" id="reviewList"></div>
-    <div style="text-align:center;margin-top:20px"><button class="btn btn-primary" onclick="showHome()">Try another paper →</button></div>
+    <div class="results-end" id="resultsEnd"></div>
   </div>
 </div>
+
+</main>
+
+<nav class="tab-bar" aria-label="App">
+  <button type="button" class="tab-btn" data-nav="practice" onclick="showHome()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg><span class="tab-label">Practice</span></button>
+  <button type="button" class="tab-btn" data-nav="learn" onclick="showLearn()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg><span class="tab-label">Learn Maths</span></button>
+  <button type="button" class="tab-btn tab-progress" data-nav="progress" onclick="showProgress()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15v3M12 10v8M17 6v12"/></svg><span class="tab-label">My Progress</span></button>
+  <button type="button" class="tab-btn" data-nav="syllabus" onclick="showSyllabus()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-2.12 6.36-6.36 2.12 2.12-6.36Z"/></svg><span class="tab-label">What&rsquo;s tested</span></button>
+</nav>
 
 <!-- MODALS -->
 <div id="modal" class="hidden"></div>
@@ -1559,23 +1652,36 @@ Object.keys(PAPERS).forEach(function(key){
 });
 
 let currentPaper=0, subjectFilter="all";
-let yearFilter="Year 4", monthFilter="all", diffFilter="all", yearFilterManual=false;
+let yearFilter="Year 4", diffFilter="all", yearFilterManual=false;
+var guestInApp=false, currentNav=null;
 var PAGE_SIZE=8, pageNum=1, hideDone=false;
-function setPage(n){pageNum=n;renderCards();var s=document.getElementById('papersSection');if(s)s.scrollIntoView({behavior:reducedMotion()?'auto':'smooth',block:'start'});}
+function setPage(n){
+  pageNum=n; renderCards();
+  var h=document.getElementById('papersTitle');
+  if(h){ smoothScrollTo(h); try{ h.focus({preventScroll:true}); }catch(e){ h.focus(); } }
+}
 function setHideDone(v){hideDone=!!v;pageNum=1;renderCards();}
-function filtersActive(){return subjectFilter!=='all'||monthFilter!=='all'||diffFilter!=='all'||hideDone;}
-function clearFilters(){subjectFilter='all';monthFilter='all';diffFilter='all';hideDone=false;pageNum=1;renderCards();}
+function filtersActive(){return subjectFilter!=='all'||diffFilter!=='all'||hideDone;}
+function clearFilters(){
+  subjectFilter='all'; diffFilter='all'; hideDone=false; pageNum=1; renderCards();
+  var h=document.getElementById('papersTitle'); if(h) h.focus();
+}
+function toggleMoreFilters(){
+  var panel=document.getElementById('moreFiltersPanel'), btn=document.getElementById('moreFiltersBtn');
+  if(!panel||!btn) return;
+  var open=panel.classList.toggle('hidden');
+  btn.setAttribute('aria-expanded',String(!open));
+}
 function syncFilterUI(){
-  var m=document.getElementById('monthFilter'); if(m)m.value=monthFilter;
   var d=document.getElementById('diffFilter'); if(d)d.value=diffFilter;
   var t=document.getElementById('hideDoneToggle'); if(t)t.setAttribute('aria-pressed',String(hideDone));
   var c=document.getElementById('clearFiltersBtn'); if(c)c.classList.toggle('hidden',!filtersActive());
+  var mf=document.getElementById('moreFiltersBtn');
+  if(mf) mf.innerHTML='More filters'+(diffFilter!=='all'?' · '+diffFilter:'')+' <span aria-hidden="true">▾</span>';
 }
 function diffLabel(pi){return packLabel(pi);}
 function defaultYearFilter(){return fbUser?(profile.year==='Year 4'?'Year 4':'Year 5'):'Year 4';}
-function syncYearFilter(){if(!yearFilterManual){yearFilter=defaultYearFilter();}var s=document.getElementById('yearFilter');if(s)s.value=yearFilter;}
-function setYearFilter(v){yearFilter=(v==='Year 5')?'Year 5':'Year 4';yearFilterManual=true;pageNum=1;renderCards();}
-function setMonthFilter(v){monthFilter=v;pageNum=1;renderCards();}
+function syncYearFilter(){if(!yearFilterManual){yearFilter=defaultYearFilter();}}
 function setDiffFilter(v){diffFilter=v;pageNum=1;renderCards();}
 function setSubjectTab(k){subjectFilter=k;pageNum=1;renderCards();}
 let currentKey=null, currentIdx=0, answers=[], timerId=null, timeLeft=0, totalTime=0, startStamp=0;
@@ -1954,6 +2060,7 @@ function setAuthMode(mode){
 function focusAuth(mode){ setAuthMode(mode||'signup'); var c=document.getElementById('authCard'); if(c)c.scrollIntoView({behavior:reducedMotion()?'auto':'smooth',block:'start'}); }
 function updateAuthUI(){
   var signedIn=!!fbUser;
+  if(document.body) document.body.classList.toggle('guest',!signedIn);
   var lo=document.getElementById('authLoggedOut'); if(lo) lo.classList.toggle('hidden', signedIn);
   var wrap=document.getElementById('accountMenuWrap'); if(wrap) wrap.classList.toggle('hidden', !signedIn);
   if(signedIn){
@@ -1975,12 +2082,27 @@ function closeAccountMenu(){
   var m=document.getElementById('accountMenu'); if(m) m.classList.add('hidden');
   var b=document.getElementById('profileChip'); if(b) b.setAttribute('aria-expanded','false');
 }
-function goHome(){ if(examLive){ guardExamExit(goHome); return; } if(fbUser){ showHome(); } else { showLanding(); } }
+function goHome(){ if(examLive){ guardExamExit(goHome); return; } if(fbUser||guestInApp){ showHome(); } else { showLanding(); } }
 function goAuth(mode){ if(examLive){ guardExamExit(function(){ goAuth(mode); }); return; } closeAccountMenu(); showLanding(); focusAuth(mode||'signup'); }
 document.addEventListener('click', function(ev){ var w=document.getElementById('accountMenuWrap'); if(w && !w.contains(ev.target)) closeAccountMenu(); });
 document.addEventListener('keydown', function(ev){ if(ev.key==='Escape') closeAccountMenu(); });
-function enterAsGuest(){ if(examLive){ guardExamExit(enterAsGuest); return; } resolveAuth(); document.getElementById('view-syllabus').classList.add('hidden'); hideLearn(); document.getElementById('view-landing').classList.add('hidden'); document.getElementById('view-auth-required').classList.add('hidden'); document.getElementById('view-progress').classList.add('hidden'); document.getElementById('view-home').classList.remove('hidden'); setNav('practice'); updateProfileUI(); updateAuthUI(); renderCards(); window.scrollTo(0,0); }
-function showLanding(){ if(examLive){ guardExamExit(showLanding); return; } resolveAuth(); closeAccountMenu(); ['view-home','view-progress','view-exam','view-results','view-auth-required','view-syllabus','view-learn'].forEach(function(id){document.getElementById(id).classList.add('hidden');}); document.getElementById('view-landing').classList.remove('hidden'); setNav('home'); updateAuthUI(); window.scrollTo(0,0); }
+function enterAsGuest(){
+  if(examLive){ guardExamExit(enterAsGuest); return; }
+  guestInApp=true; showHome();
+}
+function startGuestSubject(key){
+  if(examLive){ guardExamExit(function(){ startGuestSubject(key); }); return; }
+  guestInApp=true; subjectFilter=key; pageNum=1; showHome();
+  var nu=computeNextUp([key]);
+  openInstructions(key,nu?nu.pi:0);
+}
+function showLanding(){
+  if(examLive){ guardExamExit(showLanding); return; }
+  resolveAuth(); closeAccountMenu(); guestInApp=false;
+  ['view-home','view-progress','view-exam','view-results','view-auth-required','view-syllabus','view-learn'].forEach(function(id){document.getElementById(id).classList.add('hidden');});
+  document.getElementById('view-landing').classList.remove('hidden');
+  setNav(null); updateAuthUI(); window.scrollTo(0,0);
+}
 function handleSignup(ev){
   ev.preventDefault(); clearAuthMsgs();
   if(!fbAuth){ showAuthError('Sign-in did not load — check your connection and refresh the page.'); return; }
@@ -2116,7 +2238,7 @@ function initAuth(){
       try{ localStorage.removeItem('eleven-plus-signed-in'); }catch(e){}
       updateAuthUI();
       cloudReady=false; cloudLoading=false;
-      if(!examLive) showLanding();
+      if(!examLive&&!document.getElementById('view-landing').classList.contains('hidden')) showLanding();
       checkResumeBanner();
     }
   });
@@ -2175,75 +2297,96 @@ const BADGES=[
 ];
 function totalStars(){return history.reduce(function(t,h){return t+h.score;},0);}
 function starsFor(score){return score>=9?'★★★':(score>=7?'★★☆':(score>=4?'★☆☆':'☆☆☆'));}
-function subjectStats(key){
-  var done={}, sum=0;
-  history.forEach(function(h){if(h.key===key){done[h.paper]=1; sum+=h.score;}});
-  var attempts=history.filter(function(h){return h.key===key;}).length;
-  return {papersDone:Object.keys(done).length, attempts:attempts, avg:attempts?Math.round(sum/attempts*10):null};
+function bestPoints(){
+  return Object.keys(best).reduce(function(t,k){ return t+(best[k]&&typeof best[k].score==='number'?best[k].score:0); },0);
 }
-function setFilter(k){subjectFilter=(subjectFilter===k)?'all':k;pageNum=1;renderCards();var s=document.getElementById('papersSection');if(s)s.scrollIntoView({behavior:reducedMotion()?'auto':'smooth',block:'start'});}
+function bestAveragePct(){
+  var keys=Object.keys(best);
+  if(!keys.length) return null;
+  return Math.round(keys.reduce(function(t,k){ return t+best[k].score*10; },0)/keys.length);
+}
+function subjectStats(key){
+  var done={}, bestSum=0;
+  history.forEach(function(h){if(h.key===key)done[h.paper]=1;});
+  Object.keys(best).forEach(function(k){
+    if(k.indexOf(key+'-')===0){ done[k.slice(key.length+1)]=1; bestSum+=best[k].score; }
+  });
+  var papersDone=Object.keys(done).length;
+  var attempts=history.filter(function(h){return h.key===key;}).length;
+  var bestCount=Object.keys(best).filter(function(k){return k.indexOf(key+'-')===0;}).length;
+  return {papersDone:papersDone, attempts:attempts,
+          avg:bestCount?Math.round(bestSum/bestCount*10)/10:null};
+}
+function setFilter(k){
+  subjectFilter=(k==='all'||subjectFilter===k)?'all':k;
+  pageNum=1; renderCards();
+  var tile=document.querySelector('.subj-tile[data-subj="'+k+'"]');
+  if(tile) tile.focus();
+}
+function computeNextUp(keysOpt){
+  var keys=keysOpt&&keysOpt.length?keysOpt:Object.keys(PAPERS);
+  var monthOf=function(pi){ return pi<10?'November 2026':(pi<20?'December 2026':'January 2027'); };
+  var lastIdx={}; keys.forEach(function(k){ lastIdx[k]=-1; });
+  history.forEach(function(h,i){ if(lastIdx.hasOwnProperty(h.key)) lastIdx[h.key]=i; });
+  var order=keys.slice().sort(function(a,b){
+    if(lastIdx[a]!==lastIdx[b]) return lastIdx[a]-lastIdx[b];
+    var fa=(profile.favourite===a)?0:1, fb=(profile.favourite===b)?0:1;
+    if(fa!==fb) return fa-fb;
+    return Object.keys(PAPERS).indexOf(a)-Object.keys(PAPERS).indexOf(b);
+  });
+  for(var oi=0;oi<order.length;oi++){
+    var k=order[oi];
+    for(var pi=0;pi<30;pi++){
+      if(!best[k+'-'+pi]){
+        if(pi>=20&&(lastIdx[k]<0||!history.length)) break; /* never open on Pack C */
+        return {key:k,pi:pi,month:monthOf(pi),diff:diffLabel(pi)};
+      }
+    }
+  }
+  return null;
+}
 function renderOverview(){
   var el=document.getElementById('overviewStrip'); if(!el)return;
-  if(cloudLoading&&!history.length&&!Object.keys(best).length){ el.innerHTML='<div class="ov"><b>Loading saved progress…</b><span>one moment</span></div>'; return; }
+  if(cloudLoading&&!history.length&&!Object.keys(best).length){ el.innerHTML='Loading saved progress…'; return; }
   var attempted=Object.keys(best).length;
-  var avg=history.length?Math.round(history.reduce(function(t,h){return t+h.pct;},0)/history.length):0;
-  el.innerHTML=
-    '<div class="ov"><b>'+attempted+' / 120</b><span>papers finished</span></div>'+
-    '<div class="ov"><b>'+totalStars()+'</b><span>points earned</span></div>'+
-    '<div class="ov"><b>'+(history.length?avg+'%':'—')+'</b><span>average score</span></div>'+
-    '<div class="ov"><b>'+BADGES.filter(function(b){return b.test();}).length+' / '+BADGES.length+'</b><span>badges unlocked</span></div>';
+  var avg=bestAveragePct();
+  el.innerHTML='<b>'+attempted+' / 120</b> papers finished &nbsp;·&nbsp; <b>'+bestPoints()+'</b> points (best per paper)'
+    +' &nbsp;·&nbsp; average best score <b>'+(avg===null?'—':avg+'%')+'</b>'
+    +' &nbsp;·&nbsp; <b>'+BADGES.filter(function(b){return b.test();}).length+' / '+BADGES.length+'</b> badges';
 }
 function renderCards(){
   renderOverview();
   syncYearFilter();
+  var journey=document.getElementById('journeyStrip');
+  if(journey) journey.classList.toggle('hidden',history.length>0||Object.keys(best).length>0);
   var sc=document.getElementById('subjectCards');
   if(sc){
-    sc.innerHTML=Object.entries(PAPERS).map(function(e){
-      var key=e[0], subj=e[1], st=subjectStats(key);
-      return '<button class="subject-card subj-'+key+' '+(subjectFilter===key?'selected':'')+'" aria-pressed="'+(subjectFilter===key)+'" onclick="setFilter(\''+key+'\')"><span class="icon" aria-hidden="true">'+subj.icon+'</span><span style="flex:1"><h4>'+subj.title+'</h4><p>'+subj.topics+'</p><span class="bar" style="display:block"><span class="bar-fill" style="display:block;width:'+(st.papersDone*100/30)+'%"></span></span><span class="bar-label" style="display:block">'+st.papersDone+' of 30 papers done'+(st.avg!==null?' • average '+st.avg+'/10':'')+'</span></span></button>';
+    var totalDone=Object.keys(best).length;
+    var allTile='<button type="button" class="subj-tile '+(subjectFilter==='all'?'selected':'')+'" data-subj="all" aria-pressed="'+(subjectFilter==='all')+'" onclick="setFilter(\'all\')">'
+      +'<h4>All subjects</h4><span class="tile-state">'+(subjectFilter==='all'?'✓ Selected':'Tap to show everything')+'</span>'
+      +'<span class="bar" style="display:block"><span class="bar-fill" style="display:block;width:'+(totalDone*100/120)+'%"></span></span>'
+      +'<span class="bar-label" style="display:block">'+totalDone+'/120 papers done</span></button>';
+    sc.innerHTML=allTile+Object.entries(PAPERS).map(function(e){
+      var key=e[0], subj=e[1], st=subjectStats(key), on=subjectFilter===key;
+      return '<button type="button" class="subj-tile subj-'+key+' '+(on?'selected':'')+'" data-subj="'+key+'" aria-pressed="'+on+'" onclick="setFilter(\''+key+'\')">'
+        +'<h4>'+subj.title+'</h4><span class="tile-state">'+(on?'✓ Selected — tap again to show all':'Tap to filter')+'</span>'
+        +'<span class="bar" style="display:block"><span class="bar-fill" style="display:block;width:'+(st.papersDone*100/30)+'%"></span></span>'
+        +'<span class="bar-label" style="display:block">'+st.papersDone+'/30 papers done</span></button>';
     }).join('');
   }
-  document.querySelectorAll('.subj-tab').forEach(function(b){var on=b.getAttribute('data-subj')===subjectFilter;b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on));});
   var keys=subjectFilter==='all'?Object.keys(PAPERS):[subjectFilter];
   var titleEl=document.getElementById('papersTitle');
   if(titleEl) titleEl.textContent=subjectFilter==='all'?'Choose a paper — all subjects':'Choose a paper — '+PAPERS[subjectFilter].title;
   var subEl=document.getElementById('papersSub');
-  if(subEl) subEl.textContent=subjectFilter==='all'?'All four subjects, 30 papers each. 10-question timed practice sets in GL style.':(PAPERS[subjectFilter].desc+' 10 questions • about '+PAPERS[subjectFilter].mins+' minutes each.');
+  if(subEl) subEl.textContent=subjectFilter==='all'
+    ?'All four subjects, 30 papers each, in Pack A, Pack B then Pack C order. 10-question timed practice sets in GL style.'
+    :(PAPERS[subjectFilter].desc+' About '+PAPERS[subjectFilter].mins+' minutes each, in Pack A, Pack B then Pack C order.');
   var packs=[{month:'November 2026',start:0},{month:'December 2026',start:10},{month:'January 2027',start:20}];
-  if(yearFilter==='Year 5') packs.reverse();
   syncFilterUI();
-  // Next up: least-recently-practised subject with unfinished papers
-  // (never-practised first, favourite only as a tie-break), then that
-  // subject's lowest unfinished paper. Never opens on Pack C.
-  var nextUp=null;
-  (function(){
-    var monthOf=function(pi){ return pi<10?'November 2026':(pi<20?'December 2026':'January 2027'); };
-    var lastIdx={}; keys.forEach(function(k){ lastIdx[k]=-1; });
-    history.forEach(function(h,i){ if(lastIdx.hasOwnProperty(h.key)) lastIdx[h.key]=i; });
-    var order=keys.slice().sort(function(a,b){
-      if(lastIdx[a]!==lastIdx[b]) return lastIdx[a]-lastIdx[b];
-      var fa=(profile.favourite===a)?0:1, fb=(profile.favourite===b)?0:1;
-      if(fa!==fb) return fa-fb;
-      return Object.keys(PAPERS).indexOf(a)-Object.keys(PAPERS).indexOf(b);
-    });
-    for(var oi=0;oi<order.length&&!nextUp;oi++){
-      var k=order[oi];
-      for(var pi2=0;pi2<30;pi2++){
-        if(!best[k+'-'+pi2]){
-          var subjectNeverPractised=lastIdx[k]<0;
-          if(pi2>=20&&(subjectNeverPractised||!history.length)) break; /* never Pack C first */
-          nextUp={key:k,pi:pi2,month:monthOf(pi2),diff:diffLabel(pi2)};
-          break;
-        }
-      }
-    }
-  })();
-  // Flat filtered list in display order (pack, then paper number, then subject).
-  // Month is a filter only — no collapsed sections, so every paper matching the
-  // filters is in this list and the count below is the true total.
+  /* Next up is chosen across all subjects, whatever the current filters say. */
+  var nextUp=computeNextUp();
   var items=[];
   packs.forEach(function(pk){
-    if(monthFilter!=='all'&&monthFilter!==pk.month) return;
     for(var pi=pk.start; pi<pk.start+10; pi++){
       if(diffFilter!=='all'&&diffFilter!==diffLabel(pi)) continue;
       keys.forEach(function(key){
@@ -2260,14 +2403,13 @@ function renderCards(){
   var grid=document.getElementById('paperGrid'); if(!grid)return;
   var html='';
   if(!items.length){
-    html+='<div class="empty-note" style="grid-column:1/-1;margin:0">'
-      +(hideDone
+    html+='<div class="empty-state" style="grid-column:1/-1"><div class="empty-icon" aria-hidden="true">?</div>'
+      +'<h4>No papers match those filters</h4>'
+      +'<p>'+(hideDone
         ? 'Every paper matching these filters has been tried. Turn off “Not tried yet” to see them again and beat your best scores.'
-        : 'No papers match those filters — try a different month, pack or subject, or clear the filters. Every paper is still here, just hidden by the current filters.')
-      +'</div>';
+        : 'Every paper is still here, just hidden by the current filters. Clear them to see all 120 papers.')
+      +'</p><button type="button" class="btn btn-gold" onclick="clearFilters()">Clear filters and show all papers</button></div>';
   } else {
-    // Slim month divider directly above its own papers, so a paper's month is
-    // never in doubt — including when a page starts mid-month.
     var lastMonth=null;
     pageItems.forEach(function(it){
       if(it.month!==lastMonth){
@@ -2280,7 +2422,14 @@ function renderCards(){
       }
       var subj=PAPERS[it.key];
       var isNext=nextUp&&nextUp.key===it.key&&nextUp.pi===it.pi;
-      html+='<article class="paper-card subj-'+it.key+' '+(it.best?'done':'')+(isNext?' is-next':'')+'"><div class="pc-top"><span class="paper-num">'+(it.best?'✓':(it.pi+1))+'</span><span class="diff-chip">'+it.diff+'</span>'+(it.pi>=20?' <span class="new-badge">New</span>':'')+(isNext?' <span class="next-badge">★ Next</span>':'')+'</div><h4>'+subj.title+' — Paper '+(it.pi+1)+'</h4><p class="pc-meta"><span aria-hidden="true">'+subj.icon+'</span> '+it.month+' • 10 questions • '+subj.mins+' mins</p><div class="pc-foot">'+(it.best?'<span class="stars" aria-hidden="true" title="3-star rating for best score '+it.best.score+'/10">'+starsFor(it.best.score)+'</span> Best: '+it.best.score+'/10':'Not tried yet')+'</div><button class="btn '+(it.best?'btn-outline':'btn-primary')+' btn-small" style="width:100%" onclick="openInstructions(\''+it.key+'\','+it.pi+')">'+(it.best?'Try again':'Start')+' →</button></article>';
+      var verb=it.best?'Try again':'Start';
+      html+='<article class="paper-card subj-'+it.key+' '+(it.best?'done':'')+(isNext?' is-next':'')+'">'
+        +'<div class="pc-top"><span class="paper-num" aria-hidden="true">'+(it.best?'✓':(it.pi+1))+'</span><span class="diff-chip">'+it.diff+'</span>'
+        +(isNext?' <span class="next-badge">★ Next</span>':'')+'</div>'
+        +'<h4>'+subj.title+' — Paper '+(it.pi+1)+'</h4>'
+        +'<p class="pc-meta">'+it.month+' • '+subj.mins+' mins</p>'
+        +'<div class="pc-foot">'+(it.best?'<span class="stars" aria-hidden="true" title="3-star rating for best score '+it.best.score+'/10">'+starsFor(it.best.score)+'</span> Best: '+it.best.score+'/10':'Not tried yet')+'</div>'
+        +'<button type="button" class="btn '+(it.best?'btn-outline':'btn-primary')+' btn-small pc-start" aria-label="'+verb+' '+subj.title+' Paper '+(it.pi+1)+', '+it.diff+'" onclick="openInstructions(\''+it.key+'\','+it.pi+')">'+verb+' →</button></article>';
     });
   }
   grid.innerHTML=html;
@@ -2290,7 +2439,6 @@ function renderCards(){
   if(pg){
     if(totalPages<=1){ pg.innerHTML=''; }
     else{
-      // Compact pager: first, last, and a window around the current page.
       var pages=[];
       for(var p3=1;p3<=totalPages;p3++){
         if(p3===1||p3===totalPages||Math.abs(p3-pageNum)<=1) pages.push(p3);
@@ -2299,20 +2447,29 @@ function renderCards(){
       var btns=pages.map(function(p4){
         return p4==='…'
           ? '<span class="pager-ellipsis" aria-hidden="true">…</span>'
-          : '<button type="button" class="'+(p4===pageNum?'active':'')+'" aria-current="'+(p4===pageNum?'page':'false')+'" onclick="setPage('+p4+')">'+p4+'</button>';
+          : '<button type="button" class="'+(p4===pageNum?'active':'')+'"'+(p4===pageNum?' aria-current="page"':'')+' onclick="setPage('+p4+')">'+p4+'</button>';
       }).join('');
       pg.innerHTML='<button type="button" '+(pageNum<=1?'disabled':'')+' onclick="setPage('+(pageNum-1)+')">← Prev</button>'+btns+'<button type="button" '+(pageNum>=totalPages?'disabled':'')+' onclick="setPage('+(pageNum+1)+')">Next →</button><span class="pager-info">Page '+pageNum+' of '+totalPages+'</span>';
     }
   }
   var nu=document.getElementById('nextUpCard');
   if(nu){
+    var who=profile.name?(' for '+profile.name):'';
     if(nextUp){
       var s2=PAPERS[nextUp.key];
-      var who=profile.name?(' for '+profile.name):'';
-      nu.innerHTML='<div class="nextup-card"><span style="font-size:26px" aria-hidden="true">➡️</span><span style="flex:1;min-width:180px"><b>Next up'+who+': '+s2.title+' — Paper '+(nextUp.pi+1)+'</b><span style="display:block;font-size:13.5px;color:var(--muted);font-weight:500;margin-top:2px">'+s2.title+' • '+packDescriptor(nextUp.pi)+' • '+nextUp.month+' • 10 questions • about '+s2.mins+' minutes</span></span><button class="btn btn-gold" onclick="openInstructions(\''+nextUp.key+'\','+nextUp.pi+')">Start next paper →</button></div>';
+      var outside=(subjectFilter!=='all'&&nextUp.key!==subjectFilter)||(diffFilter!=='all'&&nextUp.diff!==diffFilter);
+      nu.innerHTML='<div class="nextup-card"><span style="flex:1;min-width:200px">'
+        +'<span class="nextup-scope">Next up'+who+' · across all subjects</span>'
+        +'<b>'+s2.title+' — Paper '+(nextUp.pi+1)+'</b>'
+        +'<span style="display:block;font-size:13.5px;font-weight:500;margin-top:2px">'+packDescriptor(nextUp.pi)+' • '+nextUp.month+' • about '+s2.mins+' minutes</span>'
+        +(outside?'<span class="nextup-outside">This paper is outside your current filters — starting it will not change them.</span>':'')
+        +'</span><button class="btn btn-gold" onclick="openInstructions(\''+nextUp.key+'\','+nextUp.pi+')">Start next paper →</button></div>';
     } else {
-      var scope=subjectFilter==='all'?'every paper':('every '+PAPERS[subjectFilter].title+' paper');
-      nu.innerHTML='<div class="nextup-card"><span style="font-size:26px" aria-hidden="true">🎉</span><span style="flex:1;min-width:180px"><b>All caught up!</b><span style="display:block;font-size:13.5px;color:var(--muted);font-weight:500;margin-top:2px">You have tried '+scope+'. Pick any paper below to beat your best score and earn more points.</span></span></div>';
+      nu.innerHTML='<div class="nextup-card"><span style="flex:1;min-width:200px">'
+        +'<span class="nextup-scope">Next up'+who+' · across all subjects</span>'
+        +'<b>All caught up!</b>'
+        +'<span style="display:block;font-size:13.5px;font-weight:500;margin-top:2px">You have tried every paper. Pick any paper below to beat your best score.</span>'
+        +'</span><button class="btn btn-gold" onclick="smoothScrollToId(\'papersSection\')">Choose a paper ↓</button></div>';
     }
   }
 }
@@ -2352,12 +2509,13 @@ function saveProfile(){
   closeModal(); updateProfileUI(); renderCards();
 }
 function setNav(which){
-  [['navHome','home'],['navPractice','practice'],['navSyllabus','syllabus'],['navLearn','learn']].forEach(function(pair){
-    var el=document.getElementById(pair[0]); if(!el) return;
-    var on=which===pair[1];
+  currentNav=which;
+  document.querySelectorAll('[data-nav]').forEach(function(el){
+    var on=which!==null&&el.getAttribute('data-nav')===which;
     el.classList.toggle('active',on);
     if(on) el.setAttribute('aria-current','page'); else el.removeAttribute('aria-current');
   });
+  if(document.body) document.body.classList.toggle('on-landing',which===null);
 }
 function showSyllabus(){
   if(examLive){ guardExamExit(showSyllabus); return; } closeAccountMenu(); resolveAuth();
@@ -2395,58 +2553,117 @@ function showProgress(){
   document.getElementById('view-progress').classList.add('hidden');
   document.getElementById('view-auth-required').classList.add('hidden');
   document.getElementById('view-syllabus').classList.add('hidden'); hideLearn();
-  setNav('practice'); updateAuthUI();
+  setNav('progress'); updateAuthUI();
   if(!fbUser){ document.getElementById('view-auth-required').classList.remove('hidden'); window.scrollTo(0,0); return; }
   document.getElementById('view-progress').classList.remove('hidden');
   updateProfileUI(); renderProgress(); window.scrollTo(0,0);
+}
+var historyShowAll=false;
+function toggleHistory(){ historyShowAll=!historyShowAll; renderProgress(); }
+function practiseSubject(key){
+  subjectFilter=key; pageNum=1; showHome(); smoothScrollToId('papersSection');
+}
+function badgeProgress(b){
+  switch(b.id){
+    case 'first': return Math.min(history.length,1)+'/1 paper';
+    case 'five': return Math.min(history.length,5)+'/5 papers';
+    case 'ten': return Math.min(history.length,10)+'/10 papers';
+    case 'perfect': return history.reduce(function(m,h){return Math.max(m,h.score);},0)+'/10 best score';
+    case 'allsubj': { var seen={}; history.forEach(function(h){seen[h.key]=1;}); return Object.keys(seen).length+'/4 subjects'; }
+    case 'stars50': return Math.min(totalStars(),50)+'/50 points';
+    default: return '';
+  }
+}
+function emptyStateHTML(icon,heading,sentence,ctaLabel,ctaOnclick){
+  return '<div class="empty-state"><div class="empty-icon" aria-hidden="true">'+icon+'</div>'
+    +'<h4>'+heading+'</h4><p>'+sentence+'</p>'
+    +'<button type="button" class="btn btn-gold" onclick="'+ctaOnclick+'">'+ctaLabel+'</button></div>';
 }
 function renderProgress(){
   renderOverviewInto('progressStats');
   var sp=document.getElementById('subjectProgress');
   sp.innerHTML=Object.entries(PAPERS).map(function(e){
     var key=e[0], subj=e[1], st=subjectStats(key);
-    return '<div><div class="sp-head"><span style="color:var(--ink)"><span aria-hidden="true">'+subj.icon+'</span> '+subj.title+'</span><span>'+st.papersDone+' of 30 papers'+(st.avg!==null?' • average '+st.avg+'/10 • '+st.attempts+' attempt'+(st.attempts>1?'s':''):' • not started yet')+'</span></div><div class="bar" style="margin-top:6px"><div class="bar-fill" style="width:'+(st.papersDone*100/30)+'%"></div></div></div>';
+    return '<div><div class="sp-head"><span style="color:var(--ink)"><span aria-hidden="true">'+subj.icon+'</span> '+subj.title+'</span>'
+      +'<span>'+st.papersDone+' of 30 papers'+(st.avg!==null?' • average best '+st.avg+'/10 • '+st.attempts+' attempt'+(st.attempts>1?'s':''):' • not started yet')+'</span></div>'
+      +'<div class="bar" style="margin-top:6px"><div class="bar-fill" style="width:'+(st.papersDone*100/30)+'%"></div></div>'
+      +'<div style="margin-top:8px"><button type="button" class="btn btn-outline btn-small" onclick="practiseSubject(\''+key+'\')">'+(st.papersDone?'Practise '+subj.title:'Start '+subj.title)+' →</button></div></div>';
   }).join('');
   document.getElementById('badgeGrid').innerHTML=BADGES.map(function(b){
     var got=b.test();
-    return '<div class="badge '+(got?'':'locked')+'"><span class="bicon" aria-hidden="true">'+b.icon+'</span><b>'+b.name+'</b><span>'+(got?'Unlocked! ':'')+b.desc+'</span></div>';
+    return '<div class="badge '+(got?'':'locked')+'"><span class="bicon" aria-hidden="true">'+b.icon+'</span><b>'+b.name+'</b>'
+      +'<span>'+b.desc+'</span>'
+      +'<span class="badge-state">'+(got?'Unlocked':'Locked · '+badgeProgress(b))+'</span></div>';
   }).join('');
   renderTopicProgress();
   var hl=document.getElementById('historyList');
-  if(!history.length){hl.innerHTML='<div class="empty-note">No papers finished yet. Finish your first paper and it will appear here with your score.</div>';}
-  else{
-    hl.innerHTML=history.slice().reverse().map(function(h){
+  var hm=document.getElementById('historyMore');
+  if(!history.length){
+    hl.innerHTML=emptyStateHTML('1','No papers finished yet','Finish your first paper and it will appear here with your score, ready to beat next time.','Start your first paper →','showHome()');
+    if(hm) hm.innerHTML='';
+  } else {
+    var rows=history.slice().reverse();
+    var shown=historyShowAll?rows:rows.slice(0,10);
+    hl.innerHTML=shown.map(function(h){
       var subj=PAPERS[h.key];
       return '<div class="history-row"><span class="icon" aria-hidden="true">'+subj.icon+'</span><span><b>'+subj.title+' — Paper '+(h.paper+1)+' · '+packLabel(h.paper)+'</b><span>'+h.when+' • took '+h.time+' • <span aria-hidden="true">'+starsFor(h.score)+'</span></span></span><span class="history-score">'+h.score+'/10</span></div>';
     }).join('');
+    if(hm) hm.innerHTML=rows.length>10
+      ? '<button type="button" class="btn btn-outline" aria-expanded="'+historyShowAll+'" onclick="toggleHistory()">'+(historyShowAll?'Show fewer papers':'Show all '+rows.length+' papers')+'</button>'
+      : '';
   }
+}
+function topicTier(total,pct){
+  if(total<3) return {label:'Just started',amber:false,rank:2};
+  if(total<=5) return {label:'Early signal',amber:pct<60,rank:pct<60?1:3};
+  if(pct<60) return {label:'Needs work',amber:true,rank:0};
+  return {label:'Going well',amber:false,rank:3};
 }
 function renderTopicProgress(){
   var el=document.getElementById('topicProgress'); if(!el) return;
-  var agg={};
-  history.forEach(function(h){ if(!h.topics) return; Object.keys(h.topics).forEach(function(t){ if(!agg[t]) agg[t]={key:h.key,got:0,total:0}; agg[t].got+=h.topics[t][0]; agg[t].total+=h.topics[t][1]; }); });
-  var rows=Object.keys(agg).map(function(t){ var a=agg[t]; return {topic:t,key:a.key,got:a.got,total:a.total,pct:Math.round(a.got*100/a.total)}; });
-  if(!rows.length){ el.innerHTML='<div class="empty-note">Finish a paper and topic-by-topic strengths will appear here.</div>'; return; }
-  rows.sort(function(a,b){return a.pct-b.pct || b.total-a.total;});
+  var agg={}, seenPaper={};
+  history.forEach(function(h){
+    var pk=h.key+'-'+h.paper;
+    if(seenPaper[pk]) return; /* same-paper retakes excluded from topic stats */
+    seenPaper[pk]=1;
+    if(!h.topics) return;
+    Object.keys(h.topics).forEach(function(t){
+      var ck=h.key+'|'+t;
+      if(!agg[ck]) agg[ck]={key:h.key,topic:t,got:0,total:0};
+      agg[ck].got+=h.topics[t][0]; agg[ck].total+=h.topics[t][1];
+    });
+  });
+  var rows=Object.keys(agg).map(function(ck){
+    var a=agg[ck], pct=Math.round(a.got*100/a.total);
+    return {topic:a.topic,key:a.key,got:a.got,total:a.total,pct:pct,tier:topicTier(a.total,pct)};
+  });
+  if(!rows.length){
+    el.innerHTML=emptyStateHTML('?','No topic picture yet','Finish a paper and topic-by-topic strengths will appear here, with a next step for anything that needs work.','Start a paper →','showHome()');
+    return;
+  }
+  rows.sort(function(a,b){return a.tier.rank-b.tier.rank || a.pct-b.pct || b.total-a.total;});
   el.innerHTML=rows.map(function(r){
-    var weak=r.pct<60;
-    return '<div class="topic-row'+(weak?' topic-weak':'')+'"><span><span aria-hidden="true">'+PAPERS[r.key].icon+'</span> '+r.topic+(weak?' <b>· needs work</b>':'')+'</span>'
+    var action=r.key==='maths'
+      ? '<button type="button" class="btn btn-outline btn-small" onclick="openLearnForTopicName(\''+encodeURIComponent(r.topic)+'\')">Learn: '+r.topic+' →</button>'
+      : '<button type="button" class="btn btn-outline btn-small" onclick="practiseSubject(\''+r.key+'\')">Practise '+PAPERS[r.key].title+' →</button>';
+    return '<div class="topic-row'+(r.tier.amber?' tier-amber':'')+'">'
+      +'<span><span aria-hidden="true">'+PAPERS[r.key].icon+'</span> '+r.topic
+      +'<span class="topic-tier">'+r.tier.label+' · based on '+r.total+' question'+(r.total>1?'s':'')+'</span></span>'
       +'<span class="topic-bar"><span class="topic-bar-fill" style="width:'+r.pct+'%"></span></span>'
       +'<span class="topic-pct">'+r.got+'/'+r.total+' · '+r.pct+'%</span>'
-      +(r.key==='maths'?'<button class="btn btn-outline btn-small" onclick="openLearnForTopicName(\''+encodeURIComponent(r.topic)+'\')">Learn Maths</button>':'<span></span>')
-      +'</div>';
+      +'<span class="topic-action">'+action+'</span></div>';
   }).join('');
 }
 function renderOverviewInto(id){
   var el=document.getElementById(id); if(!el)return;
   if(cloudLoading&&!history.length&&!Object.keys(best).length){ el.innerHTML='<div class="ov"><b>Loading saved progress…</b><span>one moment</span></div>'; return; }
   var attempted=Object.keys(best).length;
-  var avg=history.length?Math.round(history.reduce(function(t,h){return t+h.pct;},0)/history.length):0;
+  var avg=bestAveragePct();
   var mins=history.reduce(function(t,h){return t+h.secs;},0);
   el.innerHTML=
     '<div class="ov"><b>'+attempted+' / 120</b><span>papers finished</span></div>'+
-    '<div class="ov"><b>'+totalStars()+'</b><span>points earned</span></div>'+
-    '<div class="ov"><b>'+(history.length?avg+'%':'—')+'</b><span>average score</span></div>'+
+    '<div class="ov"><b>'+bestPoints()+'</b><span>points (best per paper)</span></div>'+
+    '<div class="ov"><b>'+(avg===null?'—':avg+'%')+'</b><span>average best score</span></div>'+
     '<div class="ov"><b>'+Math.round(mins/60)+' min</b><span>time practising</span></div>';
 }
 
@@ -2589,6 +2806,13 @@ function jumpToFirstFlagged(){
   if(i>-1) goTo(i);
 }
 function fmtTime(sec){const m=Math.floor(sec/60),s=sec%60;return m+'m '+String(s).padStart(2,'0')+'s';}
+var reviewCounts={all:10,wrong:0,correct:0};
+function dismissBadgeBanner(){ var b=document.getElementById('badgeBanner'); if(b) b.innerHTML=''; }
+function reviewMistakes(){
+  filterReview('wrong');
+  var h=document.getElementById('reviewHeading');
+  if(h){ smoothScrollTo(h); try{ h.focus({preventScroll:true}); }catch(e){ h.focus(); } }
+}
 function submitExam(auto){
   if(examSubmitted) return;
   /* Multi-tab guard: if this attempt was already submitted elsewhere, don't record it again. */
@@ -2610,36 +2834,123 @@ function submitExam(auto){
   const p=PAPERS[currentKey];
   const elapsed=Math.min(totalTime,Math.max(0,Math.round((Date.now()-startStamp)/1000)));
   let score=0; p.questions.forEach((q,i)=>{if(answers[i]===q.ans)score++;});
-  const pct=score*10;
-  const bKey=currentKey+'-'+currentPaper; if(!best[bKey]||score>best[bKey].score) best[bKey]={score,pct,time:fmtTime(elapsed)};
+  const mistakes=10-score;
+  /* Badge snapshot taken before this attempt is recorded. */
+  var badgesBefore={};
+  BADGES.forEach(function(b){ if(b.test()) badgesBefore[b.id]=1; });
+  const bKey=currentKey+'-'+currentPaper; if(!best[bKey]||score>best[bKey].score) best[bKey]={score:score,pct:score*10,time:fmtTime(elapsed)};
   var topicAgg={}; p.questions.forEach(function(q,i){ if(!q.topic) return; if(!topicAgg[q.topic]) topicAgg[q.topic]=[0,0]; topicAgg[q.topic][1]++; if(answers[i]===q.ans) topicAgg[q.topic][0]++; });
-  history.push({key:currentKey,paper:currentPaper,score:score,pct:pct,time:fmtTime(elapsed),secs:elapsed,topics:topicAgg,when:new Date().toLocaleString('en-GB',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})});
+  history.push({key:currentKey,paper:currentPaper,score:score,pct:score*10,time:fmtTime(elapsed),secs:elapsed,topics:topicAgg,when:new Date().toLocaleString('en-GB',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})});
   saveState();
+  var newlyEarned=BADGES.filter(function(b){ return b.test()&&!badgesBefore[b.id]; });
   var attemptNo=history.filter(function(h){return h.key===currentKey&&h.paper===currentPaper;}).length;
   let verdict, advice;
   if(score>=9){verdict='Excellent work on this set';advice='That is a high score on a '+packLabel(currentPaper)+' practice set. Check the explanations for even faster methods, then try the next paper when you are ready.';}
   else if(score>=7){verdict='Good work on this set';advice='Read the explanations for the ones you missed — those topics are your quickest wins. Scores on these sets are for practice only; packs are not yet calibrated to school years.';}
   else if(score>=5){verdict='Good effort — building nicely';advice='Go through every explanation below, note the methods, then retake this paper in a few days and watch the score rise.';}
   else{verdict='A brave attempt — now learn from it';advice='These sets are pitched hard, and a low score on a first attempt is normal. The review below is the most valuable part: work through it slowly, then try again. Every explanation teaches a method.';}
-  document.getElementById('view-exam').classList.add('hidden'); document.getElementById('view-progress').classList.add('hidden'); document.getElementById('view-auth-required').classList.add('hidden'); document.getElementById('view-syllabus').classList.add('hidden'); hideLearn(); document.getElementById('view-results').classList.remove('hidden');
-  document.getElementById('scoreHero').innerHTML=`<div style="font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:800;color:#F5C66B">${p.title} Paper ${currentPaper+1} · ${packDescriptor(currentPaper)} · Attempt ${attemptNo}${auto?' • Time ran out — auto-submitted':''}</div><h2 id="resultsHeading" tabindex="-1" style="color:inherit;font-size:17px;margin-top:10px">Your results</h2><div class="big">${score}<small> / 10</small></div><div style="font-size:21px;font-weight:800;margin-top:6px">${verdict}</div><p style="color:var(--muted);max-width:560px;margin:9px auto 0;font-size:15px;line-height:1.6">${advice}</p><div class="score-ring"><span>Points: ${score} (1 point per correct answer)</span><span>3-star rating: <span aria-hidden="true">${starsFor(score)}</span></span><span>Score: ${pct}%</span><span>Time: ${fmtTime(elapsed)} of ${p.mins} mins</span><span>Correct: ${score}</span><span>To improve: ${10-score}</span></div>`;
-  renderSyncStatus();
-  document.getElementById('retakeBtn').onclick=()=>startExam(currentKey,currentPaper);
-  document.getElementById('reviewList').innerHTML=p.questions.map((q,i)=>{
-    const yours=answers[i], correct=yours===q.ans;
-    return `<article class="review-card ${correct?'correct':'wrong'}" data-kind="${correct?'correct':'wrong'}">
-      <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><span style="font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)">Question ${i+1} • ${p.title}${q.topic?' • '+q.topic:''}</span><span style="font-weight:800">${correct?'✓ Correct':'✗ Not quite'}</span></div>
-      <h4>${q.q.replace(/<div class='visual'>/g,"<div class='visual' style='font-size:22px'>")}</h4>
-      <div class="ans-line yours ${correct?'right':''}"><b>Your answer:</b> ${yours===null?'No answer given':('ABCD'[yours]+' — '+q.opts[yours])}</div>
-      ${correct?'':`<div class="ans-line correct-ans"><b>Correct answer:</b> ${'ABCD'[q.ans]} — ${q.opts[q.ans]}</div>`}
-      <div class="explain"><b>Explanation:</b> ${q.exp}</div>
-    </article>`;
+  ['view-exam','view-progress','view-auth-required','view-syllabus','view-home','view-landing'].forEach(function(id){document.getElementById(id).classList.add('hidden');});
+  hideLearn(); document.getElementById('view-results').classList.remove('hidden');
+  setNav('practice'); updateAuthUI();
+  document.getElementById('scoreHero').innerHTML='<div style="font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:800;color:#F5C66B">'+p.title+' Paper '+(currentPaper+1)+' · '+packDescriptor(currentPaper)+' · Attempt '+attemptNo+(auto?' • Time ran out — auto-submitted':'')+'</div>'
+    +'<h2 id="resultsHeading" tabindex="-1" style="color:inherit;font-size:17px;margin-top:10px">Your results</h2>'
+    +'<div class="big">'+score+'<small> / 10</small></div>'
+    +'<div style="font-size:21px;font-weight:800;margin-top:6px">'+verdict+'</div>'
+    +'<p style="max-width:560px;margin:9px auto 0;font-size:15px;line-height:1.6">'+advice+'</p>'
+    +'<p style="max-width:560px;margin:8px auto 0;font-size:14px;line-height:1.6">You earned '+score+' point'+(score===1?'':'s')+' — 1 point per correct answer.</p>'
+    +'<div class="score-ring"><span>Time: '+fmtTime(elapsed)+' of '+p.mins+' mins</span>'
+    +'<span>3-star rating: <span aria-hidden="true">'+starsFor(score)+'</span></span></div>';
+  var bb=document.getElementById('badgeBanner');
+  if(bb){
+    bb.innerHTML=newlyEarned.length
+      ? '<div class="badge-banner" role="status"><span style="font-size:28px" aria-hidden="true">'+newlyEarned[0].icon+'</span>'
+        +'<span><b>Badge unlocked: '+newlyEarned.map(function(b){return b.name;}).join(', ')+'</b>'
+        +'<span class="badge-banner-sub">'+newlyEarned.map(function(b){return b.desc;}).join(' · ')+'</span></span>'
+        +'<button type="button" class="btn btn-outline btn-small dismiss" aria-label="Dismiss badge message" onclick="dismissBadgeBanner()">Dismiss</button></div>'
+      : '';
+  }
+  /* Conditional primary: 10/10 -> Next paper; score <=4 with a mappable missed
+     maths topic -> Learn that topic; otherwise -> Review mistakes.
+     Next paper is always visible; Retake is tertiary. One gold primary. */
+  var nextUp=computeNextUp();
+  var nextLabel=nextUp?('Next paper: '+PAPERS[nextUp.key].title+' Paper '+(nextUp.pi+1)+' ('+nextUp.diff+') →'):'Browse all papers →';
+  var nextOnclick=nextUp?('openInstructions(\''+nextUp.key+'\','+nextUp.pi+')'):'showHome()';
+  var missedTopics={};
+  p.questions.forEach(function(q,i){ if(answers[i]!==q.ans&&q.topic) missedTopics[q.topic]=(missedTopics[q.topic]||0)+1; });
+  var mostMissed=null;
+  Object.keys(missedTopics).forEach(function(t){ if(!mostMissed||missedTopics[t]>missedTopics[mostMissed]) mostMissed=t; });
+  var learnMappable=false;
+  if(currentKey==='maths'&&mostMissed&&typeof LEARN_TOPIC_NAMES!=='undefined'){
+    var tIdx=LEARN_TOPIC_NAMES.indexOf(mostMissed);
+    var yr=defaultYearFilter();
+    learnMappable=tIdx>=0&&!!((LEARN_LINK_MAP[yr]||[])[tIdx]);
+  }
+  var primaryHTML, nextIsPrimary=false;
+  if(score===10){
+    nextIsPrimary=true;
+    primaryHTML='<button type="button" class="btn btn-gold" onclick="'+nextOnclick+'">'+nextLabel+'</button>';
+  } else if(score<=4&&learnMappable){
+    primaryHTML='<button type="button" class="btn btn-gold" onclick="openLearnForTopicName(\''+encodeURIComponent(mostMissed)+'\')">Learn: '+mostMissed+' →</button>';
+  } else {
+    primaryHTML='<button type="button" class="btn btn-gold" onclick="reviewMistakes()">Review your '+mistakes+' mistake'+(mistakes===1?'':'s')+' →</button>';
+  }
+  document.getElementById('resultsActions').innerHTML=
+    '<div class="results-primary">'+primaryHTML
+    +(nextIsPrimary?'':'<button type="button" class="btn btn-primary" onclick="'+nextOnclick+'">'+nextLabel+'</button>')
+    +'</div>'
+    +'<div class="results-secondary">'
+    +'<button type="button" class="btn btn-outline btn-small" onclick="startExam(currentKey,currentPaper)"><span aria-hidden="true">↻</span> Retake this paper</button>'
+    +'<span class="retake-note">Retaking is best done in a few days, once the methods have had time to sink in.</span>'
+    +'<button type="button" class="btn btn-outline btn-small" onclick="showHome()">← All papers</button>'
+    +'<button type="button" class="btn btn-outline btn-small" onclick="showProgress()"><span aria-hidden="true">★</span> See my progress</button>'
+    +'</div>';
+  var ts=document.getElementById('topicStrip');
+  if(ts){
+    var topicNames=Object.keys(topicAgg);
+    ts.innerHTML=topicNames.length
+      ? '<div class="topic-strip" aria-label="Topics in this paper"><span style="font-weight:800;font-size:13.5px;color:var(--muted);align-self:center">Topics in this paper:</span>'
+        +topicNames.map(function(t){
+            var got=topicAgg[t][0], tot=topicAgg[t][1];
+            return '<span class="topic-chip'+(got*100/tot<60?' weak':'')+'">'+t+' · '+got+'/'+tot+'</span>';
+          }).join('')+'</div>'
+      : '';
+  }
+  document.getElementById('reviewList').innerHTML=p.questions.map(function(q,i){
+    var yours=answers[i], correct=yours===q.ans;
+    var passageHtml=q.passageText?q.passageText:((q.passage&&p.passage&&i<3)?p.passage:'');
+    var learnLink=(!correct&&currentKey==='maths'&&q.topic)
+      ? '<div class="review-learn"><button type="button" class="btn btn-outline btn-small" onclick="openLearnForTopicName(\''+encodeURIComponent(q.topic)+'\')">Learn: '+q.topic+' →</button></div>'
+      : '';
+    var explain=correct
+      ? '<details class="why-right"><summary>Why this is right</summary><div class="explain"><b>Explanation:</b> '+q.exp+'</div></details>'
+      : '<div class="explain"><b>Explanation:</b> '+q.exp+'</div>';
+    return '<article class="review-card '+(correct?'correct':'wrong')+'" data-kind="'+(correct?'correct':'wrong')+'">'
+      +'<div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><span style="font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)">Question '+(i+1)+' • '+p.title+(q.topic?' • '+q.topic:'')+'</span><span style="font-weight:800">'+(correct?'✓ Correct':'✗ Not quite')+'</span></div>'
+      +(passageHtml||'')
+      +'<h4>'+q.q.replace(/<div class=\'visual\'>/g,"<div class='visual' style='font-size:22px'>")+'</h4>'
+      +'<div class="ans-line yours '+(correct?'right':'')+'"><b>Your answer:</b> '+(yours===null?'No answer given':('ABCD'[yours]+' — '+q.opts[yours]))+'</div>'
+      +(correct?'':'<div class="ans-line correct-ans"><b>Correct answer:</b> '+'ABCD'[q.ans]+' — '+q.opts[q.ans]+'</div>')
+      +explain+learnLink+'</article>';
   }).join('');
+  var re=document.getElementById('resultsEnd');
+  if(re){
+    re.innerHTML='<button type="button" class="btn btn-primary" onclick="'+nextOnclick+'">'+nextLabel+'</button>'
+      +'<button type="button" class="btn btn-outline" onclick="showHome()">← All papers</button>';
+  }
+  reviewCounts={all:10,wrong:mistakes,correct:score};
+  filterReview(mistakes>0&&mistakes<=5?'wrong':'all');
   renderCards(); window.scrollTo(0,0);
   var rh=document.getElementById('resultsHeading'); if(rh) rh.focus();
 }
 function filterReview(kind){
-  document.querySelectorAll('.review-card').forEach(c=>{ c.style.display=(kind==='all'||c.dataset.kind===kind)?'':'none'; });
+  document.querySelectorAll('.review-card').forEach(function(c){ c.style.display=(kind==='all'||c.dataset.kind===kind)?'':'none'; });
+  [['reviewFilterAll','all','All questions ('+reviewCounts.all+')'],
+   ['reviewFilterWrong','wrong','Only mistakes ('+reviewCounts.wrong+')'],
+   ['reviewFilterCorrect','correct','Only correct ('+reviewCounts.correct+')']].forEach(function(t){
+    var b=document.getElementById(t[0]); if(!b) return;
+    b.setAttribute('aria-pressed',String(kind===t[1]));
+    b.textContent=t[2];
+  });
 }
 function showHome(){ if(examLive){ guardExamExit(showHome); return; } resolveAuth(); var lv=document.getElementById('view-landing'); if(lv) lv.classList.add('hidden'); document.getElementById('view-exam').classList.add('hidden'); document.getElementById('view-results').classList.add('hidden'); document.getElementById('view-progress').classList.add('hidden'); document.getElementById('view-auth-required').classList.add('hidden'); document.getElementById('view-syllabus').classList.add('hidden'); hideLearn(); document.getElementById('view-home').classList.remove('hidden'); setNav('practice'); updateProfileUI(); updateAuthUI(); renderCards(); window.scrollTo(0,0);}
 var LEARN_Y4A = [
@@ -3692,6 +4003,7 @@ function setLearnYear(v){
   renderLearnIndex();
 }
 function setLearnSearch(v){ learnSearch=String(v||'').toLowerCase().trim(); renderLearnGrid(); }
+function clearLearnSearch(){ learnSearch=''; renderLearnIndex(); }
 
 function renderLearnIndex(){
   document.getElementById('learnLesson').classList.add('hidden');
@@ -3728,7 +4040,7 @@ function renderLearnGrid(){
   var count=document.getElementById('learnCount');
   if(count) count.textContent=topics.length+' of '+learnTopics().length+' topics';
   if(!topics.length){
-    grid.innerHTML='<div class="learn-empty"><b>No topics match “'+escHtml(learnSearch)+'”.</b><br>Try a shorter word, like “fraction”, “angle” or “area”.</div>';
+    grid.innerHTML=emptyStateHTML('?','No topics match “'+escHtml(learnSearch)+'”','Try a shorter word, like “fraction”, “angle” or “area” — or clear the search to see every topic.','Show all topics','clearLearnSearch()');
     return;
   }
   var strands=[];
@@ -3807,8 +4119,9 @@ function renderLesson(){
   renderQuiz();
 }
 function practiseMaths(){
+  subjectFilter='maths'; pageNum=1;
   showHome();
-  if(typeof setSubjectTab==='function') setSubjectTab('maths');
+  smoothScrollToId('papersSection');
 }
 
 /* ----- Animation stage ----- */
