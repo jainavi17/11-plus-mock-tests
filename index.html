@@ -4,7 +4,8 @@
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
 <meta name="color-scheme" content="light dark"/>
-<meta name="theme-color" content="#F4F6FB"/>
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#FAF6EE"/>
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0F1512"/>
 <meta name="description" content="120 timed 11+ practice sets in GL style — 10 questions each in Maths, English, Verbal and Non-Verbal Reasoning, with a full explanation for every question. Plus Learn Maths topic lessons."/>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B3D2B'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-size='26' font-weight='700' fill='%23F5C66B' text-anchor='middle'%3E11%2B%3C/text%3E%3C/svg%3E"/>
 <title>11+ Grammar School Mock Tests — 10-question timed practice sets in GL style</title>
@@ -30,7 +31,7 @@
   --ink:#1C2A21;
   --ink2:#33463A;
   --muted:#5C6B60;
-  --muted2:#8A978C;
+  --muted2:#5F7063;
   --line:#E7DFCE;
   --line2:#D5C9AC;
 
@@ -42,8 +43,12 @@
   --primary-soft:#E3F0E7;
   --primary-mid:#B9D8C4;
   --on-primary:#FFFFFF;
+  --primary-fill:#14684A;
+  --primary-fill-hover:#0F553C;
+  --primary-fill-edge:#0B3D2B;
+  --star:#A34E08;
   --navy:#0B3D2B;
-  --navy-panel:linear-gradient(125deg,#0B3D2B 0%,#14684A 58%,#1B7A56 100%);
+  --navy-panel:linear-gradient(125deg,#0B3D2B 0%,#0F553C 58%,#125C41 100%);
   --on-navy:#FFFFFF;
   --on-navy-muted:#C9E4D4;
 
@@ -69,9 +74,9 @@
 
   /* Subject accents (Maths / English / Verbal / Non-Verbal) */
   --subj-1:#2456C8; --subj-1-soft:#E4EBFC;
-  --subj-2:#C2437B; --subj-2-soft:#FAE7F0;
+  --subj-2:#A93468; --subj-2-soft:#FAE7F0;
   --subj-3:#6D4AC8; --subj-3-soft:#ECE6FA;
-  --subj-4:#0E7C86; --subj-4-soft:#E0F2F3;
+  --subj-4:#0A6B74; --subj-4-soft:#E0F2F3;
 
   /* Pack chips are deliberately neutral: packs are not yet calibrated. */
   --pack-bg:#EFEAD9; --pack-ink:#4A4433; --pack-border:#D8D0B4;
@@ -118,7 +123,7 @@
     --ink:#EDF3EC;
     --ink2:#C9D6CA;
     --muted:#9DB2A2;
-    --muted2:#718576;
+    --muted2:#8FA398;
     --line:#26332A;
     --line2:#37473C;
 
@@ -129,8 +134,12 @@
     --primary-soft:#173528;
     --primary-mid:#2A5C43;
     --on-primary:#FFFFFF;
+    --primary-fill:#1F7A52;
+    --primary-fill-hover:#1B7350;
+    --primary-fill-edge:#123B28;
+    --star:#F5C66B;
     --navy:#0B3D2B;
-    --navy-panel:linear-gradient(125deg,#0A3526 0%,#12573E 58%,#176A4B 100%);
+    --navy-panel:linear-gradient(125deg,#0A3526 0%,#0F4D36 58%,#12573E 100%);
     --on-navy-muted:#BFE0CD;
 
     --gold-dark:#F5C66B;
@@ -217,12 +226,12 @@ a{color:var(--primary-text)}
 .logo-badge{
   width:42px;height:42px;flex:0 0 42px;border-radius:13px;
   display:grid;place-items:center;
-  background:linear-gradient(140deg,var(--primary) 0%,var(--primary-dark) 100%);
+  background:linear-gradient(140deg,var(--primary-fill) 0%,var(--primary-fill-edge) 100%);
   color:#fff;font-family:var(--font-display);font-weight:700;font-size:16px;letter-spacing:-.02em;
   box-shadow:var(--shadow-primary),inset 0 1px 0 rgba(255,255,255,.25);
 }
 .logo h1{font-size:18px;line-height:1.05;font-weight:700}
-.logo p{margin:1px 0 0;font-size:11.5px;color:var(--muted);font-weight:600;letter-spacing:.02em}
+.logo p{margin:1px 0 0;font-size:12px;color:var(--muted);font-weight:600;letter-spacing:.02em}
 .top-nav{display:flex;gap:10px;align-items:center;flex-wrap:nowrap}
 .nav-track{
   display:flex;gap:2px;align-items:center;
@@ -230,7 +239,7 @@ a{color:var(--primary-text)}
 }
 .navbtn{
   border:1px solid transparent;background:transparent;color:var(--muted);
-  font-weight:700;font-size:14.5px;padding:8px 14px;border-radius:999px;min-height:44px;white-space:nowrap;
+  font-weight:700;font-size:15px;padding:8px 14px;border-radius:999px;min-height:44px;white-space:nowrap;
 }
 .navbtn:hover{color:var(--ink)}
 .navbtn.active{background:var(--surface);color:var(--primary-text);border-color:var(--line);box-shadow:var(--shadow)}
@@ -255,12 +264,12 @@ a{color:var(--primary-text)}
 .section-head h3{font-size:27px;font-weight:600;line-height:1.15}
 .section-head p{color:var(--muted);margin:7px 0 0;font-size:15px;line-height:1.6;font-weight:500;max-width:660px}
 .section-num{
-  font-size:11.5px;font-weight:800;
+  font-size:12px;font-weight:800;
   letter-spacing:.16em;text-transform:uppercase;color:var(--primary-text);margin-bottom:9px;
   display:flex;align-items:center;gap:10px;
 }
 .section-num::after{content:"";height:1px;flex:0 0 44px;background:var(--gold)}
-.eyebrow{font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:800;color:var(--primary-text);margin-bottom:12px}
+.eyebrow{font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:800;color:var(--primary-text);margin-bottom:12px}
 .footer{
   max-width:1160px;margin:36px auto 0;padding:24px 24px 48px;
   border-top:1px solid var(--line);
@@ -277,11 +286,11 @@ a{color:var(--primary-text)}
 .btn:active{transform:translateY(2px)}
 .btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
 .btn-primary{
-  background:var(--primary);color:var(--on-primary);border-color:var(--primary-dark);
-  box-shadow:0 4px 0 var(--primary-dark),var(--shadow-primary);
+  background:var(--primary-fill);color:var(--on-primary);border-color:var(--primary-fill-edge);
+  box-shadow:0 4px 0 var(--primary-fill-edge),var(--shadow-primary);
 }
-.btn-primary:hover{background:var(--primary-hover)}
-.btn-primary:active{box-shadow:0 2px 0 var(--primary-dark),var(--shadow-primary)}
+.btn-primary:hover{background:var(--primary-fill-hover)}
+.btn-primary:active{box-shadow:0 2px 0 var(--primary-fill-edge),var(--shadow-primary)}
 .btn-gold{
   background:linear-gradient(180deg,#F2B04A,var(--gold));color:#3A2A02;border-color:var(--gold-hover);
   box-shadow:0 4px 0 var(--gold-hover),0 10px 22px -10px rgba(231,154,40,.7);
@@ -319,18 +328,18 @@ a{color:var(--primary-text)}
   transform:rotate(-3deg);
 }
 .welcome h2,.hero-card h2{font-size:clamp(28px,3.6vw,38px);line-height:1.1;font-weight:600;letter-spacing:-.015em}
-.welcome p,.hero-card p{color:var(--muted);margin:10px 0 0;font-size:15.5px;line-height:1.65;max-width:560px;font-weight:500}
+.welcome p,.hero-card p{color:var(--muted);margin:10px 0 0;font-size:16px;line-height:1.65;max-width:560px;font-weight:500}
 .hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
 
 /* Journey stepper */
-.journey{display:flex;gap:0;align-items:center;flex-wrap:wrap;margin:20px 4px 0;font-size:13.5px;font-weight:700;color:var(--muted)}
+.journey{display:flex;gap:0;align-items:center;flex-wrap:wrap;margin:20px 4px 0;font-size:14px;font-weight:700;color:var(--muted)}
 .journey .step{display:flex;align-items:center;gap:9px;padding:6px 4px}
 .journey .step b{
   width:27px;height:27px;flex:0 0 27px;border-radius:50%;
   background:var(--surface);border:1.5px solid var(--line2);color:var(--ink2);
-  display:grid;place-items:center;font-size:12.5px;font-weight:800;
+  display:grid;place-items:center;font-size:13px;font-weight:800;
 }
-.journey .step:first-child b{background:var(--primary);border-color:var(--primary);color:var(--on-primary)}
+.journey .step:first-child b{background:var(--primary-fill);border-color:var(--primary-fill);color:var(--on-primary)}
 .journey .arrow{color:var(--line2);margin:0 10px;font-weight:400}
 
 /* Overview stat tiles (inside the dashboard band) */
@@ -365,7 +374,7 @@ a{color:var(--primary-text)}
 .subject-card.selected::after{
   content:"✓";position:absolute;top:14px;right:14px;
   width:26px;height:26px;border-radius:50%;
-  background:var(--primary);color:var(--on-primary);
+  background:var(--primary-fill);color:var(--on-primary);
   display:grid;place-items:center;font-size:14px;font-weight:800;
 }
 .subject-card .icon{
@@ -396,12 +405,12 @@ a{color:var(--primary-text)}
   align-self:stretch;appearance:none;-webkit-appearance:none;
   padding:11px 38px 11px 14px;min-height:46px;
   border:1px solid var(--line2);border-radius:12px;
-  font-size:14.5px;font-weight:700;background-color:var(--surface3);color:var(--ink);
+  font-size:15px;font-weight:700;background-color:var(--surface3);color:var(--ink);
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5 11 1.5' fill='none' stroke='%238A978C' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
   background-repeat:no-repeat;background-position:right 14px center;
 }
 .filter-field select:focus{border-color:var(--primary);outline:3px solid var(--focus-solid);outline-offset:1px}
-.filter-count{margin-left:auto;font-size:13.5px;font-weight:800;color:var(--muted);align-self:center;padding:6px 0}
+.filter-count{margin-left:auto;font-size:14px;font-weight:800;color:var(--muted);align-self:center;padding:6px 0}
 .toggle-chip{
   border:1px solid var(--line2);background:var(--surface3);color:var(--ink2);
   font-weight:800;font-size:14px;padding:10px 16px;border-radius:999px;min-height:46px;
@@ -409,10 +418,10 @@ a{color:var(--primary-text)}
 }
 .toggle-chip::before{content:"";width:18px;height:18px;border-radius:6px;border:2px solid var(--line2);background:var(--surface);flex:0 0 18px}
 .toggle-chip:hover{border-color:var(--primary);color:var(--primary-text)}
-.toggle-chip[aria-pressed="true"]{background:var(--primary);border-color:var(--primary-dark);color:var(--on-primary);box-shadow:0 3px 0 var(--primary-dark)}
-.toggle-chip[aria-pressed="true"]::before{background:var(--on-primary);border-color:var(--on-primary);box-shadow:inset 0 0 0 3px var(--primary)}
+.toggle-chip[aria-pressed="true"]{background:var(--primary-fill);border-color:var(--primary-fill-edge);color:var(--on-primary);box-shadow:0 3px 0 var(--primary-fill-edge)}
+.toggle-chip[aria-pressed="true"]::before{background:var(--on-primary);border-color:var(--on-primary);box-shadow:inset 0 0 0 3px var(--primary-fill)}
 .clear-filters{
-  border:none;background:none;color:var(--primary-text);font-weight:800;font-size:13.5px;
+  border:none;background:none;color:var(--primary-text);font-weight:800;font-size:14px;
   padding:10px 6px;min-height:44px;align-self:center;white-space:nowrap;text-decoration:underline;text-underline-offset:3px;
 }
 .clear-filters:hover{color:var(--primary)}
@@ -453,7 +462,7 @@ a{color:var(--primary-text)}
 .paper-card .pc-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .paper-card h4{font-size:17px;font-weight:600;line-height:1.3}
 .paper-card .pc-meta{font-size:13px;color:var(--muted);font-weight:500;margin:0;line-height:1.55}
-.paper-card .pc-foot{font-size:13.5px;font-weight:700;color:var(--ink2);margin-top:auto;padding-top:2px}
+.paper-card .pc-foot{font-size:14px;font-weight:700;color:var(--ink2);margin-top:auto;padding-top:2px}
 .paper-card .pc-foot .stars{font-size:14px}
 .paper-num{
   width:44px;height:44px;flex:0 0 44px;border-radius:50%;
@@ -461,7 +470,7 @@ a{color:var(--primary-text)}
   display:grid;place-items:center;
   font-family:var(--font-display);font-weight:700;font-size:16px;color:var(--primary-text);
 }
-.paper-card.done .paper-num,.paper-row.done .paper-num{background:var(--primary);border-color:var(--primary);color:#fff}
+.paper-card.done .paper-num,.paper-row.done .paper-num{background:var(--primary-fill);border-color:var(--primary-fill);color:#fff}
 .diff-chip{background:var(--pack-bg);color:var(--pack-ink);border:1px solid var(--pack-border)}
 .next-badge{
   display:inline-flex;align-items:center;background:var(--gold-soft);color:var(--gold-dark);
@@ -475,7 +484,7 @@ a{color:var(--primary-text)}
 .month-divider:first-child{margin-top:0}
 .month-divider .md-month{font-family:var(--font-display);font-weight:700;font-size:19px;color:var(--ink)}
 .month-divider .md-sub{font-size:13px;font-weight:600;color:var(--muted)}
-.month-divider .md-count{margin-left:auto;font-size:12.5px;font-weight:800;color:var(--muted);background:var(--surface2);border-radius:999px;padding:3px 11px}
+.month-divider .md-count{margin-left:auto;font-size:13px;font-weight:800;color:var(--muted);background:var(--surface2);border-radius:999px;padding:3px 11px}
 .pager{display:flex;gap:6px;flex-wrap:wrap;align-items:center;justify-content:center;margin-top:24px}
 .pager button{
   min-width:44px;min-height:44px;padding:9px 14px;
@@ -483,9 +492,9 @@ a{color:var(--primary-text)}
   color:var(--ink2);font-weight:800;font-size:14px;box-shadow:var(--shadow);
 }
 .pager button:hover:not(:disabled){border-color:var(--primary);color:var(--primary-text)}
-.pager button.active{background:var(--primary);border-color:var(--primary-dark);color:var(--on-primary);box-shadow:0 3px 0 var(--primary-dark)}
+.pager button.active{background:var(--primary-fill);border-color:var(--primary-fill-edge);color:var(--on-primary);box-shadow:0 3px 0 var(--primary-fill-edge)}
 .pager button:disabled{opacity:.45;cursor:not-allowed}
-.pager .pager-info{font-size:13.5px;font-weight:800;color:var(--muted);margin:0 8px}
+.pager .pager-info{font-size:14px;font-weight:800;color:var(--muted);margin:0 8px}
 .pager .pager-ellipsis{font-weight:800;color:var(--muted);padding:0 2px;align-self:center}
 /* Legacy list rows (kept for older markup) */
 .paper-row{
@@ -495,9 +504,9 @@ a{color:var(--primary-text)}
 .paper-row:last-child{border-bottom:none}
 .paper-row:hover{background:var(--surface3)}
 .paper-info{flex:1;min-width:160px}
-.paper-info b{font-size:15.5px;font-family:var(--font-display);font-weight:600}
+.paper-info b{font-size:16px;font-family:var(--font-display);font-weight:600}
 .paper-info span{display:block;font-size:13px;color:var(--muted);font-weight:500;margin-top:2px}
-.stars{font-size:14px;letter-spacing:2px;color:var(--amber-bright)}
+.stars{font-size:14px;letter-spacing:2px;color:var(--star)}
 
 /* ---------- Panels, badges, history, progress ---------- */
 .card-panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-xl);padding:28px;box-shadow:var(--shadow)}
@@ -515,7 +524,7 @@ a{color:var(--primary-text)}
   background:var(--surface);border:1px solid var(--gold-border);
   display:grid;place-items:center;box-shadow:var(--shadow);
 }
-.badge b{display:block;font-size:15.5px;margin-top:12px;font-family:var(--font-display);font-weight:700}
+.badge b{display:block;font-size:16px;margin-top:12px;font-family:var(--font-display);font-weight:700}
 .badge span{font-size:13px;color:var(--muted);font-weight:500;line-height:1.55;display:block;margin-top:4px}
 .badge.locked{box-shadow:none;border-color:var(--line);background:var(--surface)}
 .badge.locked .bicon{filter:grayscale(.7);opacity:.75}
@@ -544,18 +553,18 @@ a{color:var(--primary-text)}
 }
 .subj-progress{display:grid;gap:22px;margin-top:18px}
 .subj-progress .sp-head{display:flex;justify-content:space-between;font-size:15px;font-weight:700;gap:10px;flex-wrap:wrap}
-.subj-progress .sp-head span{color:var(--muted);font-weight:500;font-size:13.5px}
+.subj-progress .sp-head span{color:var(--muted);font-weight:500;font-size:14px}
 
 /* Topic performance (progress view) */
 .topic-progress{display:grid;gap:6px;margin-top:16px}
 .topic-row{
   display:grid;grid-template-columns:minmax(150px,1fr) minmax(120px,2fr) auto;
   align-items:center;gap:16px;
-  padding:12px 14px;border-radius:var(--r-md);font-weight:600;font-size:14.5px;
+  padding:12px 14px;border-radius:var(--r-md);font-weight:600;font-size:15px;
 }
 .topic-row:hover{background:var(--surface3)}
 .topic-row:has(.topic-weak),.topic-row.topic-weak{background:var(--rose-soft)}
-.topic-row .topic-name{font-weight:700;font-size:14.5px;color:var(--ink)}
+.topic-row .topic-name{font-weight:700;font-size:15px;color:var(--ink)}
 .topic-bar{height:9px;background:var(--surface2);border-radius:999px;overflow:hidden;display:block}
 .topic-bar-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--primary),#2E9E6E);transition:width .5s ease;display:block}
 .topic-row:has(.topic-weak) .topic-bar-fill,.topic-row.topic-weak .topic-bar-fill{background:linear-gradient(90deg,var(--gold-hover),var(--gold))}
@@ -564,7 +573,7 @@ a{color:var(--primary-text)}
 
 /* ---------- Forms / profile ---------- */
 .field{margin-bottom:16px}
-.field label{display:block;font-weight:700;font-size:13.5px;margin-bottom:7px;color:var(--ink2)}
+.field label{display:block;font-weight:700;font-size:14px;margin-bottom:7px;color:var(--ink2)}
 .field input,.field select{
   width:100%;padding:13px 15px;min-height:52px;
   border:1.5px solid var(--line2);border-radius:14px;
@@ -597,7 +606,7 @@ input[type="checkbox"]{accent-color:var(--primary)}
 .tip p{margin:0;font-size:14px;color:var(--muted);line-height:1.65;font-weight:500}
 .empty-note{
   background:var(--surface);border:1.5px dashed var(--line2);border-radius:var(--r-lg);
-  padding:30px 22px;text-align:center;color:var(--muted);font-weight:600;font-size:14.5px;line-height:1.6;
+  padding:30px 22px;text-align:center;color:var(--muted);font-weight:600;font-size:15px;line-height:1.6;
 }
 .kicker{
   display:inline-flex;align-items:center;
@@ -608,7 +617,7 @@ input[type="checkbox"]{accent-color:var(--primary)}
 .guest-note{
   display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;
   background:var(--gold-soft);border:1px solid var(--gold-border);border-radius:var(--r-lg);
-  padding:14px 18px;margin:0 0 18px;font-size:14.5px;font-weight:600;color:var(--ink2);
+  padding:14px 18px;margin:0 0 18px;font-size:15px;font-weight:600;color:var(--ink2);
 }
 
 /* ---------- Landing hero + auth ---------- */
@@ -621,7 +630,7 @@ input[type="checkbox"]{accent-color:var(--primary)}
 }
 .hero-copy h2{font-size:clamp(40px,5.2vw,60px);line-height:1.04;letter-spacing:-.02em;font-weight:600}
 .hero-copy h2 .accent{color:var(--primary);font-style:italic}
-.hero-copy p{color:var(--ink2);font-size:17.5px;line-height:1.65;margin:18px 0 0;max-width:560px;font-weight:500}
+.hero-copy p{color:var(--ink2);font-size:18px;line-height:1.65;margin:18px 0 0;max-width:560px;font-weight:500}
 .hero-stats{
   display:flex;gap:0;margin-top:30px;flex-wrap:nowrap;
   border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:18px 0;
@@ -629,12 +638,12 @@ input[type="checkbox"]{accent-color:var(--primary)}
 .hero-stat{flex:1 1 0;min-width:0;padding:0 26px;border-left:1px solid var(--line)}
 .hero-stat:first-child{padding-left:0;border-left:none}
 .hero-stat b{font-family:var(--font-display);font-size:32px;display:block;line-height:1;color:var(--ink);font-weight:700}
-.hero-stat span{font-size:12.5px;color:var(--muted);font-weight:700;display:block;margin-top:6px;line-height:1.45;letter-spacing:.04em;text-transform:uppercase}
+.hero-stat span{font-size:13px;color:var(--muted);font-weight:700;display:block;margin-top:6px;line-height:1.45;letter-spacing:.04em;text-transform:uppercase}
 .hero-bullets{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:14px}
 .hero-bullets li{display:flex;gap:12px;align-items:flex-start;font-size:15px;line-height:1.6;font-weight:500;color:var(--ink2)}
 .hero-bullets li>span:first-child{
   flex:0 0 24px;width:24px;height:24px;border-radius:50%;margin-top:1px;
-  background:var(--primary);color:#fff;display:grid;place-items:center;
+  background:var(--primary-fill);color:#fff;display:grid;place-items:center;
   font-size:13px;font-weight:800;
 }
 .hero-bullets li b{color:var(--ink)}
@@ -652,7 +661,7 @@ input[type="checkbox"]{accent-color:var(--primary)}
 .auth-tabs{display:flex;background:var(--surface2);border:1px solid var(--line);border-radius:999px;padding:4px;gap:4px;margin:20px 0}
 .auth-tab{
   flex:1;border:none;background:transparent;border-radius:999px;
-  padding:10px;min-height:44px;font-weight:800;font-size:14.5px;color:var(--muted);
+  padding:10px;min-height:44px;font-weight:800;font-size:15px;color:var(--muted);
 }
 .auth-tab:hover{color:var(--ink)}
 .auth-tab.active{background:var(--surface);color:var(--primary-text);box-shadow:var(--shadow)}
@@ -662,12 +671,12 @@ input[type="checkbox"]{accent-color:var(--primary)}
 }
 .auth-error{
   display:none;background:var(--rose-soft);border:1px solid var(--rose-border);color:var(--rose);
-  border-radius:var(--r-md);padding:12px 14px;font-size:13.5px;font-weight:600;line-height:1.55;margin-bottom:14px;
+  border-radius:var(--r-md);padding:12px 14px;font-size:14px;font-weight:600;line-height:1.55;margin-bottom:14px;
 }
 .auth-error.show{display:block}
 .auth-success{
   display:none;background:var(--teal-soft);border:1px solid var(--green-border);color:var(--teal-dark);
-  border-radius:var(--r-md);padding:12px 14px;font-size:13.5px;font-weight:600;line-height:1.55;margin-bottom:14px;
+  border-radius:var(--r-md);padding:12px 14px;font-size:14px;font-weight:600;line-height:1.55;margin-bottom:14px;
 }
 .auth-success.show{display:block}
 /* Landing subject showcase: four tall tiles */
@@ -677,7 +686,7 @@ input[type="checkbox"]{accent-color:var(--primary)}
 .landing-wrap .subject-card p{margin-bottom:0}
 .subject-meta{
   margin-top:auto;padding-top:14px;border-top:1px solid var(--line);
-  font-size:12.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);
+  font-size:13px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);
   display:flex;justify-content:space-between;align-items:center;width:100%;
 }
 
@@ -690,13 +699,13 @@ input[type="checkbox"]{accent-color:var(--primary)}
   box-shadow:var(--shadow-lg);padding:7px;z-index:60;text-align:left;
 }
 .account-menu-head{
-  padding:11px 13px 10px;font-size:12.5px;font-weight:600;color:var(--muted);
+  padding:11px 13px 10px;font-size:13px;font-weight:600;color:var(--muted);
   overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
   border-bottom:1px solid var(--line);margin-bottom:6px;
 }
 .account-menu-item{
   display:block;width:100%;text-align:left;background:transparent;border:none;
-  color:var(--ink);font-weight:600;font-size:14.5px;
+  color:var(--ink);font-weight:600;font-size:15px;
   padding:11px 13px;border-radius:11px;min-height:44px;
 }
 .account-menu-item:hover{background:var(--surface2)}
@@ -729,7 +738,7 @@ input[type="checkbox"]{accent-color:var(--primary)}
 .syllabus-card:nth-child(3)::before{background:var(--subj-3)}
 .syllabus-card:nth-child(4)::before{background:var(--subj-4)}
 .syllabus-card h3{font-size:23px;font-weight:600;line-height:1.2;margin-bottom:7px}
-.syllabus-card>p{color:var(--muted);font-size:14.5px;line-height:1.6;font-weight:500}
+.syllabus-card>p{color:var(--muted);font-size:15px;line-height:1.6;font-weight:500}
 .board-chip{
   display:inline-flex;align-items:center;
   font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;
@@ -744,7 +753,7 @@ input[type="checkbox"]{accent-color:var(--primary)}
 .topic-item:first-child{padding-top:16px}
 .topic-name{font-family:var(--font-display);font-weight:700;font-size:16px;color:var(--ink);line-height:1.35}
 .topic-covers{color:var(--muted);font-size:14px;line-height:1.65;font-weight:500;margin-top:4px}
-.topic-types{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;font-size:12.5px;color:var(--muted);font-weight:600;line-height:1.6}
+.topic-types{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;font-size:13px;color:var(--muted);font-weight:600;line-height:1.6}
 .topic-types span{
   background:var(--surface);border:1px solid var(--line);color:var(--ink2);
   border-radius:999px;padding:3px 11px;font-size:12px;font-weight:700;
@@ -752,7 +761,7 @@ input[type="checkbox"]{accent-color:var(--primary)}
 .topic-tip{
   margin-top:12px;background:var(--gold-soft);border:1px solid var(--gold-border);
   border-left:4px solid var(--gold);border-radius:var(--r-md);
-  padding:12px 15px;font-size:13.5px;line-height:1.65;color:var(--ink2);font-weight:500;
+  padding:12px 15px;font-size:14px;line-height:1.65;color:var(--ink2);font-weight:500;
 }
 .topic-tip::before{content:"Tip · ";font-weight:800;color:var(--gold-dark)}
 
@@ -786,7 +795,7 @@ input[type="checkbox"]{accent-color:var(--primary)}
   display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;
   font-size:12px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--muted2);
 }
-.qtext{font-size:19.5px;line-height:1.65;font-weight:500;margin:18px 0 22px;color:var(--ink)}
+.qtext{font-size:20px;line-height:1.65;font-weight:500;margin:18px 0 22px;color:var(--ink)}
 .qtext b,.qtext strong{color:var(--ink)}
 .qtext .passage,.passage{
   background:var(--passage-bg);border:1px solid var(--passage-border);
@@ -807,7 +816,7 @@ input[type="checkbox"]{accent-color:var(--primary)}
   background:var(--surface3);border:1.5px solid var(--line);border-radius:16px;
   padding:16px 18px;min-height:60px;
   display:flex;gap:14px;align-items:center;
-  font-size:16.5px;font-weight:600;color:var(--ink);line-height:1.45;
+  font-size:17px;font-weight:600;color:var(--ink);line-height:1.45;
 }
 .opt:hover{border-color:var(--primary-mid);background:var(--surface);transform:translateY(-1px);box-shadow:var(--shadow)}
 .opt.selected{border-color:var(--primary);background:var(--primary-soft);box-shadow:0 0 0 2px var(--primary)}
@@ -817,7 +826,7 @@ input[type="checkbox"]{accent-color:var(--primary)}
   display:grid;place-items:center;
   font-family:var(--font-display);font-weight:700;font-size:14px;color:var(--ink2);
 }
-.opt.selected .opt-letter{background:var(--primary);border-color:var(--primary);color:var(--on-primary)}
+.opt.selected .opt-letter{background:var(--primary-fill);border-color:var(--primary-fill);color:var(--on-primary)}
 .navgrid{display:flex;gap:7px;flex-wrap:wrap;margin-top:16px}
 .navdot{
   width:44px;height:44px;min-height:44px;border-radius:13px;
@@ -825,7 +834,7 @@ input[type="checkbox"]{accent-color:var(--primary)}
   font-weight:700;font-size:14px;color:var(--muted);
 }
 .navdot:hover{border-color:var(--primary-mid);color:var(--ink)}
-.navdot.done{background:var(--primary);color:var(--on-primary);border-color:var(--primary)}
+.navdot.done{background:var(--primary-fill);color:var(--on-primary);border-color:var(--primary-fill)}
 .navdot.current{box-shadow:0 0 0 2px var(--surface),0 0 0 4.5px var(--gold);color:var(--ink);border-color:var(--gold)}
 .navdot.done.current{color:var(--on-primary)}
 .exam-actions{
@@ -876,15 +885,15 @@ input[type="checkbox"]{accent-color:var(--primary)}
 }
 .review-card.correct{border-left:5px solid var(--primary)}
 .review-card.wrong{border-left:5px solid var(--rose)}
-.review-card h4{margin:0 0 12px;font-size:16.5px;line-height:1.65;font-weight:600;font-family:var(--font-body);letter-spacing:0}
-.ans-line{font-size:14.5px;padding:12px 14px;border-radius:12px;margin:7px 0;line-height:1.55;font-weight:500;color:var(--ink2)}
+.review-card h4{margin:0 0 12px;font-size:17px;line-height:1.65;font-weight:600;font-family:var(--font-body);letter-spacing:0}
+.ans-line{font-size:15px;padding:12px 14px;border-radius:12px;margin:7px 0;line-height:1.55;font-weight:500;color:var(--ink2)}
 .ans-line.yours{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--rose)}
 .ans-line.yours.right{background:var(--green-bg)}
 .ans-line.correct-ans{background:var(--green-bg)}
 .explain{
   background:var(--explain-bg);border:1px solid var(--explain-border);
   border-radius:var(--r-md);padding:15px 17px;
-  font-size:14.5px;line-height:1.7;margin-top:11px;color:var(--ink2);
+  font-size:15px;line-height:1.7;margin-top:11px;color:var(--ink2);
 }
 
 /* ---------- Loading splash / auth gate ---------- */
@@ -895,7 +904,7 @@ input[type="checkbox"]{accent-color:var(--primary)}
 }
 #view-loading .load-badge{
   font-family:var(--font-display);font-weight:700;font-size:24px;letter-spacing:-.02em;
-  background:linear-gradient(140deg,var(--primary),var(--primary-dark));color:#fff;
+  background:linear-gradient(140deg,var(--primary-fill),var(--primary-fill-edge));color:#fff;
   border-radius:16px;padding:12px 20px;box-shadow:var(--shadow-primary);
 }
 #view-loading .load-spin{
@@ -966,7 +975,7 @@ html.auth-pending #accountMenuWrap{visibility:hidden!important}
   .syllabus-card{padding:24px 20px 18px}
   .exam-head{padding:15px 16px}
   .qcard{padding:24px 18px}
-  .qtext{font-size:17.5px}
+  .qtext{font-size:18px}
   .filter-count{margin-left:0;width:100%}
   .modal-box{padding:24px 20px}
   .landing-wrap .subjects{grid-template-columns:1fr}
@@ -976,7 +985,7 @@ html.auth-pending #accountMenuWrap{visibility:hidden!important}
   .paper-card{padding:17px 15px 15px}
   .exam-actions{border-radius:24px}
   .exam-actions .btn{min-width:calc(50% - 5px)}
-  .navbtn{padding:8px 11px;font-size:13.5px}
+  .navbtn{padding:8px 11px;font-size:14px}
   .hero-stat{padding:0 12px}
 }
 
@@ -994,23 +1003,23 @@ html.auth-pending #accountMenuWrap{visibility:hidden!important}
 .learn-search{flex:1 1 260px;display:flex;align-items:center;gap:10px;background:var(--surface3);border:1.5px solid var(--line);border-radius:999px;padding:0 18px;min-height:50px}
 .learn-search:focus-within{border-color:var(--primary);outline:3px solid var(--focus-solid);outline-offset:1px}
 .learn-search svg{flex:none;color:var(--muted)}
-.learn-search input{flex:1;border:0;background:transparent;font:inherit;font-size:15.5px;color:var(--ink);min-width:0}
+.learn-search input{flex:1;border:0;background:transparent;font:inherit;font-size:16px;color:var(--ink);min-width:0}
 .learn-year{display:flex;align-items:center;gap:10px;font-weight:700;font-size:14px;color:var(--ink2)}
 .learn-year select{min-height:50px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface3);font:inherit;font-weight:700;padding:0 16px;color:var(--ink)}
-.learn-count{font-size:13.5px;color:var(--muted);font-weight:600}
+.learn-count{font-size:14px;color:var(--muted);font-weight:600}
 .strand-head{display:flex;align-items:baseline;gap:12px;margin:34px 0 16px}
 .strand-head h3{font-family:var(--font-display);font-size:24px;margin:0;font-weight:600}
-.strand-head span{color:var(--muted);font-size:13.5px;font-weight:600}
+.strand-head span{color:var(--muted);font-size:14px;font-weight:600}
 .strand-rule{flex:1;height:1px;background:var(--line2);opacity:.55;align-self:center}
 .learn-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
 .learn-card{position:relative;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-xl);padding:22px 22px 18px;box-shadow:var(--shadow);cursor:pointer;font:inherit;color:var(--ink);display:flex;flex-direction:column;gap:8px;transition:transform .15s ease,border-color .15s ease,box-shadow .15s ease;width:100%}
 .learn-card:hover{transform:translateY(-3px);border-color:var(--primary-mid)}
 .learn-card .lc-strand{font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;color:var(--primary-text)}
 .learn-card h4{font-family:var(--font-display);font-size:20px;line-height:1.25;margin:0;font-weight:600}
-.learn-card p{margin:0;color:var(--muted);font-size:14.5px;line-height:1.55;flex:1}
-.learn-card .lc-meta{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:12.5px;font-weight:700;color:var(--muted)}
+.learn-card p{margin:0;color:var(--muted);font-size:15px;line-height:1.55;flex:1}
+.learn-card .lc-meta{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:13px;font-weight:700;color:var(--muted)}
 .lc-chip{background:var(--surface2);border:1px solid var(--line);border-radius:999px;padding:4px 10px}
-.lc-state{margin-left:auto;border-radius:999px;padding:5px 12px;font-size:12.5px;font-weight:800}
+.lc-state{margin-left:auto;border-radius:999px;padding:5px 12px;font-size:13px;font-weight:800}
 .lc-state.todo{background:var(--surface2);color:var(--muted);border:1px solid var(--line)}
 .lc-state.done{background:var(--green-bg);color:var(--primary-text);border:1px solid var(--green-border)}
 .lc-state.best{background:var(--gold-soft);color:var(--gold-dark);border:1px solid var(--gold-border)}
@@ -1023,8 +1032,8 @@ html.auth-pending #accountMenuWrap{visibility:hidden!important}
 .lesson-meta{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 4px}
 .lesson-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-xl);padding:28px;box-shadow:var(--shadow);margin-top:20px}
 .lesson-card>h3{font-family:var(--font-display);font-size:22px;margin:0 0 14px;font-weight:600;display:flex;align-items:center;gap:10px}
-.lesson-card>h3 .step-badge{background:var(--primary);color:var(--on-primary);font-family:var(--font-body);font-size:12px;font-weight:800;border-radius:999px;padding:4px 11px;letter-spacing:.06em}
-.lesson-body p{font-size:16.5px;line-height:1.75;color:var(--ink2);margin:0 0 14px}
+.lesson-card>h3 .step-badge{background:var(--primary-fill);color:var(--on-primary);font-family:var(--font-body);font-size:12px;font-weight:800;border-radius:999px;padding:4px 11px;letter-spacing:.06em}
+.lesson-body p{font-size:17px;line-height:1.75;color:var(--ink2);margin:0 0 14px}
 .lesson-body p:last-child{margin-bottom:0}
 .vocab{background:var(--primary-soft);color:var(--primary-text);border-radius:6px;padding:1px 7px;font-weight:800;white-space:nowrap}
 .remember{margin-top:20px;background:linear-gradient(120deg,var(--gold-soft),var(--surface3));border:1px solid var(--gold-border);border-left:6px solid var(--gold);border-radius:var(--r-md);padding:16px 20px;font-size:16px;line-height:1.6;color:var(--ink)}
@@ -1053,7 +1062,7 @@ html.auth-pending #accountMenuWrap{visibility:hidden!important}
 .anim-seq{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;padding:14px 4px}
 .anim-seq .term{position:relative;background:var(--surface);border:2px solid var(--line2);border-radius:14px;min-width:58px;padding:14px 10px;text-align:center;font-family:var(--font-display);font-size:24px}
 .anim-seq .term.hl{border-color:var(--gold);background:var(--gold-soft)}
-.anim-seq .diff{align-self:flex-start;background:var(--primary);color:var(--on-primary);font-weight:800;font-size:13px;border-radius:999px;padding:3px 10px;margin-top:-8px}
+.anim-seq .diff{align-self:flex-start;background:var(--primary-fill);color:var(--on-primary);font-weight:800;font-size:13px;border-radius:999px;padding:3px 10px;margin-top:-8px}
 .anim-balance{display:flex;align-items:flex-start;justify-content:center;gap:0;padding:10px 4px}
 .anim-pan{flex:1;max-width:240px;text-align:center}
 .anim-pan .pan-expr{font-family:var(--font-display);font-size:clamp(22px,4.6vw,32px);background:var(--surface);border:2px solid var(--line2);border-radius:16px;padding:16px 10px}
@@ -1063,7 +1072,7 @@ html.auth-pending #accountMenuWrap{visibility:hidden!important}
 .example{border:1px solid var(--line);border-radius:var(--r-lg);padding:20px 22px;margin-top:14px;background:var(--surface3)}
 .example h4{margin:0 0 6px;font-size:15px;letter-spacing:.04em;color:var(--primary-text);text-transform:uppercase}
 .example .ex-q{font-size:17px;font-weight:700;line-height:1.55;margin:0 0 12px;color:var(--ink)}
-.example ol{margin:0;padding-left:24px;color:var(--ink2);font-size:15.5px;line-height:1.7}
+.example ol{margin:0;padding-left:24px;color:var(--ink2);font-size:16px;line-height:1.7}
 .example ol li{margin-bottom:6px}
 .example .ex-answer{margin-top:12px;background:var(--green-bg);border:1px solid var(--green-border);border-radius:var(--r-md);padding:11px 16px;font-weight:800;color:var(--primary-text)}
 /* Quiz */
@@ -1071,15 +1080,15 @@ html.auth-pending #accountMenuWrap{visibility:hidden!important}
 .quiz-progress .bar{flex:1}
 .quiz-q{font-size:19px;font-weight:700;line-height:1.6;color:var(--ink);margin:0 0 16px}
 .quiz-opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.quiz-opt{display:flex;align-items:center;gap:12px;text-align:left;background:var(--surface3);border:2px solid var(--line);border-radius:var(--r-lg);padding:15px 18px;min-height:58px;font:inherit;font-size:16.5px;font-weight:700;color:var(--ink);cursor:pointer;transition:border-color .15s,background .15s,transform .1s}
+.quiz-opt{display:flex;align-items:center;gap:12px;text-align:left;background:var(--surface3);border:2px solid var(--line);border-radius:var(--r-lg);padding:15px 18px;min-height:58px;font:inherit;font-size:17px;font-weight:700;color:var(--ink);cursor:pointer;transition:border-color .15s,background .15s,transform .1s}
 .quiz-opt:hover:not(:disabled){border-color:var(--primary-mid);transform:translateY(-1px)}
 .quiz-opt .letter{flex:none;width:32px;height:32px;border-radius:50%;background:var(--surface2);border:1.5px solid var(--line2);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;color:var(--muted)}
 .quiz-opt.correct{background:var(--green-bg);border-color:var(--primary)}
-.quiz-opt.correct .letter{background:var(--primary);color:var(--on-primary);border-color:var(--primary)}
+.quiz-opt.correct .letter{background:var(--primary-fill);color:var(--on-primary);border-color:var(--primary-fill)}
 .quiz-opt.wrong{background:var(--rose-soft);border-color:var(--rose)}
 .quiz-opt.wrong .letter{background:var(--rose);color:#fff;border-color:var(--rose)}
 .quiz-opt:disabled{cursor:default;opacity:.92}
-.quiz-feedback{margin-top:16px;border-radius:var(--r-md);padding:15px 18px;font-size:15.5px;line-height:1.65}
+.quiz-feedback{margin-top:16px;border-radius:var(--r-md);padding:15px 18px;font-size:16px;line-height:1.65}
 .quiz-feedback.good{background:var(--green-bg);border:1px solid var(--green-border);color:var(--ink2)}
 .quiz-feedback.bad{background:var(--rose-soft);border:1px solid var(--rose-border);color:var(--ink2)}
 .quiz-feedback b{display:block;margin-bottom:3px}
@@ -1114,22 +1123,22 @@ html.auth-pending #accountMenuWrap{visibility:hidden!important}
 .visually-hidden{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 body.exam-live .topbar,body.exam-live .tab-bar,body.exam-live .bottom-tab-bar{display:none!important}
 .timer-wrap{display:flex;align-items:center;gap:10px}
-.timer-note{font-weight:800;font-size:13.5px;color:var(--amber);background:var(--amber-soft);border:1px solid var(--gold-border);border-radius:999px;padding:4px 12px}
-.flag-btn{border:1.5px solid var(--line2);background:var(--surface);color:var(--ink2);border-radius:999px;padding:6px 14px;font-weight:800;font-size:13.5px;min-height:40px}
+.timer-note{font-weight:800;font-size:14px;color:var(--amber);background:var(--amber-soft);border:1px solid var(--gold-border);border-radius:999px;padding:4px 12px}
+.flag-btn{border:1.5px solid var(--line2);background:var(--surface);color:var(--ink2);border-radius:999px;padding:6px 14px;font-weight:800;font-size:14px;min-height:40px}
 .flag-btn[aria-pressed="true"]{background:var(--gold-soft);border-color:var(--gold);color:var(--gold-dark)}
 .navdot{position:relative}
 .navdot .flag-dot{position:absolute;top:-3px;right:-3px;width:11px;height:11px;border-radius:50%;background:var(--gold);border:2px solid var(--surface);pointer-events:none}
 .clear-link{background:none;border:0;color:var(--muted);font-weight:700;font-size:14px;text-decoration:underline;text-underline-offset:3px;padding:10px 6px;min-height:44px}
 .clear-link:hover{color:var(--ink)}
-.pack-note{color:var(--muted);font-size:13.5px;line-height:1.6;margin-top:8px;max-width:760px}
+.pack-note{color:var(--muted);font-size:14px;line-height:1.6;margin-top:8px;max-width:760px}
 .pathways p{color:var(--ink2);line-height:1.7;margin-top:10px;font-size:15px}
 .pathways h3{font-size:24px;margin-top:6px}
-.pathways-check{font-size:13.5px;color:var(--muted)}
+.pathways-check{font-size:14px;color:var(--muted)}
 #resumeBanner{max-width:1080px;margin:14px auto 0;padding:0 20px}
 .resume-card{display:flex;gap:14px;align-items:center;flex-wrap:wrap;background:var(--gold-soft);border:1.5px solid var(--gold-border);border-radius:var(--r-lg);padding:16px 20px;color:var(--ink)}
 .resume-card b{font-size:16px}
-.resume-card .resume-sub{display:block;font-size:13.5px;color:var(--muted);font-weight:600;margin-top:2px}
-.sync-status{font-size:13.5px;font-weight:700;color:var(--muted);margin-top:10px;min-height:20px}
+.resume-card .resume-sub{display:block;font-size:14px;color:var(--muted);font-weight:600;margin-top:2px}
+.sync-status{font-size:14px;font-weight:700;color:var(--muted);margin-top:10px;min-height:20px}
 .sync-status .sync-error{color:var(--rose)}
 .sync-status button{margin-left:8px}
 .guest-note{margin:0 0 16px}
@@ -1143,7 +1152,7 @@ body.exam-live .topbar,body.exam-live .tab-bar,body.exam-live .bottom-tab-bar{di
 .greeting-stats b{color:var(--ink)}
 .hero-card.greeting{grid-template-columns:1fr;gap:18px}
 .hero-card.greeting .nextup-card{margin:0}
-.nextup-scope{font-size:12.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#F5C66B!important;display:block;margin-bottom:3px}
+.nextup-scope{font-size:13px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#F5C66B!important;display:block;margin-bottom:3px}
 .nextup-outside{display:block;margin-top:6px;font-size:13px;font-weight:700;color:#F5C66B!important}
 /* Compact subject tiles (single subject filter) */
 .subject-tiles{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:16px}
@@ -1155,30 +1164,30 @@ body.exam-live .topbar,body.exam-live .tab-bar,body.exam-live .bottom-tab-bar{di
 .subj-tile.subj-nonverbal::before{background:var(--subj-4)}
 .subj-tile:hover{border-color:var(--line2);box-shadow:var(--shadow-md)}
 .subj-tile.selected{border-color:var(--primary);box-shadow:0 0 0 2px var(--primary),var(--shadow-md)}
-.subj-tile h4{font-size:16.5px;line-height:1.25}
-.subj-tile .tile-state{font-size:12.5px;font-weight:800;color:var(--muted)}
+.subj-tile h4{font-size:17px;line-height:1.25}
+.subj-tile .tile-state{font-size:13px;font-weight:800;color:var(--muted)}
 .subj-tile.selected .tile-state{color:var(--primary-text)}
 .subj-tile .bar{height:6px;margin-top:auto}
-.subj-tile .bar-label{margin-top:0;font-size:12.5px}
+.subj-tile .bar-label{margin-top:0;font-size:13px}
 /* More-filters disclosure */
 .more-filters-btn{border:1.5px solid var(--line2);background:var(--surface3);color:var(--ink2);font-weight:800;font-size:14px;padding:10px 18px;border-radius:999px;min-height:46px;display:inline-flex;align-items:center;gap:8px}
 .more-filters-btn:hover{border-color:var(--primary);color:var(--primary-text)}
 .more-filters-panel{margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
-.pack-definition{color:var(--muted);font-size:13.5px;line-height:1.6;margin:0 0 12px;max-width:760px}
+.pack-definition{color:var(--muted);font-size:14px;line-height:1.6;margin:0 0 12px;max-width:760px}
 /* Whole-card clickable papers (stretched start button) */
 .paper-card .pc-start{width:100%;margin-top:4px}
 .paper-card .pc-start::after{content:"";position:absolute;inset:0;z-index:1}
 .paper-card:focus-within{outline:3px solid var(--focus-solid);outline-offset:2px}
 .paper-card .pc-start:focus-visible{outline:none}
-.diff-chip{display:inline-flex;align-items:center;border-radius:999px;padding:3px 11px;font-size:11.5px;font-weight:800;letter-spacing:.03em}
+.diff-chip{display:inline-flex;align-items:center;border-radius:999px;padding:3px 11px;font-size:12px;font-weight:800;letter-spacing:.03em}
 /* Landing subject cards start a guest paper */
 button.subject-card{font:inherit;cursor:pointer;width:100%}
 .landing-wrap .subject-card{text-align:left}
-.subject-card .subject-start{display:block;margin-top:14px;font-weight:800;font-size:14.5px;color:var(--primary-text)}
+.subject-card .subject-start{display:block;margin-top:14px;font-weight:800;font-size:15px;color:var(--primary-text)}
 /* Results */
 .badge-banner{display:flex;gap:14px;align-items:center;flex-wrap:wrap;background:var(--gold-soft);border:1.5px solid var(--gold-border);border-radius:var(--r-lg);padding:16px 20px;margin-top:16px;color:var(--ink)}
 .badge-banner b{font-size:16px}
-.badge-banner .badge-banner-sub{display:block;font-size:13.5px;color:var(--muted);font-weight:600;margin-top:2px}
+.badge-banner .badge-banner-sub{display:block;font-size:14px;color:var(--muted);font-weight:600;margin-top:2px}
 .badge-banner .dismiss{margin-left:auto}
 .results-primary{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:18px}
 .results-primary .btn{min-height:54px}
@@ -1193,7 +1202,7 @@ button.subject-card{font:inherit;cursor:pointer;width:100%}
 .review-card .passage{margin-bottom:14px}
 .review-learn{margin-top:12px}
 details.why-right{margin-top:11px}
-details.why-right summary{cursor:pointer;font-weight:800;color:var(--primary-text);font-size:14.5px;padding:10px 2px;min-height:44px;display:flex;align-items:center}
+details.why-right summary{cursor:pointer;font-weight:800;color:var(--primary-text);font-size:15px;padding:10px 2px;min-height:44px;display:flex;align-items:center}
 details.why-right .explain{margin-top:2px}
 .results-end{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:22px}
 /* Progress honesty */
@@ -1205,7 +1214,7 @@ details.why-right .explain{margin-top:2px}
 .empty-state{background:var(--surface);border:1.5px dashed var(--line2);border-radius:var(--r-lg);padding:30px 22px;text-align:center;color:var(--muted)}
 .empty-state .empty-icon{width:52px;height:52px;margin:0 auto 12px;border-radius:50%;border:2px solid var(--primary-mid);background:var(--primary-soft);color:var(--primary-text);display:grid;place-items:center;font-family:var(--font-display);font-weight:700;font-size:22px}
 .empty-state h4{font-size:18px;color:var(--ink);margin-bottom:6px}
-.empty-state p{font-size:14.5px;font-weight:500;line-height:1.6;max-width:460px;margin:0 auto 16px}
+.empty-state p{font-size:15px;font-weight:500;line-height:1.6;max-width:460px;margin:0 auto 16px}
 .badge .badge-state{font-weight:800;color:var(--primary-text)}
 .badge.locked .badge-state{color:var(--muted)}
 .history-more{text-align:center;margin-top:16px}
@@ -1219,7 +1228,7 @@ details.why-right .explain{margin-top:2px}
   .logo p{display:none}
   .logo h1{font-size:16px}
   .logo-badge{width:38px;height:38px;flex-basis:38px}
-  #authLoggedOut .btn{padding:8px 13px;min-height:44px;font-size:13.5px}
+  #authLoggedOut .btn{padding:8px 13px;min-height:44px;font-size:14px}
   .profile-chip{padding-right:10px}
   #chipName{max-width:92px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   body:not(.on-landing):not(.exam-live){padding-bottom:var(--tabbar-h)}
@@ -1233,7 +1242,7 @@ details.why-right .explain{margin-top:2px}
   body.guest .tab-progress{display:none!important}
   .tab-btn{flex:1 1 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;background:none;border:none;border-radius:14px;padding:6px 2px;min-height:52px;color:var(--muted);font-weight:700}
   .tab-btn svg{width:22px;height:22px;flex:none}
-  .tab-btn .tab-label{font-size:11.5px;line-height:1.25;text-align:center;overflow-wrap:break-word}
+  .tab-btn .tab-label{font-size:12px;line-height:1.25;text-align:center;overflow-wrap:break-word}
   .tab-btn.active{color:var(--primary-text);background:var(--primary-soft)}
   .subject-tiles{grid-template-columns:repeat(2,1fr)}
   .subj-tile{min-height:88px}
@@ -1248,7 +1257,7 @@ details.why-right .explain{margin-top:2px}
   .paper-card .pc-start{order:5;width:auto;margin-left:auto;margin-top:0}
 }
 @media (max-width:900px) and (min-width:761px){
-  .navbtn{padding:8px 7px;font-size:12.5px}
+  .navbtn{padding:8px 7px;font-size:13px}
   .logo p{display:none}
   .logo h1{font-size:15px}
   #authLoggedOut .btn{padding:8px 11px;font-size:13px}
@@ -1258,6 +1267,64 @@ details.why-right .explain{margin-top:2px}
   .logo>span:last-child{display:none}
 }
 body.exam-live .exam-head{top:12px}
+
+/* ---------- Tranche 3: Learn orientation, contrast/type, trust ---------- */
+/* Fraunces only at >=20px (logo badge excepted): card/history/badge/topic
+   titles and small numerals use Plus Jakarta Sans 700. */
+.logo h1,.subject-card h4,.subj-tile h4,.paper-card h4,.paper-info b,.badge b,
+.history-row b,.history-score,.topic-name,.topic-pct,.tip h5,.opt-letter,
+.paper-num,.month-divider .md-month,.learn-card h4,.empty-state h4{
+  font-family:var(--font-body);font-weight:700;letter-spacing:0}
+.logo{min-height:44px}
+.flag-btn{min-height:44px}
+.footer-link,.privacy-link{background:none;border:0;color:var(--primary-text);
+  font:inherit;font-weight:800;text-decoration:underline;text-underline-offset:3px;
+  padding:10px 4px;min-height:44px;display:inline-flex;align-items:center}
+.footer-link:hover,.privacy-link:hover{color:var(--primary)}
+/* Learn: Continue banner mirrors Next-up */
+.learn-continue{margin-top:22px}
+.learn-complete{margin-top:22px;background:var(--green-bg);border:1px solid var(--green-border);
+  border-radius:var(--r-xl);padding:20px 24px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.learn-complete b{font-size:18px;color:var(--ink)}
+.learn-complete span{display:block;color:var(--ink2);font-weight:500;margin-top:2px}
+.learn-complete .btn{margin-left:auto}
+/* Lesson measure + slim non-sticky step indicator */
+#learnLesson{max-width:780px;margin:0 auto}
+.lesson-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;list-style:none;
+  margin:16px 0 4px;padding:0}
+.lesson-steps button{width:100%;min-height:44px;display:flex;align-items:center;justify-content:center;
+  gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:999px;
+  padding:8px 6px;font-weight:800;font-size:13px;color:var(--ink2)}
+.lesson-steps button:hover{border-color:var(--primary);color:var(--primary-text)}
+.lesson-steps .ls-num{flex:0 0 22px;width:22px;height:22px;border-radius:50%;
+  background:var(--primary-soft);border:1px solid var(--primary-mid);color:var(--primary-text);
+  display:grid;place-items:center;font-size:12px;font-weight:800}
+.lesson-card{scroll-margin-top:calc(var(--topbar-h) + 24px)}
+@media (max-width:560px){
+  .lesson-steps{grid-template-columns:repeat(2,1fr)}
+}
+/* Animation dots: real buttons, 44px hit areas */
+.anim-dots{display:flex;gap:2px;align-items:center}
+.anim-dot{width:44px;height:44px;min-height:44px;border:0;background:none;padding:0;
+  display:grid;place-items:center;border-radius:50%}
+.anim-dot i{width:10px;height:10px;border-radius:50%;background:var(--line2);display:block;
+  transition:background .2s,transform .2s}
+.anim-dot:hover i{background:var(--muted)}
+.anim-dot.on i{background:var(--primary);transform:scale(1.3)}
+/* Now practise highlight */
+.nextup-card.nextup-highlight{box-shadow:0 0 0 3px var(--gold),var(--shadow-lg)}
+.paper-card.is-next{box-shadow:0 0 0 3px var(--gold),var(--shadow-md)}
+/* Show-password */
+.password-wrap{position:relative}
+.password-wrap input{padding-right:84px}
+.show-pass{position:absolute;right:6px;top:50%;transform:translateY(-50%);
+  min-height:44px;padding:8px 12px;border:0;background:none;color:var(--primary-text);
+  font-weight:800;font-size:14px;border-radius:10px}
+.show-pass:hover{color:var(--primary)}
+/* Privacy notice */
+.privacy-body h4{font-family:var(--font-body);font-weight:800;font-size:16px;margin:18px 0 6px}
+.privacy-body p,.privacy-body li{color:var(--ink2);line-height:1.65;font-size:15px}
+.privacy-body ul{margin:6px 0;padding-left:22px}
 
 </style>
 <script>document.documentElement.classList.add('auth-pending');</script>
@@ -1293,7 +1360,7 @@ body.exam-live .exam-head{top:12px}
 
 <main id="main">
 <div id="resumeBanner" class="hidden" role="region" aria-label="Unfinished paper"></div>
-<div id="view-loading" role="status" aria-live="polite"><span class="load-badge">11+</span><span class="load-spin" aria-hidden="true"></span><p style="color:var(--muted);font-weight:600;font-size:14.5px;margin:0">Loading your practice&hellip;</p></div>
+<div id="view-loading" role="status" aria-live="polite"><span class="load-badge">11+</span><span class="load-spin" aria-hidden="true"></span><p style="color:var(--muted);font-weight:600;font-size:15px;margin:0">Loading your practice&hellip;</p></div>
 <!-- LANDING / HERO -->
 <div id="view-landing">
   <div class="landing-wrap">
@@ -1308,7 +1375,7 @@ body.exam-live .exam-head{top:12px}
           <div class="hero-stat"><b>4</b><span>subjects covered</span></div>
         </div>
         <ul class="hero-bullets">
-          <li><span aria-hidden="true">✓</span><span><b>Parent account, child profile underneath.</b> You sign up with your email — your child never needs one. Just a first name, avatar, school year and favourite subject.</span></li>
+          <li><span aria-hidden="true">✓</span><span><b>Parent account, child profile underneath.</b> You sign up with your email — your child never needs one. Just a first name, avatar and school year — favourite subject is optional.</span></li>
           <li><span aria-hidden="true">✓</span><span><b>Progress saved to the cloud.</b> Papers finished, points, badges and history follow your child across phone, tablet and computer.</span></li>
           <li><span aria-hidden="true">✓</span><span><b>Timed, calm and focused.</b> Each set auto-submits when its timer runs out, on a distraction-free exam screen. Shorter than a real sitting — made for regular practice.</span></li>
         </ul>
@@ -1317,13 +1384,13 @@ body.exam-live .exam-head{top:12px}
           <button class="btn btn-outline" onclick="focusAuth('signup')">Create free parent account</button>
         </div>
         <p style="font-size:13px;margin-top:10px;color:var(--muted);font-weight:600">Start straight away as a guest — no account needed. Guest progress is kept on this device only.</p>
-        <p style="font-size:12.5px;margin-top:14px;opacity:.75">Free to use. No card needed. Progress is private to your family account.</p>
+        <p style="font-size:13px;margin-top:14px;opacity:.75">Free to use. No card needed. Progress is private to your family account.</p>
       </div>
 
       <div class="auth-card" id="authCard">
         <span class="kicker">Parent account</span>
         <h3 style="margin-top:10px" id="authHeading">Save progress across devices</h3>
-        <p style="color:var(--muted);font-size:14.5px;margin:8px 0 0;line-height:1.6">Sign up as a parent or guardian. Your child's learning profile lives under your account — no child email, no ads, no tracking.</p>
+        <p style="color:var(--muted);font-size:15px;margin:8px 0 0;line-height:1.6">Sign up as a parent or guardian. Your child's learning profile lives under your account — no child email, no ads, no tracking.</p>
         <div class="auth-tabs" role="group" aria-label="Sign up or log in">
           <button class="auth-tab active" id="tabSignup" onclick="setAuthMode('signup')">Sign up free</button>
           <button class="auth-tab" id="tabLogin" onclick="setAuthMode('login')">Log in</button>
@@ -1333,19 +1400,20 @@ body.exam-live .exam-head{top:12px}
 
         <form id="signupForm" onsubmit="handleSignup(event)">
           <div class="field"><label for="suEmail">Parent email</label><input id="suEmail" type="email" autocomplete="email" required placeholder="you@example.com"></div>
-          <div class="field"><label for="suPass">Password</label><input id="suPass" type="password" autocomplete="new-password" required minlength="6" placeholder="At least 6 characters"></div>
+          <div class="field"><label for="suPass">Password</label><div class="password-wrap"><input id="suPass" type="password" autocomplete="new-password" required minlength="6" placeholder="At least 6 characters"><button type="button" class="show-pass" aria-pressed="false" aria-label="Show password" onclick="togglePassword('suPass',this)">Show</button></div></div>
           <div class="field"><label for="suChildName">Child's first name</label><input id="suChildName" type="text" maxlength="24" required placeholder="e.g. Aarav"></div>
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
             <div class="field"><label for="suYear">Student year</label><select id="suYear"><option>Year 4</option><option selected>Year 5</option></select></div>
-            <div class="field"><label for="suFav">Favourite subject</label><select id="suFav"><option value="maths">Maths</option><option value="english">English</option><option value="verbal">Verbal Reasoning</option><option value="nonverbal">Non-Verbal Reasoning</option></select></div>
+            <div class="field"><label for="suFav">Favourite subject (optional)</label><select id="suFav"><option value="" selected>Not sure yet</option><option value="maths">Maths</option><option value="english">English</option><option value="verbal">Verbal Reasoning</option><option value="nonverbal">Non-Verbal Reasoning</option></select></div>
           </div>
-          <label style="display:flex;gap:10px;align-items:flex-start;font-size:13.5px;line-height:1.55;color:var(--ink2);font-weight:500;margin-bottom:16px"><input type="checkbox" id="suConsent" required style="width:18px;height:18px;margin-top:2px;flex:0 0 18px"> <span>I am the parent or guardian of this child and I consent to their first name, school year and practice progress being saved to our family account.</span></label>
+          <label style="display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.55;color:var(--ink2);font-weight:500;margin-bottom:16px"><input type="checkbox" id="suConsent" required style="width:18px;height:18px;margin-top:2px;flex:0 0 18px"> <span>I am the parent or guardian of this child and I consent to their first name, school year and practice progress being saved to our family account.</span></label>
+          <p style="margin:-8px 0 10px"><button type="button" class="privacy-link" onclick="openPrivacy()">Read our privacy notice</button></p>
           <button class="btn btn-primary" style="width:100%" type="submit" id="signupBtn">Create account &amp; start practising →</button>
         </form>
 
         <form id="loginForm" class="hidden" onsubmit="handleLogin(event)">
           <div class="field"><label for="liEmail">Parent email</label><input id="liEmail" type="email" autocomplete="email" required placeholder="you@example.com"></div>
-          <div class="field"><label for="liPass">Password</label><input id="liPass" type="password" autocomplete="current-password" required placeholder="Your password"></div>
+          <div class="field"><label for="liPass">Password</label><div class="password-wrap"><input id="liPass" type="password" autocomplete="current-password" required placeholder="Your password"><button type="button" class="show-pass" aria-pressed="false" aria-label="Show password" onclick="togglePassword('liPass',this)">Show</button></div></div>
           <button class="btn btn-primary" style="width:100%" type="submit" id="loginBtn">Log in →</button>
           <button class="btn btn-outline" style="width:100%;margin-top:8px" type="button" onclick="handleReset()">Forgot password? Email me a reset link</button>
         </form>
@@ -1363,7 +1431,7 @@ body.exam-live .exam-head{top:12px}
         <button type="button" class="subject-card" onclick="startGuestSubject('nonverbal')" aria-label="Start a guest Non-Verbal Reasoning paper"><span class="icon" aria-hidden="true">🔷</span><span><h4>Non-Verbal Reasoning</h4><p>Patterns, rotations, reflections and odd-one-out shapes. Many questions currently describe shapes in words; picture-based questions are in development.</p><span class="subject-start">Start a guest Non-Verbal Reasoning paper →</span></span><span class="subject-meta"><span>30 papers</span><span>Pack A → Pack C</span></span></button>
       </div>
     </div>
-    <p class="footer">120 practice sets · 1200 questions · 10-question timed practice sets in GL style · For practice at home</p>
+    <p class="footer">120 practice sets · 1200 questions · 10-question timed practice sets in GL style · For practice at home &nbsp;·&nbsp; <button type="button" class="footer-link" onclick="openPrivacy()">Privacy notice</button></p>
   </div>
 </div>
 
@@ -1431,7 +1499,7 @@ body.exam-live .exam-head{top:12px}
       <div class="tip"><h5>After your paper</h5><p>Read every explanation — even for the ones you got right — to learn quicker ways for next time.</p></div>
     </div>
   </div>
-  <p class="footer">120 practice sets &nbsp;·&nbsp; 1200 questions &nbsp;·&nbsp; 10-question timed practice sets in GL style &nbsp;·&nbsp; For practice at home</p>
+  <p class="footer">120 practice sets &nbsp;·&nbsp; 1200 questions &nbsp;·&nbsp; 10-question timed practice sets in GL style &nbsp;·&nbsp; For practice at home &nbsp;·&nbsp; <button type="button" class="footer-link" onclick="openPrivacy()">Privacy notice</button></p>
 </div>
 
 <!-- LEARN -->
@@ -1440,7 +1508,7 @@ body.exam-live .exam-head{top:12px}
     <div id="learnIndex"></div>
     <div id="learnLesson" class="hidden"></div>
   </div>
-  <p class="footer">Learn Maths &nbsp;·&nbsp; Worked examples &nbsp;·&nbsp; 5-question quizzes &nbsp;·&nbsp; Then try it in a timed paper</p>
+  <p class="footer">Learn Maths &nbsp;·&nbsp; Worked examples &nbsp;·&nbsp; 5-question quizzes &nbsp;·&nbsp; Then try it in a timed paper &nbsp;·&nbsp; <button type="button" class="footer-link" onclick="openPrivacy()">Privacy notice</button></p>
 </div>
 
 <!-- SYLLABUS -->
@@ -1468,7 +1536,7 @@ body.exam-live .exam-head{top:12px}
   <div class="section">
     <div class="syllabus-grid" id="syllabusGrid"></div>
   </div>
-  <p class="footer">120 practice sets &nbsp;·&nbsp; 1200 questions &nbsp;·&nbsp; 10-question timed practice sets in GL style &nbsp;·&nbsp; For practice at home</p>
+  <p class="footer">120 practice sets &nbsp;·&nbsp; 1200 questions &nbsp;·&nbsp; 10-question timed practice sets in GL style &nbsp;·&nbsp; For practice at home &nbsp;·&nbsp; <button type="button" class="footer-link" onclick="openPrivacy()">Privacy notice</button></p>
 </div>
 
 <!-- PROGRESS -->
@@ -1687,7 +1755,7 @@ function setSubjectTab(k){subjectFilter=k;pageNum=1;renderCards();}
 let currentKey=null, currentIdx=0, answers=[], timerId=null, timeLeft=0, totalTime=0, startStamp=0;
 let best={}; // best score per paper, saved on this device
 let history=[]; // every finished attempt, most recent last, saved on this device
-let profile={name:'', avatar:'🦊', year:'Year 5', favourite:'maths'};
+let profile={name:'', avatar:'🦊', year:'Year 5', favourite:''};
 const STORAGE_KEY='eleven-plus-mock-tests-v1';
 
 /* ===== Tranche 1 core: exam safety, autosave, modal helper, sync truth ===== */
@@ -1707,6 +1775,30 @@ function guestNoteHTML(){
   return '<div class="guest-note"><span>You&rsquo;re practising as a guest &mdash; your progress is kept on this device only and won&rsquo;t follow you to another device. Create a free parent account to save it across devices.</span>'
     +'<span style="display:flex;gap:8px"><button class="btn btn-primary btn-small" onclick="goAuth(\'signup\')">Sign up free</button>'
     +'<button class="btn btn-outline btn-small" onclick="goAuth(\'login\')">Log in</button></span></div>';
+}
+
+/* ---- Tranche 3 trust basics: privacy notice + show-password ---- */
+function togglePassword(id,btn){
+  var input=document.getElementById(id); if(!input) return;
+  var show=input.type==='password';
+  input.type=show?'text':'password';
+  if(btn){ btn.textContent=show?'Hide':'Show';
+    btn.setAttribute('aria-pressed',String(show));
+    btn.setAttribute('aria-label',show?'Hide password':'Show password'); }
+}
+function openPrivacy(){
+  if(examLive){ guardExamExit(openPrivacy); return; }
+  openModal('<div class="modal-box privacy-body" role="dialog" aria-modal="true" aria-labelledby="modalTitle">'
+    +'<span class="kicker">Privacy</span><h3 id="modalTitle" style="margin-top:10px">Privacy notice</h3>'
+    +'<p>This is a small family-run site made for home practice. It is not a school, and it does not sell anything. There are no ads and no tracking or analytics cookies. Fonts are loaded from Google Fonts so the pages display as designed.</p>'
+    +'<h4>What is stored</h4>'
+    +'<p>For a parent account: the parent email address used to log in, and a child profile underneath it — first name only (never a child email address), avatar, school year and, if you choose one, a favourite subject. Practice data is saved too: paper scores and history, badges, and Learn Maths lesson and quiz progress.</p>'
+    +'<p>As a guest, the same practice progress is kept on this device only.</p>'
+    +'<h4>Where it is stored</h4>'
+    +'<p>Accounts and saved progress are stored with Firebase Authentication and Cloud Firestore (Google Cloud region europe-west2, London). A copy is also kept on your device in your browser\'s local storage so progress loads quickly and an unfinished paper can be resumed; guest progress lives only in that on-device copy.</p>'
+    +'<h4>Deleting or getting a copy of your data</h4>'
+    +'<p>You can ask for your account and its data to be deleted, or for a copy of the data held. A contact route for those requests is not published yet, so there is no address to write to today — that gap is ours to fix, and this notice will be updated when the route exists. In the meantime, signing out offers to remove the copy kept on this device, and guest progress can be removed by clearing this site\'s data in your browser. Removing the on-device copy does not by itself delete a cloud account.</p>'
+    +'<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:18px"><button class="btn btn-primary" data-safe onclick="closeModal()">Close</button></div></div>');
 }
 function renderGuestNotes(){
   var html=fbUser?'':guestNoteHTML();
@@ -2041,7 +2133,7 @@ function authErrorMsg(e){
   if(c==='auth/user-not-found'||c==='auth/wrong-password'||c==='auth/invalid-credential') return 'Email or password is incorrect. Please try again.';
   if(c==='auth/network-request-failed') return 'We could not reach the sign-in service. Check your connection and try again.';
   if(c==='auth/too-many-requests') return 'Too many tries just now. Wait a few minutes, then try again.';
-  if(c==='auth/user-disabled') return 'This account has been disabled. Please contact us for help.';
+  if(c==='auth/user-disabled') return 'This account has been disabled and cannot be used to log in.';
   if(c==='auth/requires-recent-login') return 'For safety, please log in again and then retry.';
   if(c==='permission-denied') return 'We could not save to your account just now. Your progress is kept on this device — please try again in a moment.';
   return 'Something went wrong. Please check your connection and try again.';
@@ -2114,8 +2206,7 @@ function handleSignup(ev){
   var btn=document.getElementById('signupBtn'); btn.disabled=true; btn.textContent='Creating account…';
   fbApi.createUserWithEmailAndPassword(fbAuth,email,pass).then(function(cred){
     fbUser=cred.user;
-    profile.name=childName; profile.year=year; profile.favourite=fav; if(!profile.avatar) profile.avatar='🦊';
-    subjectFilter=fav;
+    profile.name=childName; profile.year=year; profile.favourite=PAPERS[fav]?fav:''; if(!profile.avatar) profile.avatar='🦊';
     try{ localStorage.setItem(STORAGE_KEY, JSON.stringify({profile:profile,best:best,history:history,learn:learnProgress})); }catch(e){}
     return saveToCloud().then(function(){ return 'saved'; },function(){ return 'save-failed'; });
   }).then(function(result){
@@ -2163,7 +2254,7 @@ function doSignOut(removeDeviceCopy){
   if(removeDeviceCopy){
     try{ localStorage.removeItem(STORAGE_KEY); }catch(e){}
     best={}; history=[]; learnProgress={};
-    profile={name:'', avatar:'🦊', year:'Year 5', favourite:'maths'};
+    profile={name:'', avatar:'🦊', year:'Year 5', favourite:''};
   }
   var finish=function(){ fbUser=null; setSyncState('idle'); updateAuthUI(); updateProfileUI(); renderCards(); showLanding(); };
   if(!fbAuth){ finish(); return; }
@@ -2218,8 +2309,7 @@ function initAuth(){
             profile=merged.profile; best=merged.best; history=merged.history; learnProgress=merged.learn||{};
             mergedNow=true;
           }
-          if(profile.favourite && PAPERS[profile.favourite]) subjectFilter=profile.favourite;
-          try{ localStorage.setItem(STORAGE_KEY, JSON.stringify({profile:profile,best:best,history:history})); }catch(e){}
+          try{ localStorage.setItem(STORAGE_KEY, JSON.stringify({profile:profile,best:best,history:history,learn:learnProgress})); }catch(e){}
           if(mergedNow) showCloudStatus('ok','Progress from this device and the cloud has been combined — nothing was lost.');
           // Upload the merged (or kept) copy, unless there is nothing to save.
           if(progressCount({history:history, best:best, learn:learnProgress})>0) return saveToCloud();
@@ -2254,10 +2344,8 @@ function loadState(){
         name:typeof data.profile.name==='string'?data.profile.name:'',
         avatar:typeof data.profile.avatar==='string'&&data.profile.avatar?data.profile.avatar:'🦊',
         year:(data.profile.year==='Year 4'||data.profile.year==='Year 5')?data.profile.year:'Year 5',
-        favourite:typeof data.profile.favourite==='string'&&data.profile.favourite?data.profile.favourite:'maths'
+        favourite:(typeof data.profile.favourite==='string'&&PAPERS[data.profile.favourite])?data.profile.favourite:''
       };
-      if(!PAPERS[profile.favourite]) profile.favourite='maths';
-      subjectFilter=profile.favourite;
     }
     if(data.best&&typeof data.best==='object'&&!Array.isArray(data.best)){
       var cleanBest={};
@@ -2423,7 +2511,7 @@ function renderCards(){
       var subj=PAPERS[it.key];
       var isNext=nextUp&&nextUp.key===it.key&&nextUp.pi===it.pi;
       var verb=it.best?'Try again':'Start';
-      html+='<article class="paper-card subj-'+it.key+' '+(it.best?'done':'')+(isNext?' is-next':'')+'">'
+      html+='<article class="paper-card subj-'+it.key+' '+(it.best?'done':'')+(isNext?' is-next':'')+'" data-key="'+it.key+'" data-pi="'+it.pi+'">'
         +'<div class="pc-top"><span class="paper-num" aria-hidden="true">'+(it.best?'✓':(it.pi+1))+'</span><span class="diff-chip">'+it.diff+'</span>'
         +(isNext?' <span class="next-badge">★ Next</span>':'')+'</div>'
         +'<h4>'+subj.title+' — Paper '+(it.pi+1)+'</h4>'
@@ -2461,14 +2549,14 @@ function renderCards(){
       nu.innerHTML='<div class="nextup-card"><span style="flex:1;min-width:200px">'
         +'<span class="nextup-scope">Next up'+who+' · across all subjects</span>'
         +'<b>'+s2.title+' — Paper '+(nextUp.pi+1)+'</b>'
-        +'<span style="display:block;font-size:13.5px;font-weight:500;margin-top:2px">'+packDescriptor(nextUp.pi)+' • '+nextUp.month+' • about '+s2.mins+' minutes</span>'
+        +'<span style="display:block;font-size:14px;font-weight:500;margin-top:2px">'+packDescriptor(nextUp.pi)+' • '+nextUp.month+' • about '+s2.mins+' minutes</span>'
         +(outside?'<span class="nextup-outside">This paper is outside your current filters — starting it will not change them.</span>':'')
         +'</span><button class="btn btn-gold" onclick="openInstructions(\''+nextUp.key+'\','+nextUp.pi+')">Start next paper →</button></div>';
     } else {
       nu.innerHTML='<div class="nextup-card"><span style="flex:1;min-width:200px">'
         +'<span class="nextup-scope">Next up'+who+' · across all subjects</span>'
         +'<b>All caught up!</b>'
-        +'<span style="display:block;font-size:13.5px;font-weight:500;margin-top:2px">You have tried every paper. Pick any paper below to beat your best score.</span>'
+        +'<span style="display:block;font-size:14px;font-weight:500;margin-top:2px">You have tried every paper. Pick any paper below to beat your best score.</span>'
         +'</span><button class="btn btn-gold" onclick="smoothScrollToId(\'papersSection\')">Choose a paper ↓</button></div>';
     }
   }
@@ -2489,11 +2577,11 @@ function openProfile(){
   if(examLive){ guardExamExit(openProfile); return; }
   if(!fbUser){ closeAccountMenu(); showLanding(); focusAuth('signup'); return; }
   draftAvatar=profile.avatar;
-  openModal('<div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><span class="kicker">My profile</span><h3 id="modalTitle" style="margin-top:10px">'+(profile.name?'Edit your profile':'Create your profile')+'</h3><p style="color:var(--muted);margin:0 0 16px;font-size:14.5px">Tell us a little about you so the app can cheer you on by name. When signed in it saves to your family cloud account across devices; as a guest it stays on this device.</p>'
+  openModal('<div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><span class="kicker">My profile</span><h3 id="modalTitle" style="margin-top:10px">'+(profile.name?'Edit your profile':'Create your profile')+'</h3><p style="color:var(--muted);margin:0 0 16px;font-size:15px">Tell us a little about you so the app can cheer you on by name. When signed in it saves to your family cloud account across devices; as a guest it stays on this device.</p>'
     +'<div class="field"><label for="profName">Your first name</label><input id="profName" type="text" maxlength="24" placeholder="e.g. Aarav" value="'+(profile.name||'').replace(/"/g,'&quot;')+'"></div>'
     +'<div class="field"><label id="avatarLabel">Pick your learning buddy</label><div class="avatar-grid" role="group" aria-labelledby="avatarLabel">'+AVATARS.map(function(a){return '<button type="button" class="avatar-opt '+(draftAvatar===a?'selected':'')+'" data-av="'+a+'" aria-pressed="'+(draftAvatar===a)+'" aria-label="Avatar '+(AVATAR_NAMES[a]||a)+'" onclick="pickAvatar(this)"><span aria-hidden="true">'+a+'</span></button>';}).join('')+'</div></div>'
     +'<div class="field"><label for="profYear">Student year</label><select id="profYear">'+['Year 4','Year 5'].map(function(y){return '<option '+(profile.year===y?'selected':'')+'>'+y+'</option>';}).join('')+'</select></div>'
-    +'<div class="field"><label for="profFav">Favourite subject</label><select id="profFav">'+Object.entries(PAPERS).map(function(e){return '<option value="'+e[0]+'" '+(profile.favourite===e[0]?'selected':'')+'>'+e[1].title+'</option>';}).join('')+'</select></div>'
+    +'<div class="field"><label for="profFav">Favourite subject (optional)</label><select id="profFav"><option value=""'+(profile.favourite?'':' selected')+'>Not sure yet</option>'+Object.entries(PAPERS).map(function(e){return '<option value="'+e[0]+'" '+(profile.favourite===e[0]?'selected':'')+'>'+e[1].title+'</option>';}).join('')+'</select></div>'
     +'<div id="syncStatusProfile" class="sync-status" role="status"></div>'
     +'<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px"><button class="btn btn-primary" style="flex:1" onclick="saveProfile()">Save my profile ✓</button><button class="btn btn-outline" data-safe onclick="closeModal()">Cancel</button></div></div>');
   renderSyncStatus();
@@ -2503,8 +2591,9 @@ function saveProfile(){
   var n=document.getElementById('profName').value.trim();
   profile.name=n; profile.avatar=draftAvatar;
   profile.year=document.getElementById('profYear').value;
-  profile.favourite=document.getElementById('profFav').value;
-  subjectFilter=profile.favourite; yearFilterManual=false;
+  var favVal=document.getElementById('profFav').value;
+  profile.favourite=PAPERS[favVal]?favVal:'';
+  yearFilterManual=false;
   saveState();
   closeModal(); updateProfileUI(); renderCards();
 }
@@ -2606,7 +2695,7 @@ function renderProgress(){
     var shown=historyShowAll?rows:rows.slice(0,10);
     hl.innerHTML=shown.map(function(h){
       var subj=PAPERS[h.key];
-      return '<div class="history-row"><span class="icon" aria-hidden="true">'+subj.icon+'</span><span><b>'+subj.title+' — Paper '+(h.paper+1)+' · '+packLabel(h.paper)+'</b><span>'+h.when+' • took '+h.time+' • <span aria-hidden="true">'+starsFor(h.score)+'</span></span></span><span class="history-score">'+h.score+'/10</span></div>';
+      return '<div class="history-row"><span class="icon" aria-hidden="true">'+subj.icon+'</span><span><b>'+subj.title+' — Paper '+(h.paper+1)+' · '+packLabel(h.paper)+'</b><span>'+h.when+' • took '+h.time+' • <span class="stars" aria-hidden="true">'+starsFor(h.score)+'</span></span></span><span class="history-score">'+h.score+'/10</span></div>';
     }).join('');
     if(hm) hm.innerHTML=rows.length>10
       ? '<button type="button" class="btn btn-outline" aria-expanded="'+historyShowAll+'" onclick="toggleHistory()">'+(historyShowAll?'Show fewer papers':'Show all '+rows.length+' papers')+'</button>'
@@ -2673,7 +2762,7 @@ function openInstructions(key,pi){
   openModal(`<div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="kicker">${p.title} • Paper ${pi+1} of 30 • ${packDescriptor(pi)}</div><h3 id="modalTitle">Before you start</h3>
     <p style="color:var(--muted)">${p.desc}</p>
-    <ul style="line-height:1.8;font-size:14.5px;padding-left:20px">
+    <ul style="line-height:1.8;font-size:15px;padding-left:20px">
       <li><b>10 questions</b>, one point each. You have <b>${p.mins} minutes</b>. This is a short practice set in GL style, not a full-length sitting.</li>
       <li>The timer starts when you press <b>Begin</b> and the paper auto-submits at zero. Your answers are saved on this device as you go.</li>
       <li>Use the number buttons to jump between questions. You can change answers any time before submitting.</li>
@@ -2908,7 +2997,7 @@ function submitExam(auto){
   if(ts){
     var topicNames=Object.keys(topicAgg);
     ts.innerHTML=topicNames.length
-      ? '<div class="topic-strip" aria-label="Topics in this paper"><span style="font-weight:800;font-size:13.5px;color:var(--muted);align-self:center">Topics in this paper:</span>'
+      ? '<div class="topic-strip" aria-label="Topics in this paper"><span style="font-weight:800;font-size:14px;color:var(--muted);align-self:center">Topics in this paper:</span>'
         +topicNames.map(function(t){
             var got=topicAgg[t][0], tot=topicAgg[t][1];
             return '<span class="topic-chip'+(got*100/tot<60?' weak':'')+'">'+t+' · '+got+'/'+tot+'</span>';
@@ -3765,8 +3854,8 @@ var LEARN_Y5B = [
   quiz: [
     { q: "Solve x + 7 = 15.", opts: ["x = 8", "x = 22", "x = 7", "x = 9"], ans: 0, exp: "Subtract 7 from both sides: x = 15 − 7 = 8." },
     { q: "Solve 4x − 5 = 19.", opts: ["x = 4", "x = 5", "x = 6", "x = 7"], ans: 2, exp: "Add 5 to both sides to get 4x = 24, then divide by 4: x = 6." },
-    { q: "A sequence starts 5, 9, 13, 17, ... What is the 10th term?", opts: ["37", "41", "45", "40"], ans: 1, exp: "The terms grow by 4 and the rule is 4n + 1, so the 10th term is 4 × 10 + 1 = 41." },
-    { q: "Use P = 2l + 2w. What is P when l = 8 and w = 5?", opts: ["13", "40", "21", "26"], ans: 3, exp: "Substitute the values: P = 2 × 8 + 2 × 5 = 16 + 10 = 26." },
+    { q: "A sequence starts 3, 8, 13, 18, ... What is the 9th term?", opts: ["43", "45", "48", "40"], ans: 0, exp: "The terms grow by 5 and the rule is 5n − 2, so the 9th term is 5 × 9 − 2 = 43." },
+    { q: "A taxi fare is worked out with F = 3 + 2m, where m is the miles travelled. What is F for a 7-mile journey?", opts: ["12", "17", "21", "10"], ans: 1, exp: "Substitute m = 7: F = 3 + 2 × 7 = 3 + 14 = 17." },
     { q: "Two numbers add to 12 and their difference is 4. What is the larger number?", opts: ["8", "6", "10", "7"], ans: 0, exp: "Call them a and b: a + b = 12 and a − b = 4. Adding gives 2a = 16, so a = 8 (and b = 4)." }
   ]
 },
@@ -3902,10 +3991,10 @@ var LEARN_Y5B = [
     { title: "Example 3", q: "Estimate the circumference of a circle with diameter 20 cm.", steps: ["Circumference is about 3 × diameter.", "3 × 20 = 60 cm, so the true value is a little more."], answer: "About 60 cm" }
   ],
   quiz: [
-    { q: "A circle has radius 7 cm. What is its diameter?", opts: ["3.5 cm", "14 cm", "49 cm", "21 cm"], ans: 1, exp: "Diameter = 2 × radius = 2 × 7 = 14 cm." },
+    { q: "A circular rug has radius 90 cm. How wide is it across the middle?", opts: ["45 cm", "180 cm", "270 cm", "90 cm"], ans: 1, exp: "Across the middle is the diameter: 2 × radius = 2 × 90 = 180 cm." },
     { q: "A circle has diameter 18 cm. What is its radius?", opts: ["36 cm", "12 cm", "9 cm", "6 cm"], ans: 2, exp: "Radius is half the diameter: 18 ÷ 2 = 9 cm." },
-    { q: "What is the circumference of a circle with diameter 10 cm? Use π = 3.14.", opts: ["15.7 cm", "62.8 cm", "30 cm", "31.4 cm"], ans: 3, exp: "Circumference ≈ 3.14 × diameter = 3.14 × 10 = 31.4 cm." },
-    { q: "What is the circumference of a circle with radius 5 cm? Use π = 3.14.", opts: ["15.7 cm", "31.4 cm", "78.5 cm", "25 cm"], ans: 1, exp: "The diameter is 2 × 5 = 10 cm, so circumference ≈ 3.14 × 10 = 31.4 cm." },
+    { q: "A bicycle wheel has diameter 60 cm. About how far does it travel in one full turn? Use π = 3.14.", opts: ["188.4 cm", "94.2 cm", "180 cm", "376.8 cm"], ans: 0, exp: "One full turn is the circumference: 3.14 × diameter = 3.14 × 60 = 188.4 cm." },
+    { q: "What is the circumference of a circle with radius 4 cm? Use π = 3.14.", opts: ["12.56 cm", "25.12 cm", "50.24 cm", "16 cm"], ans: 1, exp: "The diameter is 2 × 4 = 8 cm, so circumference ≈ 3.14 × 8 = 25.12 cm." },
     { q: "A circle has circumference about 24 cm. Using π ≈ 3, about what is its diameter?", opts: ["8 cm", "72 cm", "12 cm", "6 cm"], ans: 0, exp: "Circumference ≈ 3 × diameter, so diameter ≈ 24 ÷ 3 = 8 cm." }
   ]
 },
@@ -3958,9 +4047,9 @@ var LEARN_Y5B = [
     { title: "Example 3", q: "A slice of a pie chart has an angle of 90°. What percentage of the total is it?", steps: ["The full circle is 360°, and 90° is a quarter of 360°.", "A quarter of 100% is 25%."], answer: "25%" }
   ],
   quiz: [
-    { q: "In a pie chart of 50 children, 40% chose football. How many children chose football?", opts: ["40", "20", "10", "25"], ans: 1, exp: "40% of 50 = 0.4 × 50 = 20 children." },
-    { q: "A pie chart slice has an angle of 90°. What fraction of the total does it represent?", opts: ["One half", "One third", "One quarter", "One tenth"], ans: 2, exp: "90° out of the full 360° is one quarter, which is also 25%." },
-    { q: "What is the mean of 4, 7, 9 and 8?", opts: ["28", "8", "6", "7"], ans: 3, exp: "Total = 4 + 7 + 9 + 8 = 28, and 28 ÷ 4 values = 7." },
+    { q: "A pie chart shows how 80 pupils travel to school. 25% walk. How many pupils walk?", opts: ["25", "40", "20", "16"], ans: 2, exp: "25% is one quarter, and one quarter of 80 is 80 ÷ 4 = 20 pupils." },
+    { q: "A pie chart slice covers one fifth of the circle. What angle does it make at the centre?", opts: ["36°", "72°", "90°", "60°"], ans: 1, exp: "The full circle is 360°, and one fifth of 360° is 360 ÷ 5 = 72°." },
+    { q: "What is the mean of 6, 9, 10 and 15?", opts: ["40", "10", "9", "12"], ans: 1, exp: "Total = 6 + 9 + 10 + 15 = 40, and 40 ÷ 4 values = 10." },
     { q: "Five numbers have a total of 60. What is their mean?", opts: ["12", "15", "55", "300"], ans: 0, exp: "Mean = total ÷ number of values = 60 ÷ 5 = 12." },
     { q: "The mean of 6, 8 and x is 9. What is x?", opts: ["9", "11", "13", "15"], ans: 2, exp: "The total must be 9 × 3 = 27. Since 6 + 8 = 14, x = 27 − 14 = 13." }
   ]
@@ -3974,6 +4063,7 @@ var LEARN_Y5B = [
 var LEARN_TOPICS={'Year 4':LEARN_Y4A.concat(LEARN_Y4B),'Year 5':LEARN_Y5A.concat(LEARN_Y5B)};
 var learnYear='Year 4', learnYearManual=false, learnSearch='';
 var learnTopic=null, animStep=0, quizIdx=0, quizScore=0, quizAnswered=false;
+var learnReturnId=null;
 var learnProgress={};
 
 function learnTopics(){ return LEARN_TOPICS[learnYear]||[]; }
@@ -4012,6 +4102,22 @@ function renderLearnIndex(){
   var topics=learnTopics();
   var done=topics.filter(function(t){var p=learnProgress[t.id];return p&&p.done;}).length;
   var stars=topics.reduce(function(s,t){var p=learnProgress[t.id];return s+(p&&p.best>=5?3:p&&p.best>=4?2:p&&p.best>=3?1:0);},0);
+  var nextTopic=null;
+  for(var ti=0;ti<topics.length;ti++){ var tp=learnProgress[topics[ti].id]; if(!(tp&&tp.done)){ nextTopic=topics[ti]; break; } }
+  var continueHTML='';
+  if(nextTopic){
+    var np=learnProgress[nextTopic.id];
+    continueHTML='<div class="nextup-card learn-continue"><span style="flex:1;min-width:200px">'
+      +'<span class="nextup-scope">Continue · '+escHtml(learnYear)+' · next unfinished topic</span>'
+      +'<b>'+escHtml(nextTopic.title)+'</b>'
+      +'<span style="display:block;font-size:14px;font-weight:500;margin-top:2px">'+escHtml(nextTopic.strand)+' • about '+nextTopic.mins+' minutes'
+      +(np&&typeof np.best==='number'?' • quiz best so far '+np.best+'/5':'')+'</span></span>'
+      +'<button class="btn btn-gold" onclick="openTopic(\''+nextTopic.id+'\')">'+(np?'Continue topic →':'Start topic →')+'</button></div>';
+  } else if(topics.length){
+    continueHTML='<div class="learn-complete"><span style="flex:1;min-width:220px"><b>All '+topics.length+' '+escHtml(learnYear)+' lessons complete.</b>'
+      +'<span>Revisit any topic below whenever you like, or take what you have learned into a timed paper.</span></span>'
+      +'<button class="btn btn-gold" onclick="practiseMaths()">Now practise — Maths papers →</button></div>';
+  }
   idx.innerHTML=
     '<div class="learn-hero"><div class="eyebrow">Learn Maths</div>'
     +'<h2>Learn the method, <span class="accent">then try it in a timed paper.</span></h2>'
@@ -4026,6 +4132,7 @@ function renderLearnIndex(){
     +'<option value="Year 4"'+(learnYear==='Year 4'?' selected':'')+'>Year 4</option>'
     +'<option value="Year 5"'+(learnYear==='Year 5'?' selected':'')+'>Year 5</option></select></label>'
     +'<span class="learn-count" id="learnCount"></span></div>'
+    +continueHTML
     +(fbUser?'':guestNoteHTML())
     +'<div id="learnGrid"></div>';
   renderLearnGrid();
@@ -4053,7 +4160,7 @@ function renderLearnGrid(){
         var state=p&&p.done?'<span class="lc-state done">✓ Lesson complete · quiz best '+p.best+'/5</span>'
           :p&&typeof p.best==='number'?'<span class="lc-state best">Quiz best '+p.best+'/5</span>'
           :'<span class="lc-state todo">Not started</span>';
-        return '<button class="learn-card" onclick="openTopic(\''+t.id+'\')">'
+        return '<button class="learn-card" data-topic="'+t.id+'" onclick="openTopic(\''+t.id+'\')">'
           +'<span class="lc-strand">'+escHtml(t.strand)+'</span>'
           +'<h4>'+escHtml(t.title)+'</h4><p>'+escHtml(t.blurb)+'</p>'
           +'<span class="lc-meta"><span class="lc-chip">⏱ about '+t.mins+' min</span><span class="lc-chip">5-question quiz</span>'+state+'</span>'
@@ -4066,6 +4173,7 @@ function openTopic(id){
   if(examLive){ guardExamExit(function(){ openTopic(id); }); return; }
   var found=findLearnTopic(id); if(!found) return;
   learnYear=found.year; learnYearManual=true; learnTopic=found.topic; animStep=0;
+  learnReturnId=id;
   quizIdx=0; quizScore=0; quizAnswered=false;
   ['view-landing','view-home','view-progress','view-exam','view-results','view-auth-required','view-syllabus'].forEach(function(v){document.getElementById(v).classList.add('hidden');});
   document.getElementById('view-learn').classList.remove('hidden');
@@ -4073,7 +4181,17 @@ function openTopic(id){
   renderLesson();
   window.scrollTo(0,0);
 }
-function backToTopics(){ learnTopic=null; renderLearnIndex(); window.scrollTo(0,0); }
+function backToTopics(){
+  learnTopic=null;
+  renderLearnIndex();
+  var card=learnReturnId?document.querySelector('.learn-card[data-topic="'+learnReturnId+'"]'):null;
+  if(!card&&learnSearch){ learnSearch=''; renderLearnIndex();
+    card=learnReturnId?document.querySelector('.learn-card[data-topic="'+learnReturnId+'"]'):null; }
+  if(card){
+    if(card.scrollIntoView) card.scrollIntoView({behavior:reducedMotion()?'auto':'smooth',block:'center'});
+    try{ card.focus({preventScroll:true}); }catch(e){ card.focus(); }
+  } else window.scrollTo(0,0);
+}
 function stepTopic(dir){
   var list=learnTopics();
   var i=list.indexOf(learnTopic)+dir;
@@ -4094,19 +4212,24 @@ function renderLesson(){
     +(p&&p.done?'<span class="lc-state done">✓ Lesson complete · quiz best '+p.best+'/5</span>':'')
     +'</div>'
     +'<div class="lesson-head"><h2>'+escHtml(t.title)+'</h2></div>'
-    +'<div class="lesson-card"><h3><span class="step-badge">STEP 1</span> Understand it</h3>'
+    +'<ol class="lesson-steps" aria-label="Lesson steps">'
+    +['Understand it','Watch it work','Worked examples','Quick quiz'].map(function(label,si){
+        return '<li><button type="button" onclick="goLessonStep('+(si+1)+')"><span class="ls-num" aria-hidden="true">'+(si+1)+'</span>'+label+'</button></li>';
+      }).join('')
+    +'</ol>'
+    +'<div class="lesson-card" id="lessonStep1"><h3 tabindex="-1"><span class="step-badge">STEP 1</span> Understand it</h3>'
     +'<div class="lesson-body">'+t.intro+'</div>'
     +'<div class="remember"><b>Remember this</b>'+escHtml(t.remember)+'</div></div>'
-    +'<div class="lesson-card"><h3><span class="step-badge">STEP 2</span> '+escHtml(t.anim.title||'Watch it work')+'</h3>'
+    +'<div class="lesson-card" id="lessonStep2"><h3 tabindex="-1"><span class="step-badge">STEP 2</span> '+escHtml(t.anim.title||'Watch it work')+'</h3>'
     +'<p class="visually-hidden" id="animLive" aria-live="polite" role="status"></p>'
     +'<div id="animStage"></div></div>'
-    +'<div class="lesson-card"><h3><span class="step-badge">STEP 3</span> Worked examples</h3>'
+    +'<div class="lesson-card" id="lessonStep3"><h3 tabindex="-1"><span class="step-badge">STEP 3</span> Worked examples</h3>'
     +t.examples.map(function(ex){
       return '<div class="example"><h4>'+escHtml(ex.title)+'</h4><p class="ex-q">'+escHtml(ex.q)+'</p>'
         +'<ol>'+ex.steps.map(function(s){return '<li>'+escHtml(s)+'</li>';}).join('')+'</ol>'
         +'<div class="ex-answer">Answer: '+escHtml(ex.answer)+'</div></div>';
     }).join('')+'</div>'
-    +'<div class="lesson-card"><h3><span class="step-badge">STEP 4</span> Quick quiz — 5 questions</h3>'
+    +'<div class="lesson-card" id="lessonStep4"><h3 tabindex="-1"><span class="step-badge">STEP 4</span> Quick quiz — 5 questions</h3>'
     +'<div id="quizStage"></div></div>'
     +'<div class="lesson-foot">'
     +'<button class="btn btn-gold" onclick="practiseMaths()">Now practise — Maths papers →</button>'
@@ -4118,10 +4241,26 @@ function renderLesson(){
   renderAnim();
   renderQuiz();
 }
+function goLessonStep(n){
+  var card=document.getElementById('lessonStep'+n); if(!card) return;
+  smoothScrollTo(card);
+  var head=card.querySelector('h3');
+  if(head){ try{ head.focus({preventScroll:true}); }catch(e){ head.focus(); } }
+}
 function practiseMaths(){
-  subjectFilter='maths'; pageNum=1;
+  subjectFilter='maths'; diffFilter='all'; hideDone=false;
+  var nu=computeNextUp(['maths']);
+  pageNum=nu?Math.floor(nu.pi/PAGE_SIZE)+1:1;
   showHome();
+  var banner=document.querySelector('.nextup-card');
+  if(banner) banner.classList.add('nextup-highlight');
+  if(nu){
+    var card=document.querySelector('.paper-card[data-key="maths"][data-pi="'+nu.pi+'"]');
+    if(card) card.classList.add('is-next');
+  }
   smoothScrollToId('papersSection');
+  var title=document.getElementById('papersTitle');
+  if(title){ try{ title.focus({preventScroll:true}); }catch(e){ title.focus(); } }
 }
 
 /* ----- Animation stage ----- */
@@ -4130,23 +4269,37 @@ function renderAnim(){
   var anim=learnTopic.anim, steps=anim.steps;
   animStep=Math.max(0,Math.min(animStep,steps.length-1));
   var step=steps[animStep];
-  var dots=steps.map(function(_,i){return '<span class="'+(i===animStep?'on':'')+'"></span>';}).join('');
+  var dots=steps.map(function(_,i){
+    return '<button type="button" class="anim-dot'+(i===animStep?' on':'')+'" data-step="'+i+'"'
+      +' aria-label="Go to animation step '+(i+1)+' of '+steps.length+'"'
+      +(i===animStep?' aria-current="step"':'')+' onclick="animGoTo('+i+')"><i aria-hidden="true"></i></button>';
+  }).join('');
   var live=document.getElementById('animLive');
   if(live) live.textContent='Step '+(animStep+1)+' of '+steps.length+': '+(step.cap||'');
   stage.innerHTML=
     '<div class="anim-stage"><div class="anim-inner">'+renderAnimStep(anim,step)+'</div></div>'
     +'<p class="anim-cap">'+escHtml(step.cap||'')+'</p>'
     +'<div class="anim-controls">'
-    +'<button class="btn btn-outline btn-small" onclick="animGo(-1)"'+(animStep===0?' disabled style="opacity:.45"':'')+'>← Back</button>'
+    +'<button class="btn btn-outline btn-small" id="animBack" onclick="animGo(-1)"'+(animStep===0?' disabled style="opacity:.45"':'')+'>← Back</button>'
     +'<span class="anim-dots">'+dots+'</span>'
     +'<span class="anim-step-label">Step '+(animStep+1)+' of '+steps.length+'</span>'
     +(animStep<steps.length-1
-      ?'<button class="btn btn-primary btn-small" onclick="animGo(1)">Next step →</button>'
-      :'<button class="btn btn-gold btn-small" onclick="animReplay()">↻ Replay</button>')
+      ?'<button class="btn btn-primary btn-small" id="animNext" onclick="animGo(1)">Next step →</button>'
+      :'<button class="btn btn-gold btn-small" id="animNext" onclick="animReplay()">↻ Replay</button>')
     +'</div>';
 }
-function animGo(dir){ animStep+=dir; renderAnim(); }
-function animReplay(){ animStep=0; renderAnim(); }
+function animGo(dir){
+  animStep+=dir; renderAnim();
+  var btn=document.getElementById(dir>0?'animNext':'animBack');
+  if(btn&&!btn.disabled) btn.focus();
+}
+function animGoTo(i){
+  animStep=i; renderAnim();
+  var dot=document.querySelector('.anim-dot[data-step="'+i+'"]');
+  if(dot) dot.focus();
+}
+function animReplay(){ animStep=0; renderAnim();
+  var btn=document.getElementById('animNext'); if(btn) btn.focus(); }
 
 /* ----- Links from Syllabus / My Progress into lessons ----- */
 function hideLearn(){ var v=document.getElementById('view-learn'); if(v) v.classList.add('hidden'); }
@@ -4545,7 +4698,7 @@ function answerQuiz(i){
 function nextQuiz(){ quizIdx++; renderQuiz(); }
 function renderQuizScore(stage){
   var total=learnTopic.quiz.length, score=quizScore;
-  var stars=score>=5?'⭐⭐⭐':score>=4?'⭐⭐':score>=3?'⭐':'';
+  var stars=score>=5?'★★★':score>=4?'★★☆':score>=3?'★☆☆':'';
   var msg=score>=5?'Great — now try it in a timed paper.'
     :score>=4?'Great — now try it in a timed paper. One more look at the worked examples first if you like.'
     :score>=3?'Good work — lesson complete. Re-read the explanation or watch the animation again, then try it in a timed paper.'
