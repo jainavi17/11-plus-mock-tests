@@ -888,8 +888,8 @@ input[type="checkbox"]{accent-color:var(--primary)}
 .review-card h4{margin:0 0 12px;font-size:17px;line-height:1.65;font-weight:600;font-family:var(--font-body);letter-spacing:0}
 .ans-line{font-size:15px;padding:12px 14px;border-radius:12px;margin:7px 0;line-height:1.55;font-weight:500;color:var(--ink2)}
 .ans-line.yours{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--rose)}
-.ans-line.yours.right{background:var(--green-bg)}
-.ans-line.correct-ans{background:var(--green-bg)}
+.ans-line.yours.right{background:var(--green-bg);border-color:var(--green-border);border-left:4px solid var(--primary)}
+.ans-line.correct-ans{background:var(--green-bg);border:1px solid var(--green-border);border-left:4px solid var(--primary)}
 .explain{
   background:var(--explain-bg);border:1px solid var(--explain-border);
   border-radius:var(--r-md);padding:15px 17px;
@@ -1527,7 +1527,6 @@ body.exam-live .exam-head{top:12px}
       <p><b>Henrietta Barnett School:</b> Round One tests Verbal Reasoning, Non-Verbal Reasoning and English. Girls ranked highest in Round One are invited to Round Two, which is written English and Maths.</p>
       <p><b>The Tiffin Girls&rsquo; School:</b> the school sets its own test (no GL provider is named). Stage One is English and Maths, including numerical-entry Maths questions where your child writes the number. Stage Two is written English, including creative writing, and written Maths. The school says the tests assume the Year 5 National Curriculum.</p>
       <p><b>What this site covers — and what it does not yet:</b> 10-question timed practice sets in GL style in Maths, English, Verbal Reasoning and Non-Verbal Reasoning, plus Learn Maths lessons. It does not yet cover written English, creative writing, numerical-entry questions, or second-round / Stage Two papers. In Non-Verbal Reasoning, many questions currently describe shapes in words; picture-based questions are in development.</p>
-      <p>Pack A — start here · Pack B — generally trickier · Pack C — generally the hardest. Packs are in intended order and are not yet calibrated to school years, so an individual paper may feel easier or harder than its pack suggests. Papers are pitched hard: even Pack A includes some Year 6 topics. A low score on a first attempt is normal — the explanations are where the learning happens.</p>
       <p class="pathways-check">Checked 21 December 2026. Test formats and dates change — always check the school&rsquo;s admissions page for the current year:
       <a href="https://www.hbschool.org.uk/admissions/" target="_blank" rel="noopener">Henrietta Barnett admissions</a> ·
       <a href="https://www.tiffingirls.org/admissions/year-7/" target="_blank" rel="noopener">Tiffin Girls&rsquo; Year 7 admissions</a></p>
@@ -1590,7 +1589,7 @@ body.exam-live .exam-head{top:12px}
         <div style="flex:1;min-width:240px">
           <div class="eyebrow">My Progress</div>
           <h2>Sign in to track progress</h2>
-          <p>Create a free parent account to track progress &mdash; papers finished, points, badges and history, saved to the cloud across devices.</p><div id="guestNoteSlotAuth"></div>
+          <p>Create a free parent account to track progress &mdash; papers finished, points, badges and history, saved to the cloud across devices.</p>
           <div class="hero-actions">
             <button class="btn btn-primary" onclick="goAuth('signup')">Sign up free</button>
             <button class="btn btn-outline" onclick="goAuth('login')">Log in</button>
@@ -1802,7 +1801,7 @@ function openPrivacy(){
 }
 function renderGuestNotes(){
   var html=fbUser?'':guestNoteHTML();
-  ['guestNoteSlot','guestNoteSlotAuth'].forEach(function(id){ var el=document.getElementById(id); if(el) el.innerHTML=html; });
+  ['guestNoteSlot'].forEach(function(id){ var el=document.getElementById(id); if(el) el.innerHTML=html; });
 }
 /* ---- autosaved attempt (deadline is the source of truth) ---- */
 function saveAttempt(){
@@ -1885,7 +1884,9 @@ function enterExamView(){
   hideLearn();
   document.getElementById('view-exam').classList.remove('hidden');
   document.body.classList.add('exam-live');
+  var wasLive=examLive;
   examLive=true; hideResumeBanner(); setNav('practice');
+  if(!wasLive) pushExamHistory();
   var p=PAPERS[currentKey];
   document.getElementById('examSubject').textContent=p.title+' • '+packDescriptor(currentPaper);
   document.getElementById('examTitle').textContent=p.title+' Paper '+(currentPaper+1)+' of 30 — 10 questions';
@@ -1933,11 +1934,35 @@ function guardExamExit(action){
 }
 function confirmQuitExam(){
   var action=window.__pendingExamExit; window.__pendingExamExit=null;
-  closeModal(); clearAttempt(); endExamLive();
+  closeModal(); clearAttempt(); endExamLive(); consumeExamHistory();
   document.getElementById('view-exam').classList.add('hidden');
   if(action) action(); else showHome();
   checkResumeBanner();
 }
+/* ---- browser Back guard for live papers ----
+   Starting a paper pushes a same-URL history entry. Pressing Back
+   consumes that entry and fires popstate; we push it straight back
+   (so a second Back is trapped too) and show the same quit guard as
+   the Quit button, with the timer paused by the modal. Quitting or
+   submitting consumes the entry with history.back() so no dead Back
+   press is left behind. Outside a live paper popstate is ignored,
+   so normal navigation is untouched. */
+var examHistoryGuard=false;
+function pushExamHistory(){
+  /* window.history, not bare history: the app's attempt list is `history`. */
+  try{ window.history.pushState({examGuard:true},'',location.href); examHistoryGuard=true; }catch(e){}
+}
+function consumeExamHistory(){
+  if(!examHistoryGuard) return;
+  examHistoryGuard=false;
+  try{ window.history.back(); }catch(e){}
+}
+window.addEventListener('popstate',function(){
+  if(!examLive||examSubmitted) return;
+  pushExamHistory();
+  if(modalOpen) return; /* a dialog already needs a decision */
+  guardExamExit(showHome);
+});
 /* ---- one modal helper: dialog semantics, safe focus, trap, Escape=safe ---- */
 function openModal(html){
   var m=document.getElementById('modal'); if(!m) return;
@@ -2003,7 +2028,7 @@ window.addEventListener('storage',function(ev){
   if(ev.key!==attemptKey()) return;
   var a=null; try{ a=ev.newValue?JSON.parse(ev.newValue):null; }catch(e){}
   if(a&&a.attemptId===examAttemptId&&a.submitted){
-    examSubmitted=true; endExamLive();
+    examSubmitted=true; endExamLive(); consumeExamHistory();
     document.getElementById('view-exam').classList.add('hidden');
     showHome();
   }
@@ -2908,7 +2933,7 @@ function submitExam(auto){
   if(attemptPersisted&&examAttemptId){
     var stored=readAttempt();
     if(!stored||stored.attemptId!==examAttemptId||stored.submitted){
-      examSubmitted=true; closeModal(); endExamLive();
+      examSubmitted=true; closeModal(); endExamLive(); consumeExamHistory();
       document.getElementById('view-exam').classList.add('hidden');
       showHome(); return;
     }
@@ -2919,7 +2944,7 @@ function submitExam(auto){
     if(tomb&&tomb.attemptId===examAttemptId){ tomb.submitted=true; localStorage.setItem(attemptKey(),JSON.stringify(tomb)); }
   }catch(e){}
   clearAttempt();
-  closeModal(); endExamLive();
+  closeModal(); endExamLive(); consumeExamHistory();
   const p=PAPERS[currentKey];
   const elapsed=Math.min(totalTime,Math.max(0,Math.round((Date.now()-startStamp)/1000)));
   let score=0; p.questions.forEach((q,i)=>{if(answers[i]===q.ans)score++;});
