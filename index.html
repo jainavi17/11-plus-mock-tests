@@ -2292,7 +2292,6 @@ function initAuth(){
             mergedNow=true;
           }
           try{ localStorage.setItem(STORAGE_KEY, JSON.stringify({profile:profile,best:best,history:history,learn:learnProgress})); }catch(e){}
-          if(mergedNow) showCloudStatus('ok','Progress from this device and the cloud has been combined — nothing was lost.');
           // Upload the merged (or kept) copy, unless there is nothing to save.
           if(progressCount({history:history, best:best, learn:learnProgress})>0) return saveToCloud();
         } else {
